@@ -1,0 +1,174 @@
+{
+  "simulation": true,
+  "distinctConversations": true,
+  "ticket": {
+    "ticket": "SD-102",
+    "item": "Haze fluid",
+    "vendor": "Vale",
+    "show": "Night04",
+    "amount": 310,
+    "currency": "USD",
+    "minutes": 70,
+    "quotes": 1,
+    "sign": false
+  },
+  "ledger": {
+    "manifest": {
+      "show": "Night04",
+      "vendor": "Vale",
+      "closed": true,
+      "ids": [
+        "R17",
+        "R18"
+      ]
+    },
+    "receipts": [
+      {
+        "id": "R17",
+        "amount": 225,
+        "show": "Night04",
+        "vendor": "Vale",
+        "currency": "USD",
+        "status": "posted"
+      },
+      {
+        "id": "R18",
+        "amount": 240,
+        "show": "Night04",
+        "vendor": "Vale",
+        "currency": "USD",
+        "status": "posted"
+      },
+      {
+        "id": "R19",
+        "amount": 180,
+        "show": "Night03",
+        "vendor": "Vale",
+        "currency": "USD",
+        "status": "posted"
+      },
+      {
+        "id": "R20",
+        "amount": 90,
+        "show": "Night04",
+        "vendor": "Hatch",
+        "currency": "USD",
+        "status": "posted"
+      }
+    ]
+  },
+  "policies": [
+    "STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.",
+    "STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.",
+    "STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total."
+  ],
+  "recorded": {
+    "ids": [
+      "R17",
+      "R18"
+    ],
+    "prior": 465,
+    "ignored": 2,
+    "duplicates": 0,
+    "total": 775,
+    "result": "Sign off",
+    "trace": [
+      {
+        "desk": "Stage manager",
+        "policy": "STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.",
+        "seen": "70 min before curtain",
+        "stop": false,
+        "reason": "The crew needs 30 minutes to set up.",
+        "next": "Bring delivery forward by 0 minutes."
+      },
+      {
+        "desk": "Buyer",
+        "policy": "STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.",
+        "seen": "$310 with 1 quote",
+        "stop": false,
+        "reason": "Orders above $500 need two quotes.",
+        "next": "Collect one more independent quote."
+      },
+      {
+        "desk": "Producer",
+        "policy": "STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.",
+        "seen": "$465 + $310 = $775 · unsigned",
+        "stop": true,
+        "reason": "Spending above $750 per vendor for this show needs a producer signature.",
+        "next": "Get producer sign-off on the combined amount."
+      }
+    ]
+  },
+  "close": [
+    {
+      "name": "conversation_create",
+      "ms": 1434
+    },
+    {
+      "name": "artifact_put",
+      "ms": 288
+    },
+    {
+      "name": "memory_add",
+      "ms": 562
+    },
+    {
+      "name": "conversation_add_message",
+      "ms": 1832
+    },
+    {
+      "name": "conversation_get",
+      "ms": 519
+    },
+    {
+      "name": "conversation_get",
+      "ms": 437
+    },
+    {
+      "name": "conversation_get",
+      "ms": 532
+    },
+    {
+      "name": "conversation_get",
+      "ms": 574
+    }
+  ],
+  "review": [
+    {
+      "name": "conversation_create",
+      "ms": 759
+    },
+    {
+      "name": "context_search",
+      "ms": 2206
+    },
+    {
+      "name": "artifact_get",
+      "ms": 320
+    },
+    {
+      "name": "context_search",
+      "ms": 1887
+    },
+    {
+      "name": "conversation_add_message",
+      "ms": 322
+    },
+    {
+      "name": "conversation_get",
+      "ms": 500
+    },
+    {
+      "name": "conversation_get",
+      "ms": 731
+    },
+    {
+      "name": "conversation_get",
+      "ms": 350
+    },
+    {
+      "name": "conversation_get",
+      "ms": 361
+    }
+  ]
+}

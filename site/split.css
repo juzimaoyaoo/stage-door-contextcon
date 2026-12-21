@@ -1,0 +1,28 @@
+#receiptCase{background:#fff9ea;border:1px solid #c9b796;border-left:6px solid #b75b36;border-radius:14px;padding:18px 23px;margin:0 0 20px}
+#receiptCase .invite{display:flex;align-items:center;gap:16px;justify-content:space-between}
+#receiptCase h2{font-size:clamp(24px,2.3vw,31px);margin:5px 0}
+#receiptCase small{color:#853919}
+#receiptCase button{font-size:14px;padding:10px 14px}
+#receiptCase #openReceipt,#scenarios button[aria-pressed=true]{background:#1c493e;color:white;border-color:#1c493e}
+#openReceipt{flex:none}
+#receiptCase p{max-width:78ch;font-size:15px;margin:4px 0}
+#scenarios{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
+#receiptCase .twocol{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+#receiptCase .slip,#finding{padding:17px 19px;border-radius:9px;font-variant-numeric:tabular-nums}
+#receiptCase .slip{background:white;box-shadow:0 2px 8px #694c1c12}
+#batch>div{display:grid;grid-template-columns:36px 1fr 1fr 48px;align-items:center;gap:6px;border-top:1px dashed #cdc7b8;padding:9px 0;font-size:14px}
+#batch em{font-size:13px;font-style:normal;color:#256844}
+#batch .off{color:#685c53}
+#batch .off em{color:#8e4218}
+#batch strong{text-align:right}
+#finding{background:#f8e2cf;border:1px solid #eacbb8}
+#finding[data-verdict=go]{background:#e6f0df;border-color:#bdd0bb}
+#finding .solo{font-size:14px;margin-top:4px}
+#finding h3{font-size:20px;margin:10px 0 2px}
+.bigSum{display:block;font-family:Georgia,serif;font-size:clamp(22px,2.5vw,34px);font-weight:500;margin-top:10px;letter-spacing:-.7px}
+#receiptCase details{margin:16px 0 0;padding:12px 0 0;border-top:1px solid #beaf96}
+#receiptCase summary{cursor:pointer}
+#twoRuns>div{min-width:0;padding:12px 0}
+#twoRuns>div>div{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:13px}
+#twoRuns code{overflow-wrap:anywhere}
+@media(max-width:810px){#receiptCase .invite{display:block}#receiptCase .twocol{grid-template-columns:minmax(0,1fr)}#openReceipt{margin-top:12px}#receiptCase{padding:14px}#receiptCase button{padding:9px 10px}#receiptCase .slip,#finding{padding:12px}#batch>div{grid-template-columns:27px 1fr 1fr 36px;font-size:12px;gap:4px}#batch em{font-size:11px}#scenarios{gap:5px}header div{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}header a{margin:0;font-size:12px}header b{flex:none}}

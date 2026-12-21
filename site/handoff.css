@@ -1,0 +1,36 @@
+*{scroll-margin:12px}
+header{padding-block:13px}
+main{padding-top:20px}
+h1{font-size:38px}
+.toolbar{margin-bottom:17px}
+#follow{background:#153e34;color:#faf6ec;border-radius:14px;margin-bottom:19px;overflow:hidden;position:relative}
+#follow .lead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 26px}
+#follow small{color:#ffc495}
+#follow h2{font-size:27px;margin:3px 0 6px;letter-spacing:-.45px}
+#follow p{margin:0;font-size:14px;line-height:1.48}
+#follow button{background:#ffcb95;color:#17352d;border:0;padding:11px 17px;flex-shrink:0}
+#follow .trail{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:6px 24px 16px}
+#follow .trail button{border:1px solid #87a799;background:#173931;color:#e3efe9;text-align:left;min-height:109px}
+#follow .trail button.selected{background:#f9f6e9;color:#16362d;border-color:#fff}
+#follow .trail button.selected small{color:#a44419}
+.trail span,.trail b{display:block}
+.trail span{font-weight:400;font-size:14px}
+.trail b{font-size:18px;margin-block:5px}
+#follow .caption{padding:2px 26px 17px;font-size:14px;color:#fff8df}
+#follow details{padding:12px 26px;background:#102e27}
+#follow summary{color:#fff}
+#follow a{display:inline-block;margin-top:10px;text-underline-offset:3px}
+#follow ol,.traceTimes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));padding:4px 0;list-style:none;gap:4px 13px}
+#follow ol{margin-bottom:6px}#follow li,.traceTimes li{font:12px/1.7 ui-monospace,monospace}
+#follow li.split{grid-column:1/-1;color:#f8c996;font-family:inherit;font-size:14px}
+#follow .restart{background:transparent;border:1px solid #a6cbbd;color:white}
+.fix{padding:9px 13px;font-size:14px;background:#fdfbf5;border-color:#ce835d;margin-top:9px}
+.delta{margin-top:9px;padding:12px 14px;background:#eff3e9;font-size:14px;font-weight:450;border-radius:6px}
+.delta b{display:block;margin-bottom:6px}
+.delta div{border-top:1px solid #d3dec8;padding-top:5px;margin-top:5px}
+.delta a{display:block;margin-top:6px}
+.delta b.hold{color:#97320d}
+#status:empty{min-height:0;padding:0}
+.ticket small{letter-spacing:.5px}
+.panel{min-width:0}
+@media(max-width:810px){#follow .lead{flex-direction:column;align-items:flex-start;padding:17px}#follow h2{font-size:24px}#follow .trail{grid-template-columns:1fr;padding:0 16px 15px;gap:7px}#follow .trail button{min-height:0;width:100%}#follow .caption,#follow details{padding-inline:16px}.nums b{font-size:27px}.nums{gap:19px}.toolbar h1{font-size:32px}.step{min-width:0}.path{overflow-wrap:anywhere}#list{max-height:135px}}

@@ -1,0 +1,7 @@
+node_modules/
+.env*
+*.private
+site/demo.mp4
+site/source.zip
+site/guide.txt
+site/project.git/

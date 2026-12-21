@@ -1,0 +1,41 @@
+{
+  "simulation": true,
+  "ticket": {
+    "ticket": "SD-107",
+    "item": "Rolling riser",
+    "vendor": "Lift",
+    "amount": 745,
+    "quotes": 2,
+    "minutes": 16,
+    "prior": 210,
+    "sign": false
+  },
+  "actions": [
+    {
+      "ticket": "SD-107",
+      "desk": "Stage manager",
+      "old": "16 min before curtain",
+      "rule": "STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.",
+      "change": {
+        "minutes": 30
+      },
+      "new": "30 min before curtain",
+      "blockers": [
+        "Producer"
+      ],
+      "outcome": "Sign off"
+    },
+    {
+      "ticket": "SD-107",
+      "desk": "Producer",
+      "old": "$210 + $745 = $955 · unsigned",
+      "rule": "STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.",
+      "change": {
+        "sign": true
+      },
+      "new": "$210 + $745 = $955 · signed",
+      "blockers": [],
+      "outcome": "Release"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"name":"stagedoor-audit","private":true,"type":"module","scripts":{"test":"node tests.mjs","seed":"node seed.mjs","capture":"node run.mjs","export":"node export.mjs"},"dependencies":{"@modelcontextprotocol/sdk":"1.32.1"}}
