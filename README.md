@@ -59,3 +59,11 @@ The downloaded source and the GitHub repository include redacted captures for of
 The review reads the ledger from Meko. Only the reconciliation step opens the two local files together. If indexing is incomplete, wait for the reference to be searchable. Do not repeat writes in the same pack. The offline test suite covers the 12 original tickets, a saved two-turn handoff, and 500 price points for the rebuilt order. Measured call counts can change when a new capture needs more or fewer polling attempts. The saved traces include measured request times, not model token costs. Live calls and any provider charges are optional.
 
 All transactions, shifts and approvals are simulated. This is a solo ContextCon Challenge 7 entry. OpenAI Codex assisted with design, implementation, writing and testing.
+
+## When the evidence disagrees
+
+Open **Find the other bills**. Compare the normal $750 result with **R18 changes vendor** and **Unverified close**. Each would have cleared the spending threshold. A conflicting receipt owner or an unconfirmed shift close now stops the replay. **Two policy versions** illustrates a separate problem. The search returns $900 and $750 limits. First-hit selection would make the $775 decision depend on result order. The desk requests a manual review.
+
+**Save replay evidence** writes the current synthetic inputs, verdict and explanation to a local JSON file. Only the original scenario uses the captured inputs unchanged. The nine variations are local simulations. All files identify their mode. Run `npm test` to check the original 12 orders and 500 prices, then 1,500 invalid-evidence trials across the same prices. These are software tests, with no measurement of real-world accuracy.
+
+This rehearsal treats a manifest ID as unique across the supplied batch. It pins the three approved rules in [house.mjs](site/house.mjs) and verifies that retrieval supplied them. A real rule change requires a reviewed revision. The capture cannot independently establish that a closed ledger is truthful or that a vendor identity is genuine.

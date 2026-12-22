@@ -5,18 +5,24 @@ import {decide} from './engine.mjs'
  */
 export function reconstruct(manifest, rows, ticket, rules) {
  const seen = new Map()
- if(!manifest.closed || !Array.isArray(manifest.ids) || !manifest.ids.length ||
-   new Set(manifest.ids).size!==manifest.ids.length) throw Error('Unconfirmed shift close')
- if(ticket.show!==manifest.show || ticket.vendor!==manifest.vendor || ticket.currency!=='USD' ||
+ const valid=s=>typeof s==='string'&&s.length>0&&s===s.trim()
+ if(manifest?.closed!==true || !valid(manifest.show)||!valid(manifest.vendor)|| !Array.isArray(manifest.ids) || !manifest.ids.length ||
+   !manifest.ids.every(valid)||new Set(manifest.ids).size!==manifest.ids.length) throw Error('Unconfirmed shift close.')
+ if(!valid(ticket.ticket)||ticket.show!==manifest.show || ticket.vendor!==manifest.vendor || ticket.currency!=='USD' ||
    'prior' in ticket) throw Error('Wrong shift, vendor, currency or prefilled prior')
  let ignored=0,duplicates=0
  for(const row of rows) {
-   if(row.show!==ticket.show || row.vendor!==ticket.vendor){ignored++;continue}
+   if(!valid(row.id)||!valid(row.show)||!valid(row.vendor)||row.id===ticket.ticket)
+     throw Error('Invalid receipt identity.')
+   if(row.show!==ticket.show || row.vendor!==ticket.vendor){
+     if(manifest.ids.includes(row.id))throw Error('Receipt identity conflict. Check which show and vendor own '+row.id+'.')
+     ignored++;continue
+   }
    if(!manifest.ids.includes(row.id)||row.id===ticket.ticket||row.currency!=='USD'||
      row.status!=='posted'||!Number.isSafeInteger(row.amount)||row.amount<=0)
-     throw Error('Unexpected or invalid receipt')
+     throw Error('Unexpected or invalid receipt.')
    if(seen.has(row.id)){
-     if(seen.get(row.id)!==row.amount) throw Error('Conflicting copies')
+     if(seen.get(row.id)!==row.amount) throw Error('Conflicting copies.')
      duplicates++
    }
    seen.set(row.id,row.amount)

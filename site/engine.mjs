@@ -1,3 +1,4 @@
+import {checkedRules} from './house.mjs'
 export const examples=[
  ['Backdrop rental','North',520,1,70,0,false,'Quotes'],
  ['Haze fluid','Vale',310,1,70,465,false,'Sign off'],
@@ -13,11 +14,12 @@ export const examples=[
  ['Seat numbers','Type',82,1,28,110,false,'Delivery']
 ].map(([item,vendor,amount,quotes,minutes,prior,sign,expected],i)=>({ticket:'SD-'+(101+i),item,vendor,amount,quotes,minutes,prior,sign,expected}))
 export function decide(x,rules){
+ rules=checkedRules(rules)
  const rule=name=>rules.find(t=>t.startsWith('STAGE07-'+name+' |'))
  const cut=(k,p)=>Number(rule(k)?.match(p)?.[1])
  const cap=cut('CAP',/over \$(\d+)/),lead=cut('LEAD',/at least (\d+) minutes/),split=cut('SPLIT',/Above \$(\d+)/)
  if(![cap,lead,split].every(v=>v>0&&isFinite(v)))throw Error('Missing policy evidence. Hold for manual review.')
- if(![x.amount,x.prior,x.minutes,x.quotes].every(Number.isSafeInteger)||x.amount<=0||x.quotes<=0||x.prior<0||typeof x.sign!=='boolean')throw Error('Invalid ticket')
+ if(![x.amount,x.prior,x.minutes,x.quotes].every(Number.isSafeInteger)||!Number.isSafeInteger(x.amount+x.prior)||x.minutes<0||x.amount<=0||x.quotes<=0||x.prior<0||typeof x.sign!=='boolean')throw Error('Invalid ticket')
  let trace=[]
  function check(desk,key,seen,stop,reason,next){
   trace.push({desk,policy:rule(key),seen,stop,reason,next})

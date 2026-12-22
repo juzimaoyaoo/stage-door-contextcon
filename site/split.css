@@ -26,3 +26,9 @@
 #twoRuns>div>div{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:13px}
 #twoRuns code{overflow-wrap:anywhere}
 @media(max-width:810px){#receiptCase .invite{display:block}#receiptCase .twocol{grid-template-columns:minmax(0,1fr)}#openReceipt{margin-top:12px}#receiptCase{padding:14px}#receiptCase button{padding:9px 10px}#receiptCase .slip,#finding{padding:12px}#batch>div{grid-template-columns:27px 1fr 1fr 36px;font-size:12px;gap:4px}#batch em{font-size:11px}#scenarios{gap:5px}header div{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}header a{margin:0;font-size:12px}header b{flex:none}}
+#receiptCase .guide{padding-top:10px;color:#554735}
+#receiptCase .replaySave{margin-top:14px;background:#fffdf6;color:#163d33}
+#receiptCase .replaySave:hover{border-color:#163d33}
+#receiptCase button:focus-visible{outline:3px solid #116689;outline-offset:3px}
+#receiptCase button{white-space:normal;max-width:100%}
+#finding[data-verdict=review]{background:#f7e5d5;border-color:#c88664}

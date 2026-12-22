@@ -1,7 +1,7 @@
 // A simulation. Two commands in separate processes. No billing or purchase API.
 import {connect} from './me.mjs'
 import {reconstruct} from './site/receipt.mjs'
-import {rules} from './policy.mjs'
+import {checkedRules} from './site/house.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const mode=process.argv[2]
@@ -53,8 +53,7 @@ try{
   const got=await call('artifact_get',{content_hash:hash})
   const data=JSON.parse(Buffer.from(got.content_base64,'base64').toString('utf8'))
   const policies=await search('STAGE07-CAP STAGE07-SPLIT STAGE07-LEAD show night delivery vendor expenses')
-  const applied=policies.filter(t=>rules.includes(t))
-  assert.deepEqual([...applied].sort(),[...rules].sort())
+  const applied=checkedRules(policies)
   const result=reconstruct(data.manifest,data.receipts,ticket,applied)
   await commit('Review simulated SD-102 using the closed shift.',result)
   save(path,{id,data,ticket,applied,result,calls:m.calls})

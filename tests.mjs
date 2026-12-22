@@ -68,3 +68,27 @@ for(let n=1;n<=500;n++){
  assert.equal(approval.result,n>285?'Sign off':'Release')
 }
 console.log('SD-102 reconstructed from two receipts. Checked 500 prices, exclusions, duplicates, missing receipts and conflicting amounts.')
+
+const altered=night.policies.find(p=>p.includes('SPLIT')).replace('$750','$900')
+const clean=JSON.stringify(night)
+for (const policy of [[altered,...rules],[...rules,altered],rules.map(p=>p.includes('SPLIT')?altered:p),[...rules,'STAGE07-LEAD | 0']]){
+ assert.throws(()=>reconstruct(close,bills,night.ticket,policy),/Policy conflict/)
+}
+assert.deepEqual(reconstruct(close,bills,night.ticket,[...rules,...rules].reverse()),night.recorded)
+for(const value of [null,false,0,1,[],'true','false',undefined])assert.throws(()=>match(bills,{amount:285},{...close,closed:value}),/Unconfirmed/)
+for(const source of bills.slice(0,2))for(const fields of [{vendor:'Lift'},{show:'Night09'}]){
+ const extra={...source,...fields}
+ for(const copy of [[extra,...bills],[...bills,extra]])assert.throws(()=>match(copy,{amount:285}),/identity conflict/)
+}
+for(const field of ['show','vendor','id'])assert.throws(()=>match([{...bills[0],[field]:' '},...bills]),/identity/)
+assert.throws(()=>decide({...examples[1],amount:Number.MAX_SAFE_INTEGER},rules))
+assert.throws(()=>decide({...examples[1],minutes:-1},rules))
+for(let n=1;n<=500;n++){
+ const t={...night.ticket,amount:n}
+ const evaluate=(m,rows,policy)=>reconstruct(m,rows,t,policy)
+ assert.throws(()=>evaluate(close,[...bills,{...bills[1],vendor:'Lift'}],rules),/identity conflict/)
+ assert.throws(()=>evaluate({...close,closed:'false'},bills,rules),/Unconfirmed/)
+ assert.throws(()=>evaluate(close,bills,[altered,...rules]),/Policy conflict/)
+}
+assert.equal(JSON.stringify(night),clean)
+console.log('1,500 invalid-evidence trials held for review. Verified policy order, typed close, receipt identity and unchanged capture.')
