@@ -67,3 +67,11 @@ Open **Find the other bills**. Compare the normal $750 result with **R18 changes
 **Save replay evidence** writes the current synthetic inputs, verdict and explanation to a local JSON file. Only the original scenario uses the captured inputs unchanged. The nine variations are local simulations. All files identify their mode. Run `npm test` to check the original 12 orders and 500 prices, then 1,500 invalid-evidence trials across the same prices. These are software tests, with no measurement of real-world accuracy.
 
 This rehearsal treats a manifest ID as unique across the supplied batch. It pins the three approved rules in [house.mjs](site/house.mjs) and verifies that retrieval supplied them. A real rule change requires a reviewed revision. The capture cannot independently establish that a closed ledger is truthful or that a vendor identity is genuine.
+
+## Can the next shift explain the decision?
+
+Choose **2-minute check** before opening the walkthrough. Each of the twelve original orders has three expandable source cards. Pick the desks that have unfinished work and check the answer. An order with no blockers needs no checkboxes. The result shows anything missed or incorrectly flagged. Time starts when the case opens, includes the time to read it and never locks the user out. Switching cases restarts it. The exercise records neither a user identity nor a server-side score.
+
+For SD-107, use **Show the handoff**. Each step rebuilds the three checks from the redacted trace and the corresponding prefix of the saved handoff. Compare the original turn to each changed value. The **Save original shift brief** button produces a plain-text handoff for any ticket with its rules, three timestamps and tool round trips. Replayed changes cannot overwrite that export.
+
+A field test would ask first-time readers to explain the original decision, identify every blocker and describe the minimum remedies before two minutes elapse. Matching a checklist is a limited proxy for that task. We have no independent timing or usability results yet. The software tests cover all eight possible selections on each of twelve orders.

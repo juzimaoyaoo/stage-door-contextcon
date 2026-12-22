@@ -1,3 +1,5 @@
+import {brief} from './brief.mjs'
+import {cards} from './explain.mjs'
 import {record} from './handoff.mjs'
 import {checkpoint,checkTicket} from './chain.mjs'
 import {decide} from './engine.mjs'
@@ -17,17 +19,21 @@ export function tour(pick){
  verify()
  let k=-1
  const el=$('follow')
+ const snapshots=[0,1,2].map(n=>brief(order,record.times[order.x.ticket],proof.actions.slice(0,n)))
+ const [base,after] = snapshots.map(s=>s.order)
+ const amount=base.amount+base.prior
  const stages=[
-  ['01 / House rules','Two holds','The riser arrives 16 minutes before curtain. The crew needs 30. The vendor total is $955.'],
-  ['02 / Stage manager','Still on hold','Delivery moves 14 minutes earlier. The crew clears it. The vendor total still needs approval.'],
-  ['03 / Producer','Released in replay','A second process reads the saved handoff. Producer sign-off clears the $955 total.']
+  ['01 / Order received','Two holds','The riser arrives '+base.minutes+' minutes before curtain. The invoice also pushes vendor spending past the limit.'],
+  ['02 / Stage manager','Still on hold','Delivery moves '+(after.minutes-base.minutes)+' minutes earlier. The signature is still missing.'],
+  ['03 / Producer','Released in replay','A second process recovers the change. The producer signs for $'+amount+'.']
  ]
  const labels=['Show the handoff →','Move delivery earlier →','Resume as producer →','Back to the original']
- const notes=['','$745 order + $210 already spent = $955. The quote count is fine. Two separate checks stop the order.','The first process has stopped. Meko holds the timing fix. The next process has to recover it before it can sign.','The recovered message matched the original fix. Both recorded changes are in the downloaded file. The initial ticket is still on hold.']
+ const notes=['','The first recorded decision needs two people. Open any card to see its source.','The first process stops. Meko retains the new delivery time for the next shift.','The second process recovered the timing fix before signing. The original ticket is unchanged.']
  function render(){
- el.innerHTML='<div class="lead"><div><small>Guided replay &nbsp; / &nbsp; SD-107 &nbsp; / &nbsp; 3 steps</small><h2>Why did an on-time delivery still fail?</h2><p>Follow a $745 order through a change of shift. Two people have to clear it.</p></div><button id="forward" class="'+(k===2?'restart':'')+'">'+labels[k+1]+'</button></div>'+
- (k<0?'':'<div class="trail">'+stages.map(([l,title,copy],j)=>'<button class="'+(k===j?'selected':'')+'" data-step="'+j+'" aria-pressed="'+(k===j)+'"><small>'+l+'</small><b>'+title+'</b><span>'+copy+'</span></button>').join('')+'</div><div role="status" class="caption">'+notes[k+1]+'</div><details><summary>Inspect '+proof.calls.length+' Meko calls across both processes</summary><ol>'+proof.calls.map((t,i)=>(i===proof.split?'<li class="split">First process stopped. New process retrieves the checkpoint.</li>':'')+'<li>'+(i+1)+' '+esc(t.name)+' · '+t.ms+' ms</li>').join('')+'</ol><p>Times include network latency. Repeated reads wait for the stored turn. These are recorded calls on simulated orders. The browser replays them locally.</p><a href="SD-107.json" download>Download both decisions · '+proof.artifactBytes+' bytes</a></details>')
- function set(j){k=j;pick(k<0?1:6);render();$('forward').focus({preventScroll:true})}
+ el.innerHTML='<div class="lead"><div><small>Guided replay &nbsp; / &nbsp; SD-107 &nbsp; / &nbsp; 3 steps</small><h2>Why was the $'+base.amount+' order still on hold?</h2><p>The crew fixed the delivery time. One more decision stood between them and opening night.</p></div><button id="forward" class="'+(k===2?'restart':'')+'">'+labels[k+1]+'</button></div>'+
+ (k<0?'':'<div class="trail">'+stages.map(([l,title,copy],j)=>'<button class="'+(k===j?'selected':'')+'" data-step="'+j+'" aria-pressed="'+(k===j)+'"><small>'+l+'</small><b>'+title+'</b><span>'+copy+'</span></button>').join('')+'</div><div role="status" class="caption"><b>'+esc(snapshots[k].verdict)+'</b><span>'+esc(notes[k+1])+'</span></div><div id="whyArea"></div><details><summary>Inspect '+proof.calls.length+' Meko calls across both processes</summary><ol>'+proof.calls.map((t,i)=>(i===proof.split?'<li class="split">First process stopped. New process retrieves the checkpoint.</li>':'')+'<li>'+(i+1)+' '+esc(t.name)+' · '+t.ms+' ms</li>').join('')+'</ol><p>Times include network latency. Repeated reads wait for the stored turn. These are recorded calls on simulated orders. The browser replays them locally.</p><a href="SD-107.json" download>Download both decisions · '+proof.artifactBytes+' bytes</a></details>')
+ if(k>=0)$('whyArea').append(cards(snapshots[k]))
+ function set(j){k=j;pick(window.ledger.findIndex(r=>r.x.ticket===(k<0?'SD-102':'SD-107')));render();$('forward').focus({preventScroll:true})}
  $('forward').onclick=()=>set(k===2?-1:k+1)
  for(const button of el.querySelectorAll('[data-step]'))button.onclick=()=>set(Number(button.dataset.step))
  }

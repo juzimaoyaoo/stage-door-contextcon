@@ -1,3 +1,4 @@
+import {practice,saveBrief} from './explain.mjs'
 import {tour,augment,compare} from './walk.mjs'
 let rows=window.ledger,current=rows[1],onlyHolds=false
 const node=s=>document.getElementById(s),esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -28,8 +29,14 @@ function draw(){
  compare(current,copy)
  }
  augment(current)
+ const original=current
+ const link=document.createElement('button');link.className='saveBrief';link.textContent='Save original shift brief ↓'
+ link.onclick=()=>saveBrief(original)
+ node('evidence').after(link)
 }
 node('filter').onclick=()=>{onlyHolds=!onlyHolds;if(onlyHolds&&current.result==='Release')current=rows[1];node('filter').textContent=onlyHolds?'Show all':'Holds only';draw()}
 draw()
 
 tour(index=>{current=rows[index];onlyHolds=false;node('filter').textContent='Holds only';draw()})
+
+practice(rows)

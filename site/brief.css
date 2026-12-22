@@ -1,0 +1,52 @@
+#briefDialog{padding:0;width:min(900px,95vw);max-height:90dvh;overflow:auto;border-radius:16px;border:1px solid #d2cebc;background:#fffcf5;color:#182f28;box-shadow:0 24px 60px #102d2640}
+#briefDialog::backdrop{background:#0c2a22ab}
+.briefHead,#briefContent{padding:18px 24px}
+.briefHead{background:#163d32;color:#fff8e6}
+.briefHead .spread{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.briefHead select{font-size:15px;max-width:100%;min-width:0;padding:7px;border-radius:5px;background:#fff8e6;color:#162e29}
+#endBrief{padding:6px 12px;border-color:#aec9b7;color:white;background:transparent}
+#briefTitle{margin:17px 0 0;font-size:clamp(25px,4vw,32px);line-height:1.15}
+#briefTitle:focus{outline:none}
+#briefStart{padding:8px 14px;border-color:#efbc85;color:#153e34;background:#ffcd95;font-size:14px;font-weight:700}
+#briefStart:hover,.checkAnswer:hover{filter:brightness(.93)}
+#briefContent .intro{margin:0 0 14px;max-width:72ch;color:#31443d}
+.whyGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.whyCard{border:1px solid #d7d7c7;border-top:4px solid #7e9089;border-radius:9px;padding:13px 14px;background:white;color:#263d36;font-size:14px;overflow-wrap:anywhere}
+.whyCard.no{border-top-color:#bd5737}.whyCard.yes{border-top-color:#368162}
+.whyLabel{display:flex;justify-content:space-between;gap:4px;font-size:13px;flex-wrap:wrap}
+.whyLabel b{color:#22604a;font-size:12px}.no .whyLabel b{color:#963511}
+.whyCard .fact{display:block;font:700 19px/1.22 Georgia,serif;margin:10px 0 6px}
+.whyCard .whyProof,#follow .whyCard .whyProof{padding:7px 0 0;margin:8px 0 0;background:transparent;color:#1a4d3b;border-top:1px solid #dcdccf}
+.whyProof summary,#follow .whyProof summary{font-size:13px;color:#134e40;font-weight:600;cursor:pointer}
+.whyProof p,#follow .whyProof p{font-size:13px;margin:6px 0}
+.whyProof .turn{color:#475a53;font-size:12px;font-variant-numeric:tabular-nums}
+.whyProof .changed{margin-top:6px;font-size:12px;color:#844721}
+.desks{border:0;padding:0;margin:17px 0;display:flex;flex-wrap:wrap;gap:8px}
+.desks legend{font-weight:600;margin-bottom:7px}
+.pick{padding:10px 14px;background:white;border:1px solid #b8beb4;border-radius:7px;display:flex;align-items:center;gap:7px;cursor:pointer;color:#223d32;font-weight:600}
+.pick:has(:checked){background:#f9e2cb;border-color:#ab6138}
+.pick input{width:17px;height:17px;accent-color:#275947;margin:0}
+.assessment{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin-top:17px}
+.assessment button,.saveBrief{padding:10px 15px;font-size:14px}
+.checkAnswer{background:#164c3a;color:white}
+.report{background:#fae3cf;border-left:4px solid #a74a25;padding:12px 16px}
+.report.done{background:#e0efdd;border-color:#327253}
+.report:focus{outline:none}.timing{font-size:13px;color:#4e5e54;display:block;margin-top:4px}
+#follow .whyGrid{padding:0 24px 15px}
+#follow .caption{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#follow .caption b{white-space:nowrap;color:#ffcc99}
+#follow .lead small{letter-spacing:1.3px}
+#follow .trail button{min-height:0}
+#follow .trail b{margin:3px 0}
+#follow .trail h3{margin:0}
+#follow .trail .selected{outline-offset:2px}
+.saveBrief{margin:7px 0 12px}
+#follow button:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #e39247;outline-offset:2px}
+@media(max-width:760px){.whyGrid{grid-template-columns:1fr;gap:7px}
+#follow .whyGrid{padding:0 16px 14px}.whyCard{padding:10px 12px}
+#follow .caption{display:block}#follow .caption b{display:block;margin-bottom:6px}
+.whyCard .fact{font-size:17px;margin:5px 0}.briefHead,#briefContent{padding:13px}
+.briefHead label{display:block;min-width:0}.pick{padding:9px}.briefHead .spread{gap:8px}
+#briefDialog{max-height:95dvh}.desks{gap:6px}#briefStart{font-size:13px;padding:8px 10px}
+header{flex-wrap:wrap;gap:9px}header div{display:flex;align-items:center;flex-wrap:wrap;gap:7px}header a{margin-left:0}#follow .lead button{max-width:100%;white-space:normal}}
+.whyCard .prior{color:#48584d;font-size:13px;margin-bottom:4px}

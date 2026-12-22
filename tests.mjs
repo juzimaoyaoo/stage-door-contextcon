@@ -92,3 +92,34 @@ for(let n=1;n<=500;n++){
 }
 assert.equal(JSON.stringify(night),clean)
 console.log('1,500 invalid-evidence trials held for review. Verified policy order, typed close, receipt identity and unchanged capture.')
+
+import {brief,grade,handoffText} from './site/brief.mjs'
+const desks=['Stage manager','Buyer','Producer']
+let cases=0
+for(const ticket of receipt){
+ const ms=record.times[ticket.x.ticket],s=brief(ticket,ms)
+ const expected=ticket.trace.filter(t=>t.stop).map(t=>t.desk)
+ assert.deepEqual(s.holds,expected)
+ for(let mask=0;mask<8;mask++){
+  const selected=desks.filter((d,i)=>mask&(1<<i))
+  const g=grade(s,selected)
+  assert.equal(g.correct,selected.join('|')===expected.join('|'))
+  cases++
+ }
+ const text=handoffText(s)
+ assert(text.includes(ticket.x.ticket))
+ assert(ticket.recorded.every(t=>text.includes(t)))
+ assert(ticket.trace.every(t=>text.includes(t.policy)))
+ assert.throws(()=>brief(ticket,ms.slice(1)))
+ assert.throws(()=>brief({...ticket,recorded:[]},ms))
+ assert.throws(()=>grade(s,['Director']))
+ assert.throws(()=>grade(s,[desks[1],desks[1]]))
+}
+const first=brief(row,record.times['SD-107'])
+const second=brief(row,record.times['SD-107'],actions.slice(0,1))
+const third=brief(row,record.times['SD-107'],actions)
+assert.deepEqual([first.holds,second.holds,third.holds],[['Stage manager','Producer'],['Producer'],[]])
+assert.throws(()=>handoffText(second))
+assert.throws(()=>brief(row,record.times['SD-107'],[{...actions[0],change:{minutes:99}}]))
+assert.equal(cases,96)
+console.log('96 desk selections, 12 shift briefs and 3 handoff states replayed. Mismatched actions, timestamps and altered exports rejected.')
