@@ -3,6 +3,14 @@ A small theater can lose an entire evening to one late package. See the evidence
 
 [Open the desk](https://stage-door-bx26.surge.sh/) · [56 second film](https://stage-door-bx26.surge.sh/demo.mp4) · [Audit CSV](https://stage-door-bx26.surge.sh/audit.csv)
 
+## Can you explain the next order?
+
+[Take the night shift](https://stage-door-bx26.surge.sh/shift.html) or [unzip the standalone exercise](https://stage-door-bx26.surge.sh/shift-kit.zip) and open `shift.html` directly. Choose the bills that belong to this purchase, then decide who acts next. The result shows whether you had the right evidence as well as the right answer. Save your notes to see the reasoning behind each decision.
+
+The first case uses SD-102 and its two recorded Meko conversations. Five local variations change the quote, duplicate a scan, remove or recover a bill, and provide a signature. They make no new model requests. The timer measures your own attempt. There is no independent study of first-time users.
+
+With Node.js 22 or later, run `node site/trial-test.mjs` to replay all 312 combinations of evidence and action, plus 16 malformed records. Run `node tests.mjs` for the original desk tests. Serve the repo with `python3 -m http.server 8100 --directory site --bind 127.0.0.1` and visit http://127.0.0.1:8100/shift.html. Only the hosted film, extra comparison and download links need a connection.
+
 ## Try this in a minute
 
 1. Select **Find the other bills**. A $310 purchase looks safe if the previous shift spent nothing. The reviewer retrieves R17 and R18 and finds $465 already committed to Vale. At $775, ordering needs a producer.
