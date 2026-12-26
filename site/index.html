@@ -10,6 +10,65 @@
 <header><b><i>✳</i> Stage Door</b><div><button id="briefStart" aria-haspopup="dialog" disabled>2-minute check</button> <a href="audit.csv" download>Audit CSV</a><a href="https://github.com/juzimaoyaoo/stage-door-contextcon">GitHub</a><a href="https://stage-door-bx26.surge.sh/demo.mp4">Film ↗</a></div></header>
 <main><div class="toolbar"><div><small>Opening night &nbsp; / &nbsp; Synthetic orders · Recorded Meko traces</small><h1>Can we place this order?</h1></div><div class="nums"><div><b>12</b><span>Tickets</span></div><div><b>36</b><span>Checks</span></div><div><b id="stops"></b><span>On hold</span></div></div></div>
 <section class="audition"><div><strong>Four receipts. Which two count?</strong><span>Pick the evidence behind a $310 order, then decide whether to release it.</span></div><a href="./shift.html">Take the night shift →</a></section>
+<style>
+#rescue{margin:16px 0;padding:clamp(16px,3vw,28px);border-radius:12px;background:#133932;color:#fbf4df}
+#rescue summary{cursor:pointer;font-size:1.2rem;font-weight:650}
+#rescue p{margin:10px 0}
+#rescue select,#rescue button{font:inherit;background:#ffedbb;color:#17352d;border:0;border-radius:5px;padding:10px;max-width:100%}
+#rescue .routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:8px;margin:14px 0}
+#rescue .routes button{text-align:left;display:flex;flex-direction:column;gap:5px;border:2px solid transparent;cursor:pointer}
+#rescue .routes button[aria-pressed=true]{background:#cceade;border-color:#63bb96}
+#rescue .routes button:disabled{background:#214a42;color:#d3e6da;cursor:default}
+#rescue button:focus-visible,#rescue select:focus-visible{outline:3px solid white;outline-offset:2px}
+#rOutcome{font-size:1.16rem;color:#ffe6a4}#rProof{padding-top:10px;border-top:1px solid #527267}
+</style>
+<details id="rescue" open><summary>Can a delivery change alone save the show?</summary>
+<p>Replay a single order. Test a fix at each desk and see what still prevents release.</p>
+<label>Case &nbsp;<select id="rCase"></select></label> <button id="rReset">Reset fixes</button>
+<p id="rBill"></p><div id="rActions" class="routes"></div>
+<div role="status"><strong id="rOutcome"></strong><p id="rProof"></p></div>
+<p>Rehearsal only. No order, signature or recorded Meko evidence changes.</p></details>
+<script type="module">
+import {examples,decide} from './engine.mjs'
+import {rules} from './house.mjs'
+function rehearse(x,mask){
+ const before=decide(x,rules).trace
+ const apply=m=>decide({...x,...(m&1?{minutes:Math.max(30,x.minutes)}:{}),...(m&2?{quotes:Math.max(2,x.quotes)}:{}),...(m&4?{sign:true}:{})},rules)
+ const blocked=before.reduce((n,t,i)=>t.stop?n|(1<<i):n,0)
+ const path=apply(mask&blocked)
+ const plans=Array.from({length:8},(_,m)=>m).filter(m=>!(m&~blocked)&&apply(m).result==='Release')
+ const minimum=plans.sort((a,b)=>a.toString(2).replaceAll('0','').length-b.toString(2).replaceAll('0','').length)[0]
+ return {before,path,minimum,blocked}
+}
+const getR=id=>document.getElementById('r'+id)
+const menu=getR('Case')
+examples.forEach((x,i)=>menu.add(new Option(x.ticket+' · '+x.item,i)))
+menu.value='6'
+let done=0
+const cards=[1,2,4].map(bit=>{
+ const b=document.createElement('button')
+ b.onclick=()=>{done^=bit;paintR()}
+ getR('Actions').append(b);return b
+})
+function paintR(){
+ const x=examples[+menu.value],{before,path,minimum}=rehearse(x,done)
+ getR('Bill').textContent=x.vendor+' · $'+x.amount+' order + $'+x.prior+' prior spend = $'+(x.amount+x.prior)+' for this show.'
+ path.trace.forEach((t,i)=>{
+   const b=cards[i],on=Boolean(done&(1<<i)),title=document.createElement('strong')
+   b.disabled=!before[i].stop;b.setAttribute('aria-pressed',String(on))
+   title.textContent=t.desk+' · '+(on?'Fixed':t.stop?'Hold':'Clear')
+   b.replaceChildren(title,t.seen)
+   const note=document.createElement('span')
+   note.textContent=on?'Undo fix':t.stop?before[i].next:t.reason
+   b.append(note)
+ })
+ const left=path.trace.filter(t=>t.stop),min=before.filter((t,i)=>minimum&(1<<i))
+ getR('Outcome').textContent=left.length?'On hold · '+left.map(t=>t.desk).join(' + '):'Ready for release in this simulation'
+ getR('Proof').textContent=min.length?'Shortest route from the original order ('+min.length+'). '+min.map(t=>t.next).join(' '):'The original order already meets all three policies.'
+}
+menu.onchange=getR('Reset').onclick=()=>{done=0;paintR()}
+paintR()
+</script>
 <section id="follow" aria-label="Recorded handoff"></section><section id="receiptCase" aria-labelledby="receiptTitle">
 <div class="invite"><div><small>Try a second case &nbsp; / &nbsp; SD-102</small>
 <h2 id="receiptTitle">Would you approve this $310 order?</h2>
