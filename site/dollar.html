@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One dollar before curtain · Stage Door</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f5ea;color:#14372e;font:17px/1.45 system-ui;margin:0}main,nav{max-width:960px;margin:auto;padding:0 5%}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}nav{padding-block:18px}a{color:inherit;text-underline-offset:4px}header{background:#103f35;color:#fff9e6;padding:32px 0 46px;position:relative;overflow:hidden}header:after{content:"";position:absolute;background:#eaac5224;inset:0;clip-path:polygon(87% 0,95% 0,77% 100%,37% 100%);pointer-events:none}
+h1,h2,.price{font:600 clamp(35px,6vw,62px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:10px 0}h2{font-size:31px}p{margin:8px 0}.eyebrow,small{font:700 13px/1.5 ui-monospace,monospace;letter-spacing:.06em}header small{color:#ffd188}article,section,details{background:#fffdf7;border:1px solid #cdc9b9;border-radius:10px;padding:clamp(14px,3vw,24px);margin:14px 0}article{flex:1;min-width:0;position:relative;margin:0}article+article{background:#ffedcf;border-color:#dfaf6a}.pair{display:flex;gap:12px;margin:-24px 0 15px}.price{font-size:42px;display:block}.status{color:#993719}.pass{color:#135e40}button,summary,label{cursor:pointer;font:inherit;font-weight:650}button{border:1px solid #134438;border-radius:7px;padding:11px 15px;background:#14483b;color:white}button:hover,button:focus-visible{background:#215d50}button.alt{color:#14372e;background:transparent}button.alt:hover,label:hover{background:#f3e9d4}input{width:19px;height:19px;accent-color:#174a39;vertical-align:middle}label{display:block;padding:8px 0}#choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}#choices button{flex:1;min-width:140px}ul{padding-left:1.1em}li{margin:7px 0}.audit{padding:12px 0;border-top:1px dashed #b1b9a7}#response{background:#ffedcf;border-left:4px solid #bb6529;padding:10px 14px;margin-top:14px}#verdict{font-size:22px;font-weight:700}details{font-size:15px}summary{font-size:17px}code{overflow-wrap:anywhere}footer{font-size:15px;padding:14px 0 38px}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ce6827;outline-offset:3px}
+@media(max-width:540px){body{font-size:16px}.pair{gap:6px}.price{font-size:35px}article{padding:12px}small{font-size:12px}.pair p{font-size:14px}#choices button{min-width:100%}}
+@media print{header,body,section,article{color:#000;background:white!important}button,footer,nav,#quiz,#lab,details{display:none}header,section{padding:8px 0;border:none}body{font-size:13px}.pair{margin:10px 0}h1,h2,.price{font-size:24px}header small{color:black}}
+</style></head><body>
+<nav><a href="./index.html">← Stage Door</a><small>SD-113 / ENCORE</small></nav>
+<header><main><small>FINCH LIGHTING　 ·　 ONE FOLLOW SPOT</small><h1>One dollar before curtain</h1><p>The crew approved a light. Finch revised the price before anyone placed the order.<br>Both versions are still in the file. Can the crew buy it?</p></main></header>
+<main><div class="pair"><article><small>01 / ORIGINAL</small><b class="price">$500</b><p>Approved at $750 total</p></article><article><small>02 / REPLACES 01</small><b class="price">$501</b><p>One supplier, one bid</p></article></div>
+<p>Earlier spend with Finch for this show was $250. Delivery is 45 minutes before curtain. The producer hasn't signed.</p>
+<p id="loading" role="status">Hold for verification. Loading the recorded handoff…</p>
+<div hidden id="app">
+<section id="quiz"><small>YOUR CALL</small><h2>What does the crew need?</h2>
+<p>Over $500 per order takes two independent quotes. Over $750 with one vendor takes a producer signature. Allow 30 minutes for setup.</p>
+<div id="choices"><button>Nothing else</button><button>A second quote</button><button>A signature</button><button>Both steps</button></div></section>
+<div id="answer" hidden><section><small>RECORDED DECISION / REPLAYED LOCALLY</small><h2 tabindex="-1" id="headline">Hold for two reasons</h2>
+<p id="feedback"></p><p>Revision 2 replaces the first price. Counting both would invent a $1,251 bill. Using the first alone would release the wrong order.</p>
+<div id="facts"></div><p><strong>Next move</strong>　Get a competing bid and a producer signature on the combined $751.</p>
+<div class="row"><button class="alt" id="again">Try again</button><button id="report">Print decision</button></div></section>
+<section id="lab"><small>LOCAL SIMULATION / NO WRITES</small><h2>Can you clear the hold?</h2>
+<label><input type="checkbox" id="quote"> Add an independent quote</label>
+<label><input type="checkbox" id="signed"> Sign the combined amount</label>
+<label><input type="checkbox" id="missing"> Lose revision 2 in transit</label>
+<div id="response" role="status"><div id="verdict"></div><div id="next"></div></div></section></div>
+<details><summary id="trace">Recorded calls</summary>
+<p>Three separate processes, each with its own Meko conversation and agent ID. These are scripted roles using synthetic orders. Times measure individual tool calls, including network latency and readback retries.</p><div id="logs"></div>
+<p>Private identifiers were removed. Replay checks consistency with the published rules. It cannot authenticate the provider.</p>
+<a href="./relay.json" download>Download the recorded handoff</a></details>
+</div><footer><a href="./shift.html">Take the night shift →</a><a href="https://github.com/juzimaoyaoo/stage-door-contextcon">Inspect the code ↗</a></footer></main>
+<script type="module" src="dollar.mjs"></script></body></html>

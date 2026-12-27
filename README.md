@@ -3,6 +3,16 @@ A small theater can lose an entire evening to one late package. See the evidence
 
 [Open the desk](https://stage-door-bx26.surge.sh/) · [56 second film](https://stage-door-bx26.surge.sh/demo.mp4) · [Audit CSV](https://stage-door-bx26.surge.sh/audit.csv)
 
+## One dollar before curtain
+
+[Try the price revision](https://stage-door-bx26.surge.sh/dollar.html) · [Recorded handoff](site/relay.json) · [Replay checks](check-relay.mjs)
+
+Two versions of one quote survive a shift change. Decide what the buyer owes the producer, then test what happens if the replacement disappears. Print the recorded decision separately from your local experiments.
+
+Three scripted roles ran as separate Node processes with different agent IDs and conversations in the same Meko data pack. The buyer wrote a synthetic order, the second process located it through memory and published a replacement, and the third fetched both artifacts and the rules. Each process retrieved its recorded turn and checked it against its outgoing message. The 28 calls include repeated reads until the turn appeared. No generative model made the decision. The public log is redacted and is not a provider attestation. A known dispatch count of two is required to detect a missing update. This exercise does not discover unknown later revisions.
+
+Serve the site with the command below and open /dollar.html. Run `node check-relay.mjs` offline to verify the trace, boundary cases and all eight recovery states. To capture a new run, set MEKO_KEY and MEKO_PACK as described below, install dependencies and seed the rules once. From the repo root create a private sibling directory `../vault` with mode 700. Choose a fresh lowercase alphanumeric tag of 6–20 characters. Run `node relay.mjs request yourtag`, then repeat for amend and review, in order. Only after all three readbacks succeed, run `node relay-export.mjs yourtag` to replace the public fixture. Keep the sibling directory private. Network calls require a Meko account. No credentials are needed for replay.
+
 ## Can you explain the next order?
 
 [Take the night shift](https://stage-door-bx26.surge.sh/shift.html) or [unzip the standalone exercise](https://stage-door-bx26.surge.sh/shift-kit.zip) and open `shift.html` directly. Choose the bills that belong to this purchase, then decide who acts next. The result shows whether you had the right evidence as well as the right answer. Save your notes to see the reasoning behind each decision.
