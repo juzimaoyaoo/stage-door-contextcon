@@ -1,7 +1,39 @@
-# Stage Door
-A small theater can lose an entire evening to one late package. See the evidence behind a hold, then test the smallest change that could release the order.
+# Stage Door · One dollar before curtain
 
-[Open the desk](https://stage-door-bx26.surge.sh/) · [56 second film](https://stage-door-bx26.surge.sh/demo.mp4) · [Audit CSV](https://stage-door-bx26.surge.sh/audit.csv)
+A theater clears a $500 light. The supplier changes the price to $501 just as the buying shift changes. One dollar now requires both a competing bid and a producer’s signature. Can the next shift show exactly why?
+
+**[Open the audit desk](https://stage-door-bx26.surge.sh/review.html)** · [Trace report](site/recorded-audit.txt) · [Recorded handoff](site/relay.json) · [56-second film about SD-107](https://stage-door-bx26.surge.sh/demo.mp4)
+
+### Start here, offline
+
+Open **site/review.html** directly. The page contains the code and evidence for this exercise. No setup, server, analytics, key or network calls. Other pages and the film are separate.
+
+1. Read the three slips. The earlier $250 brings the revised total to $751. Open **Follow the evidence** to see the handoffs, the write to shared memory, the reads and the final review.
+2. Add the independent bid and sign $751. Save a checkpoint, start over and load the file. The desk replays the two steps. Now raise the price to $502. A $751 signature no longer covers $752. The local drill requires fresh evidence for this revision.
+3. Start over and **Lose revision 2**. The old, cheaper quote would pass. The dispatch lists two quotes, so the desk waits for the missing one.
+4. Choose SD-102 to trace the earlier bills, or SD-107 to inspect the interrupted approval in the film. Save the full audit and compare it with the included report.
+
+The original 12 orders had 36 recorded checks, five clear and seven held. The expanded report adds one order, SD-113, using the latest recorded version. It counts the 72 original tool calls, 17 ledger calls, 15 resume calls and 28 quote handoff calls once each. Across those 132 calls, 43 wrote messages and 19 searched context. Times are summed request round trips including retries. They exclude initial seeding and do not measure elapsed time, model tokens or cost.
+
+Three separate scripted roles used the same Meko datapack for SD-113. Revision 3, approvals and lost documents are **local simulations** and never enter that report. Portable checkpoints check internal consistency, without proving authorship, preventing rollback or discovering unannounced revisions. Evidence links and explanations come from redacted field values and instrumented tool calls. The page does not claim a Meko Portal export, use of a generative model for purchases, or an independent user study.
+
+### Reproduce in Node.js 22+
+
+    node verify.mjs
+    node read-audit.mjs > replay.txt
+    diff site/recorded-audit.txt replay.txt
+
+No installation for these commands. The offline suite checks the desk, the shift exercise, the original release planner, the three-role quote trace, retrieval, resumable revisions, the cross-case report and the actual embedded page bundle in a minimal DOM harness. Its snapshot checks target this released capture. The 101 simulated action prefixes are exhaustive only for the five defined actions with at most one missing-document episode and one extra revision. A control that carries old approvals across prices would wrongly clear 30 of the prefixes. No real error rate is inferred.
+
+To rebuild the single-file page from the supplied capture, run `npm install`, `npm run build`, then `node verify.mjs`. The bundler is esbuild 0.25.12. For the SDK integration test run `npm run test:sdk`. It uses a local in-memory MCP server and the production client adapter with synthetic transport envelopes. Both tests work without a Meko account. Keep new live captures in a separate checkout. A full refresh of recorded data also needs the matching timings in site/handoff.mjs, the offline page rebuilt and new snapshot expectations checked.
+
+### Optional fresh readback from Meko
+
+After your own three-role run below, set MEKO_KEY and MEKO_PACK for that datapack. Set MEKO_TAG to the dispatch tag. Set MEKO_REQUEST, MEKO_AMEND and MEKO_REVIEW to the three private conversation IDs from your own run. Supply these through your environment only. With dependencies installed run `node recheck.mjs --live`. The public download contains no credentials or private locators. Check your plan and data permissions before any live calls.
+
+This separate audit process uses the owning agent scope on each `conversation_get`. It reads both memory pointers with `context_search`, retrieves both artifacts with `artifact_get`, then searches for the three policies. It compares the recorded inputs and recomputed decision with the three saved turns and the known rehearsal fixture. A successful pass involves eight reads. It requests no writes. Network reads may still incur usage and provider telemetry. The output counts titles matched when returned by the service. Without titles it can only compare the supplied locators and contents. Identical runs are not independently distinguishable. The new readback client has been tested against an in-memory MCP server, without a new live run. See the [Meko MCP reference](https://docs.mekodata.ai/reference/mcp-server/).
+
+---
 
 ## One dollar before curtain
 

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage Door · A dollar before curtain</title>
+<style>
+:root{--ink:#103c33;--paper:#faf7ed;--line:#c8cfbf;--rust:#a13617;--gold:#ffcb77;--muted:#486259}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}a{color:inherit;text-underline-offset:4px}main,nav,.frame,footer{width:min(92%,1030px);margin:auto}
+nav,.line,.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav,.line{justify-content:space-between}
+nav{padding:15px 0}nav a{text-decoration:none;font:bold 24px/1 Georgia}nav strong{color:var(--rust)}
+h1,h2,h3,p{margin:0}h1,h2,.amount{font:normal clamp(34px,5.1vw,60px)/1.06 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:clamp(26px,4vw,34px)}h3{font-size:18px;line-height:1.3}
+p+p{margin-top:6px}.cap,.chip,small{font:bold 12px/1.45 ui-monospace,monospace;letter-spacing:.075em;text-transform:uppercase}
+header{background:#103c33;color:#fffcf1;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,#ffcf8600,#ffcf8626);clip-path:polygon(79% 0,98% 0,73% 100%,32% 100%);pointer-events:none}
+.frame{padding:26px 0 30px;position:relative}.frame>.cap{color:var(--gold)}
+h1{margin:10px 0 12px}h1 em{color:var(--gold)}.frame>p:last-child{max-width:70ch;font-size:17px}
+.tape,.two,.facts{display:grid;gap:13px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tape{border:1px solid var(--line);gap:0;background:#fffef9;margin-top:22px}.tape>div{padding:17px 20px}
+.tape>div+div{border-left:1px dashed #b2beae}.tape>div:last-child{background:#ffe9ce}
+.amount{display:block;margin:6px 0;font-size:40px}.hold{color:var(--rust)}.ok{color:#156145}
+small,.sub,.note,footer{color:var(--muted)}.sub,.note,footer{font-size:14px}.note{padding:10px 0}
+details{border-top:1px solid var(--line);margin:13px 0 0;padding-top:12px}
+details>p,.facts{margin-top:10px}summary{cursor:pointer;font-weight:650}
+button,select,.button{font:inherit;max-width:100%;color:inherit;cursor:pointer;background:#fffefa;padding:10px 13px;border:1px solid #aab9ac;border-radius:6px;font-weight:600}
+button:hover,.button:hover,select:hover{background:#f5e6c6}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cd642c;outline-offset:3px}
+button.primary{background:var(--ink);color:white;border-color:var(--ink)}button.primary:hover{background:#23594b}
+section{margin:24px 0}#lab{background:#fffef9;border:1px solid #c8cfbf;border-radius:9px;padding:clamp(15px,3vw,26px)}
+#lab h2,#book h2{margin:5px 0 10px}.two{grid-template-columns:1.1fr 1fr;margin-top:17px;gap:24px}
+#consequence{background:#fff2df;border-left:4px solid var(--rust);padding:14px;align-self:start}
+#consequence.good{background:#e7f4e8;border-color:#25694e}
+#outcome{font:600 23px/1.24 Georgia;margin:6px 0 9px}#todo{margin-top:8px}
+.tools{gap:8px}.compact button,.button{font-size:14px;padding:9px 11px}
+#actions button{flex:1 1 45%}#actions .primary{flex-basis:100%}
+.log{margin:16px 0 0;padding-left:24px;font-size:15px}.log li+li{margin-top:6px}.log li::marker{font:700 13px ui-monospace,monospace}
+#message{margin-top:8px;color:var(--rust);font-weight:600}
+#book{padding:8px 0 14px}#lookup{margin:12px 0 16px;align-items:end}#lookup label{max-width:100%}#lookup select{display:block;margin-top:4px}
+.fact{border:1px solid var(--line);background:white;padding:15px;overflow-wrap:anywhere}.fact h3,.fact p{margin-top:6px}
+#caseNote{margin-top:7px}.fact>details{font-size:14px}.chip{display:inline-block}
+#spans details{font-size:15px;padding-top:9px}#spans details p{font-size:14px;margin:6px 0;overflow-wrap:anywhere}
+#spans code{font:13px/1.45 ui-monospace,monospace}
+#steps{border-left:2px solid #bcc8b8;list-style:none;padding-left:16px}#steps li+li{margin-top:10px}
+footer{padding:16px 0 28px;border-top:1px solid var(--line)}
+@media(max-width:760px){.two,.facts{grid-template-columns:1fr}.two{gap:13px}.tape>div{padding:12px}.tape p{font-size:14px}.amount{font-size:31px}.frame{padding:20px 0}nav .cap{font-size:10px}}
+@media(max-width:540px){.tape{grid-template-columns:1fr}.tape>div{display:grid;grid-template-columns:36% 1fr;gap:2px 10px;align-items:center}.tape .cap{grid-column:1/-1}.tape>div+div{border-left:0;border-top:1px dashed #b2beae}.amount{font-size:29px}#actions button{flex-basis:100%}nav{padding:12px 0}nav a{font-size:21px}.frame>p:last-child{font-size:16px}}
+@media print{body,header{background:#fff;color:black;font-size:11pt}main,.frame{width:100%}nav,footer,.tools,#technical,#lab,#lookup,#spans,.noPrint,button{display:none}h1{font-size:25px}.frame{padding:4px}h1 em,.frame>.cap{color:black}.facts{grid-template-columns:1fr}.fact{break-inside:avoid}.tape>div{padding:9px}}
+</style>
+</head>
+<body>
+<nav><a href="./index.html"><strong>✳</strong> Stage Door</a><span class="cap">Opening night · Audit desk</span></nav>
+<header><div class="frame">
+<p class="cap">SD-113 · Encore · Finch Lighting</p>
+<h1>One more dollar. <em>Two holds.</em></h1>
+<p>A buyer cleared a follow spot for tonight’s show. Finch changed the price before the order went out. What did the next shift catch?</p>
+</div></header>
+<main>
+<p class="note" id="loading" role="alert">Hold for verification. Checking the recorded evidence…</p>
+<div hidden id="app">
+<div class="tape">
+<div><span class="cap">01 · Request</span><b class="amount" id="old"></b><p id="initial"></p></div>
+<div><span class="cap">02 · Replacement</span><b class="amount" id="new"></b><p id="changed"></p></div>
+<div><span class="cap">03 · Review</span><b class="amount hold" id="total"></b><p id="final"></p></div>
+</div>
+<p class="note" id="reason"></p>
+<details id="technical"><summary id="trail"></summary>
+<ol id="steps"></ol>
+<p class="sub">These three roles ran as separate scripted processes in one Meko datapack. Field values come from redacted turn outputs. Tool names and round trips are recorded. Call descriptions are reconstructed from the capture script.</p>
+<div id="relayCalls"></div></details>
+<section id="lab">
+<div class="line"><span class="cap">Your handoff · Local rehearsal</span><button id="reset">Start over</button></div>
+<h2>Would the next price still be covered?</h2>
+<p>Add a bid and sign the total. Then increase the price by another dollar. Each approval covers one version in this exercise.</p>
+<div class="two">
+<div id="consequence" aria-live="polite"><span id="rev" class="cap"></span><h3 id="outcome"></h3><p id="math"></p><p id="todo"></p></div>
+<div><div class="tools" id="actions"></div><p class="note">No purchase, signature or Meko write occurs.</p></div>
+</div>
+<ol id="events" class="log"></ol>
+<details id="handoff"><summary>Save or resume this shift</summary>
+<p class="sub">Share a local JSON checkpoint. Reopen this page, then choose the file. Each step is recalculated before the next shift can continue. The file cannot authenticate who took these steps.</p>
+<div class="tools compact" style="margin-top:12px"><button id="save">Save checkpoint ↓</button><button id="open">Load checkpoint</button>
+<input type="file" accept=".json,application/json" hidden id="upload"><button id="example">Try a saved $751 approval</button></div>
+<p role="status" id="message"></p></details>
+</section>
+<section id="book">
+<p class="cap">Recorded decisions · Local experiments excluded</p>
+<h2>What did each desk see?</h2>
+<p id="summary"></p>
+<div class="tools" id="lookup"><label><small>Order</small><select id="which"></select></label>
+<button id="full" class="primary">Save full audit ↓</button><button id="print">Print overview</button></div>
+<h3 id="caseTitle"></h3><p id="caseNote"></p>
+<div id="facts" class="facts"></div>
+<details id="spans"><summary id="caseTools"></summary><div id="caseCalls"></div></details>
+<p class="note">The report covers twelve original orders and the latest recorded quote for SD-113. Related calls from the SD-102 ledger and SD-107 recovery count once. Separate exercises leave the original verdicts intact.</p>
+</section>
+</div>
+</main>
+<footer>
+<p>Fictional orders · Recorded Meko readbacks · Deterministic rules · No model token measurements. The two-version dispatch is known. An unknown later quote would need a trusted dispatch source.</p>
+<p><a href="./index.html">Original desk</a> · <a href="./shift.html">Find the other bills</a> · <a href="https://github.com/juzimaoyaoo/stage-door-contextcon">Source &amp; method ↗</a></p>
+</footer>
+<script id="evidence" type="application/json">@@DATA@@</script>
+<script>@@JS@@</script>
+</body></html>

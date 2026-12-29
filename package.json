@@ -1,1 +1,20 @@
-{"name":"stagedoor-audit","private":true,"type":"module","scripts":{"test":"node tests.mjs","seed":"node seed.mjs","capture":"node run.mjs","export":"node export.mjs"},"dependencies":{"@modelcontextprotocol/sdk":"1.32.1"}}
+{
+  "name": "stagedoor-audit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node verify.mjs",
+    "seed": "node seed.mjs",
+    "capture": "node run.mjs",
+    "export": "node export.mjs",
+    "build": "node build-viewer.mjs",
+    "test:sdk": "node check-sdk.mjs",
+    "audit:report": "node read-audit.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

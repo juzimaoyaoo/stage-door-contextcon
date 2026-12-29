@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage Door · A dollar before curtain</title>
+<style>
+:root{--ink:#103c33;--paper:#faf7ed;--line:#c8cfbf;--rust:#a13617;--gold:#ffcb77;--muted:#486259}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}a{color:inherit;text-underline-offset:4px}main,nav,.frame,footer{width:min(92%,1030px);margin:auto}
+nav,.line,.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav,.line{justify-content:space-between}
+nav{padding:15px 0}nav a{text-decoration:none;font:bold 24px/1 Georgia}nav strong{color:var(--rust)}
+h1,h2,h3,p{margin:0}h1,h2,.amount{font:normal clamp(34px,5.1vw,60px)/1.06 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:clamp(26px,4vw,34px)}h3{font-size:18px;line-height:1.3}
+p+p{margin-top:6px}.cap,.chip,small{font:bold 12px/1.45 ui-monospace,monospace;letter-spacing:.075em;text-transform:uppercase}
+header{background:#103c33;color:#fffcf1;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,#ffcf8600,#ffcf8626);clip-path:polygon(79% 0,98% 0,73% 100%,32% 100%);pointer-events:none}
+.frame{padding:26px 0 30px;position:relative}.frame>.cap{color:var(--gold)}
+h1{margin:10px 0 12px}h1 em{color:var(--gold)}.frame>p:last-child{max-width:70ch;font-size:17px}
+.tape,.two,.facts{display:grid;gap:13px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tape{border:1px solid var(--line);gap:0;background:#fffef9;margin-top:22px}.tape>div{padding:17px 20px}
+.tape>div+div{border-left:1px dashed #b2beae}.tape>div:last-child{background:#ffe9ce}
+.amount{display:block;margin:6px 0;font-size:40px}.hold{color:var(--rust)}.ok{color:#156145}
+small,.sub,.note,footer{color:var(--muted)}.sub,.note,footer{font-size:14px}.note{padding:10px 0}
+details{border-top:1px solid var(--line);margin:13px 0 0;padding-top:12px}
+details>p,.facts{margin-top:10px}summary{cursor:pointer;font-weight:650}
+button,select,.button{font:inherit;max-width:100%;color:inherit;cursor:pointer;background:#fffefa;padding:10px 13px;border:1px solid #aab9ac;border-radius:6px;font-weight:600}
+button:hover,.button:hover,select:hover{background:#f5e6c6}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cd642c;outline-offset:3px}
+button.primary{background:var(--ink);color:white;border-color:var(--ink)}button.primary:hover{background:#23594b}
+section{margin:24px 0}#lab{background:#fffef9;border:1px solid #c8cfbf;border-radius:9px;padding:clamp(15px,3vw,26px)}
+#lab h2,#book h2{margin:5px 0 10px}.two{grid-template-columns:1.1fr 1fr;margin-top:17px;gap:24px}
+#consequence{background:#fff2df;border-left:4px solid var(--rust);padding:14px;align-self:start}
+#consequence.good{background:#e7f4e8;border-color:#25694e}
+#outcome{font:600 23px/1.24 Georgia;margin:6px 0 9px}#todo{margin-top:8px}
+.tools{gap:8px}.compact button,.button{font-size:14px;padding:9px 11px}
+#actions button{flex:1 1 45%}#actions .primary{flex-basis:100%}
+.log{margin:16px 0 0;padding-left:24px;font-size:15px}.log li+li{margin-top:6px}.log li::marker{font:700 13px ui-monospace,monospace}
+#message{margin-top:8px;color:var(--rust);font-weight:600}
+#book{padding:8px 0 14px}#lookup{margin:12px 0 16px;align-items:end}#lookup label{max-width:100%}#lookup select{display:block;margin-top:4px}
+.fact{border:1px solid var(--line);background:white;padding:15px;overflow-wrap:anywhere}.fact h3,.fact p{margin-top:6px}
+#caseNote{margin-top:7px}.fact>details{font-size:14px}.chip{display:inline-block}
+#spans details{font-size:15px;padding-top:9px}#spans details p{font-size:14px;margin:6px 0;overflow-wrap:anywhere}
+#spans code{font:13px/1.45 ui-monospace,monospace}
+#steps{border-left:2px solid #bcc8b8;list-style:none;padding-left:16px}#steps li+li{margin-top:10px}
+footer{padding:16px 0 28px;border-top:1px solid var(--line)}
+@media(max-width:760px){.two,.facts{grid-template-columns:1fr}.two{gap:13px}.tape>div{padding:12px}.tape p{font-size:14px}.amount{font-size:31px}.frame{padding:20px 0}nav .cap{font-size:10px}}
+@media(max-width:540px){.tape{grid-template-columns:1fr}.tape>div{display:grid;grid-template-columns:36% 1fr;gap:2px 10px;align-items:center}.tape .cap{grid-column:1/-1}.tape>div+div{border-left:0;border-top:1px dashed #b2beae}.amount{font-size:29px}#actions button{flex-basis:100%}nav{padding:12px 0}nav a{font-size:21px}.frame>p:last-child{font-size:16px}}
+@media print{body,header{background:#fff;color:black;font-size:11pt}main,.frame{width:100%}nav,footer,.tools,#technical,#lab,#lookup,#spans,.noPrint,button{display:none}h1{font-size:25px}.frame{padding:4px}h1 em,.frame>.cap{color:black}.facts{grid-template-columns:1fr}.fact{break-inside:avoid}.tape>div{padding:9px}}
+</style>
+</head>
+<body>
+<nav><a href="./index.html"><strong>✳</strong> Stage Door</a><span class="cap">Opening night · Audit desk</span></nav>
+<header><div class="frame">
+<p class="cap">SD-113 · Encore · Finch Lighting</p>
+<h1>One more dollar. <em>Two holds.</em></h1>
+<p>A buyer cleared a follow spot for tonight’s show. Finch changed the price before the order went out. What did the next shift catch?</p>
+</div></header>
+<main>
+<p class="note" id="loading" role="alert">Hold for verification. Checking the recorded evidence…</p>
+<div hidden id="app">
+<div class="tape">
+<div><span class="cap">01 · Request</span><b class="amount" id="old"></b><p id="initial"></p></div>
+<div><span class="cap">02 · Replacement</span><b class="amount" id="new"></b><p id="changed"></p></div>
+<div><span class="cap">03 · Review</span><b class="amount hold" id="total"></b><p id="final"></p></div>
+</div>
+<p class="note" id="reason"></p>
+<details id="technical"><summary id="trail"></summary>
+<ol id="steps"></ol>
+<p class="sub">These three roles ran as separate scripted processes in one Meko datapack. Field values come from redacted turn outputs. Tool names and round trips are recorded. Call descriptions are reconstructed from the capture script.</p>
+<div id="relayCalls"></div></details>
+<section id="lab">
+<div class="line"><span class="cap">Your handoff · Local rehearsal</span><button id="reset">Start over</button></div>
+<h2>Would the next price still be covered?</h2>
+<p>Add a bid and sign the total. Then increase the price by another dollar. Each approval covers one version in this exercise.</p>
+<div class="two">
+<div id="consequence" aria-live="polite"><span id="rev" class="cap"></span><h3 id="outcome"></h3><p id="math"></p><p id="todo"></p></div>
+<div><div class="tools" id="actions"></div><p class="note">No purchase, signature or Meko write occurs.</p></div>
+</div>
+<ol id="events" class="log"></ol>
+<details id="handoff"><summary>Save or resume this shift</summary>
+<p class="sub">Share a local JSON checkpoint. Reopen this page, then choose the file. Each step is recalculated before the next shift can continue. The file cannot authenticate who took these steps.</p>
+<div class="tools compact" style="margin-top:12px"><button id="save">Save checkpoint ↓</button><button id="open">Load checkpoint</button>
+<input type="file" accept=".json,application/json" hidden id="upload"><button id="example">Try a saved $751 approval</button></div>
+<p role="status" id="message"></p></details>
+</section>
+<section id="book">
+<p class="cap">Recorded decisions · Local experiments excluded</p>
+<h2>What did each desk see?</h2>
+<p id="summary"></p>
+<div class="tools" id="lookup"><label><small>Order</small><select id="which"></select></label>
+<button id="full" class="primary">Save full audit ↓</button><button id="print">Print overview</button></div>
+<h3 id="caseTitle"></h3><p id="caseNote"></p>
+<div id="facts" class="facts"></div>
+<details id="spans"><summary id="caseTools"></summary><div id="caseCalls"></div></details>
+<p class="note">The report covers twelve original orders and the latest recorded quote for SD-113. Related calls from the SD-102 ledger and SD-107 recovery count once. Separate exercises leave the original verdicts intact.</p>
+</section>
+</div>
+</main>
+<footer>
+<p>Fictional orders · Recorded Meko readbacks · Deterministic rules · No model token measurements. The two-version dispatch is known. An unknown later quote would need a trusted dispatch source.</p>
+<p><a href="./index.html">Original desk</a> · <a href="./shift.html">Find the other bills</a> · <a href="https://github.com/juzimaoyaoo/stage-door-contextcon">Source &amp; method ↗</a></p>
+</footer>
+<script id="evidence" type="application/json">{"rows":[{"x":{"ticket":"SD-101","item":"Backdrop rental","vendor":"North","amount":520,"quotes":1,"minutes":70,"prior":0,"sign":false},"trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"70 min before curtain","stop":false,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 0 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$520 with 1 quote","stop":true,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$0 + $520 = $520 · unsigned","stop":false,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}],"result":"Quotes","ms":970,"quality":"mid","recorded":["2026-12-21 01:27:51.634000+00:00","2026-12-21 01:27:51.963000+00:00","2026-12-21 01:27:52.278000+00:00"],"tools":["conversation_create","context_search","conversation_add_message","conversation_add_message","conversation_add_message","conversation_get"]},{"x":{"ticket":"SD-102","item":"Haze fluid","vendor":"Vale","amount":310,"quotes":1,"minutes":70,"prior":465,"sign":false},"trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"70 min before curtain","stop":false,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 0 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$310 with 1 quote","stop":false,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$465 + $310 = $775 · unsigned","stop":true,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}],"result":"Sign off","ms":759,"quality":"mid","recorded":["2026-12-21 01:29:41.927000+00:00","2026-12-21 01:29:42.270000+00:00","2026-12-21 01:29:42.969000+00:00"],"tools":["conversation_create","context_search","conversation_add_message","conversation_add_message","conversation_add_message","conversation_get"]},{"x":{"ticket":"SD-103","item":"Chorus scarves","vendor":"Hatch","amount":500,"quotes":1,"minutes":30,"prior":250,"sign":false},"trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"30 min before curtain","stop":false,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 0 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$500 with 1 quote","stop":false,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$250 + $500 = $750 · unsigned","stop":false,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}],"result":"Release","ms":696,"quality":"mid","recorded":["2026-12-21 01:29:45.630000+00:00","2026-12-21 01:29:45.961000+00:00","2026-12-21 01:29:46.648000+00:00"],"tools":["conversation_create","context_search","conversation_add_message","conversation_add_message","conversation_add_message","conversation_get"]},{"x":{"ticket":"SD-104","item":"Ticket paper","vendor":"Type","amount":110,"quotes":1,"minutes":26,"prior":0,"sign":false},"trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"26 min before curtain","stop":true,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 4 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$110 with 1 quote","stop":false,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$0 + $110 = $110 · unsigned","stop":false,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}],"result":"Delivery","ms":687,"quality":"mid","recorded":["2026-12-21 01:29:49.146000+00:00","2026-12-21 01:29:49.479000+00:00","2026-12-21 01:29:50.168000+00:00"],"tools":["conversation_create","context_search","conversation_add_message","conversation_add_message","conversation_add_message","conversation_get"]},{"x":{"ticket":"SD-105","item":"Spare headset","vendor":"North","amount":590,"quotes":2,"minutes":42,"prior":0,"sign":false},"trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"42 min before curtain","stop":false,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 0 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$590 with 2 quotes","stop":false,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$0 + $590 = $590 · unsigned","stop":false,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}],"result":"Release","ms":729,"quality":"mid","recorded":["2026-12-21 01:29:52.339000+00:00","2026-12-21 01:29:52.693000+00:00","2026-12-21 01:29:53.352000+00:00"],"tools":["conversation_create","context_search","conversation_add_message","conversation_add_message","conversation_add_message","conversation_get"]},{"x":{"ticket":"SD-106","item":"Light gels","vendor":"Vale","amount":380,"quotes":1,"minutes":30,"prior":465,"sign":true},"trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"30 min before curtain","stop":false,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 0 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$380 with 1 quote","stop":false,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$465 + $380 = $845 · signed","stop":false,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}],"result":"Release","ms":680,"quality":"mid","recorded":["2026-12-21 01:29:55.228000+00:00","2026-12-21 01:29:55.552000+00:00","2026-12-21 01:29:56.247000+00:00"],"tools":["conversation_create","context_search","conversation_add_message","conversation_add_message","conversation_add_message","conversation_get"]},{"x":{"ticket":"SD-107","item":"Rolling riser","vendor":"Lift","amount":745,"quotes":2,"minutes":16,"prior":210,"sign":false},"trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"16 min before curtain","stop":true,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 14 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$745 with 2 quotes","stop":false,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$210 + $745 = $955 · unsigned","stop":true,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}],"result":"Delivery","ms":970,"quality":"mid","recorded":["2026-12-21 01:29:58.645000+00:00","2026-12-21 01:29:59.020000+00:00","2026-12-21 01:29:59.685000+00:00"],"tools":["conversation_create","context_search","conversation_add_message","conversation_add_message","conversation_add_message","conversation_get"]},{"x":{"ticket":"SD-108","item":"Music stands","vendor":"Loop","amount":501,"quotes":1,"minutes":30,"prior":0,"sign":false},"trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"30 min before curtain","stop":false,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 0 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$501 with 1 quote","stop":true,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$0 + $501 = $501 · unsigned","stop":false,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}],"result":"Quotes","ms":734,"quality":"mid","recorded":["2026-12-21 01:30:01.721000+00:00","2026-12-21 01:30:02.047000+00:00","2026-12-21 01:30:02.398000+00:00"],"tools":["conversation_create","context_search","conversation_add_message","conversation_add_message","conversation_add_message","conversation_get"]},{"x":{"ticket":"SD-109","item":"Wardrobe repair","vendor":"Hatch","amount":289,"quotes":1,"minutes":88,"prior":500,"sign":false},"trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"88 min before curtain","stop":false,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 0 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$289 with 1 quote","stop":false,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$500 + $289 = $789 · unsigned","stop":true,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}],"result":"Sign off","ms":685,"quality":"mid","recorded":["2026-12-21 01:30:04.709000+00:00","2026-12-21 01:30:05.029000+00:00","2026-12-21 01:30:05.697000+00:00"],"tools":["conversation_create","context_search","conversation_add_message","conversation_add_message","conversation_add_message","conversation_get"]},{"x":{"ticket":"SD-110","item":"Paint touch-up","vendor":"North","amount":40,"quotes":1,"minutes":39,"prior":700,"sign":false},"trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"39 min before curtain","stop":false,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 0 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$40 with 1 quote","stop":false,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$700 + $40 = $740 · unsigned","stop":false,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}],"result":"Release","ms":688,"quality":"mid","recorded":["2026-12-21 01:30:07.633000+00:00","2026-12-21 01:30:07.976000+00:00","2026-12-21 01:30:08.673000+00:00"],"tools":["conversation_create","context_search","conversation_add_message","conversation_add_message","conversation_add_message","conversation_get"]},{"x":{"ticket":"SD-111","item":"Flooring","vendor":"Lift","amount":612,"quotes":2,"minutes":31,"prior":196,"sign":true},"trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"31 min before curtain","stop":false,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 0 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$612 with 2 quotes","stop":false,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$196 + $612 = $808 · signed","stop":false,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}],"result":"Release","ms":682,"quality":"mid","recorded":["2026-12-21 01:30:10.629000+00:00","2026-12-21 01:30:11.352000+00:00","2026-12-21 01:30:11.681000+00:00"],"tools":["conversation_create","context_search","conversation_add_message","conversation_add_message","conversation_add_message","conversation_get"]},{"x":{"ticket":"SD-112","item":"Seat numbers","vendor":"Type","amount":82,"quotes":1,"minutes":28,"prior":110,"sign":false},"trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"28 min before curtain","stop":true,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 2 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$82 with 1 quote","stop":false,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$110 + $82 = $192 · unsigned","stop":false,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}],"result":"Delivery","ms":747,"quality":"mid","recorded":["2026-12-21 01:30:13.986000+00:00","2026-12-21 01:30:15.238000+00:00","2026-12-21 01:30:15.542000+00:00"],"tools":["conversation_create","context_search","conversation_add_message","conversation_add_message","conversation_add_message","conversation_get"]}],"record":{"proof":{"actions":[{"ticket":"SD-107","desk":"Stage manager","old":"16 min before curtain","rule":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","change":{"minutes":30},"new":"30 min before curtain","blockers":["Producer"],"outcome":"Sign off"},{"ticket":"SD-107","desk":"Producer","old":"$210 + $745 = $955 · unsigned","rule":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","change":{"sign":true},"new":"$210 + $745 = $955 · signed","blockers":[],"outcome":"Release"}],"artifactBytes":1066,"split":7,"calls":[{"name":"conversation_create","ms":960},{"name":"context_search","ms":1418},{"name":"conversation_add_message","ms":1813},{"name":"conversation_get","ms":911},{"name":"conversation_get","ms":415},{"name":"conversation_get","ms":867},{"name":"conversation_get","ms":297},{"name":"conversation_get","ms":897},{"name":"conversation_add_message","ms":459},{"name":"conversation_get","ms":404},{"name":"conversation_get","ms":408},{"name":"conversation_get","ms":460},{"name":"conversation_get","ms":428},{"name":"artifact_put","ms":1036},{"name":"artifact_get","ms":300}]},"times":{"SD-101":[1693,970,1880,322,316,711],"SD-102":[1001,759,351,320,715,972],"SD-103":[292,696,703,292,727,562],"SD-104":[527,687,714,297,940,276],"SD-105":[265,729,696,316,688,218],"SD-106":[274,680,698,321,692,435],"SD-107":[301,970,698,349,689,226],"SD-108":[268,734,802,307,375,407],"SD-109":[525,685,683,302,690,268],"SD-110":[283,688,705,303,723,223],"SD-111":[335,682,717,703,347,365],"SD-112":[286,747,908,1228,391,276]}},"night":{"simulation":true,"distinctConversations":true,"ticket":{"ticket":"SD-102","item":"Haze fluid","vendor":"Vale","show":"Night04","amount":310,"currency":"USD","minutes":70,"quotes":1,"sign":false},"ledger":{"manifest":{"show":"Night04","vendor":"Vale","closed":true,"ids":["R17","R18"]},"receipts":[{"id":"R17","amount":225,"show":"Night04","vendor":"Vale","currency":"USD","status":"posted"},{"id":"R18","amount":240,"show":"Night04","vendor":"Vale","currency":"USD","status":"posted"},{"id":"R19","amount":180,"show":"Night03","vendor":"Vale","currency":"USD","status":"posted"},{"id":"R20","amount":90,"show":"Night04","vendor":"Hatch","currency":"USD","status":"posted"}]},"policies":["STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total."],"recorded":{"ids":["R17","R18"],"prior":465,"ignored":2,"duplicates":0,"total":775,"result":"Sign off","trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"70 min before curtain","stop":false,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 0 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$310 with 1 quote","stop":false,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$465 + $310 = $775 · unsigned","stop":true,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}]},"close":[{"name":"conversation_create","ms":1434},{"name":"artifact_put","ms":288},{"name":"memory_add","ms":562},{"name":"conversation_add_message","ms":1832},{"name":"conversation_get","ms":519},{"name":"conversation_get","ms":437},{"name":"conversation_get","ms":532},{"name":"conversation_get","ms":574}],"review":[{"name":"conversation_create","ms":759},{"name":"context_search","ms":2206},{"name":"artifact_get","ms":320},{"name":"context_search","ms":1887},{"name":"conversation_add_message","ms":322},{"name":"conversation_get","ms":500},{"name":"conversation_get","ms":731},{"name":"conversation_get","ms":350},{"name":"conversation_get","ms":361}]},"artifact":{"simulation":true,"ticket":{"ticket":"SD-107","item":"Rolling riser","vendor":"Lift","amount":745,"quotes":2,"minutes":16,"prior":210,"sign":false},"actions":[{"ticket":"SD-107","desk":"Stage manager","old":"16 min before curtain","rule":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","change":{"minutes":30},"new":"30 min before curtain","blockers":["Producer"],"outcome":"Sign off"},{"ticket":"SD-107","desk":"Producer","old":"$210 + $745 = $955 · unsigned","rule":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","change":{"sign":true},"new":"$210 + $745 = $955 · signed","blockers":[],"outcome":"Release"}]},"relay":{"simulation":true,"independentSessions":true,"runs":[{"role":"request","calls":[{"name":"conversation_create","ms":2354},{"name":"artifact_put","ms":336},{"name":"memory_add","ms":557},{"name":"conversation_add_message","ms":435},{"name":"conversation_get","ms":1537},{"name":"conversation_get","ms":558},{"name":"conversation_get","ms":583}],"output":{"ticket":"SD-113","vendor":"Finch","item":"Follow spot","show":"Encore","currency":"USD","prior":250,"quotes":1,"minutes":45,"sign":false,"version":1,"amount":500,"replaces":null}},{"role":"amend","calls":[{"name":"conversation_create","ms":2160},{"name":"context_search","ms":2967},{"name":"artifact_get","ms":742},{"name":"artifact_put","ms":270},{"name":"memory_add","ms":581},{"name":"conversation_add_message","ms":1183},{"name":"conversation_get","ms":309},{"name":"conversation_get","ms":531},{"name":"conversation_get","ms":537},{"name":"conversation_get","ms":399}],"output":{"ticket":"SD-113","vendor":"Finch","item":"Follow spot","show":"Encore","currency":"USD","prior":250,"quotes":1,"minutes":45,"sign":false,"version":2,"amount":501,"replaces":1}},{"role":"review","calls":[{"name":"conversation_create","ms":1167},{"name":"context_search","ms":1202},{"name":"artifact_get","ms":294},{"name":"context_search","ms":1076},{"name":"artifact_get","ms":348},{"name":"context_search","ms":742},{"name":"conversation_add_message","ms":773},{"name":"conversation_get","ms":511},{"name":"conversation_get","ms":613},{"name":"conversation_get","ms":445},{"name":"conversation_get","ms":557}],"output":{"input":[{"ticket":"SD-113","vendor":"Finch","item":"Follow spot","show":"Encore","currency":"USD","prior":250,"quotes":1,"minutes":45,"sign":false,"version":1,"amount":500,"replaces":null},{"ticket":"SD-113","vendor":"Finch","item":"Follow spot","show":"Encore","currency":"USD","prior":250,"quotes":1,"minutes":45,"sign":false,"version":2,"amount":501,"replaces":1}],"policies":["STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total."],"decisions":[{"version":1,"amount":500,"total":750,"blocks":[],"first":"Release","checks":[{"desk":"Stage manager","fact":"45 min before curtain","rule":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","stop":false},{"desk":"Buyer","fact":"$500 with 1 quote","rule":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","stop":false},{"desk":"Producer","fact":"$250 + $500 = $750 · unsigned","rule":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","stop":false}]},{"version":2,"amount":501,"total":751,"blocks":["Buyer","Producer"],"first":"Quotes","checks":[{"desk":"Stage manager","fact":"45 min before curtain","rule":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","stop":false},{"desk":"Buyer","fact":"$501 with 1 quote","rule":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","stop":true},{"desk":"Producer","fact":"$250 + $501 = $751 · unsigned","rule":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","stop":true}]}]}}]}}</script>
+<script>(() => {
+  // site/house.mjs
+  var rules = [
+    "STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.",
+    "STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.",
+    "STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total."
+  ];
+  function checkedRules(hits) {
+    if (!Array.isArray(hits)) throw Error("No policy search results.");
+    const found = /* @__PURE__ */ new Set();
+    for (const line of hits) {
+      if (typeof line !== "string") throw Error("Unreadable policy evidence.");
+      if (!/^STAGE07-/i.test(line.trim())) continue;
+      if (!rules.includes(line)) throw Error("Policy conflict. Ask the producer to verify the active revision.");
+      found.add(line);
+    }
+    if (found.size !== rules.length) throw Error("Missing policy evidence. Hold for manual review.");
+    return [...found];
+  }
+  Object.freeze(rules);
+
+  // site/engine.mjs
+  var examples = [
+    ["Backdrop rental", "North", 520, 1, 70, 0, false, "Quotes"],
+    ["Haze fluid", "Vale", 310, 1, 70, 465, false, "Sign off"],
+    ["Chorus scarves", "Hatch", 500, 1, 30, 250, false, "Release"],
+    ["Ticket paper", "Type", 110, 1, 26, 0, false, "Delivery"],
+    ["Spare headset", "North", 590, 2, 42, 0, false, "Release"],
+    ["Light gels", "Vale", 380, 1, 30, 465, true, "Release"],
+    ["Rolling riser", "Lift", 745, 2, 16, 210, false, "Delivery"],
+    ["Music stands", "Loop", 501, 1, 30, 0, false, "Quotes"],
+    ["Wardrobe repair", "Hatch", 289, 1, 88, 500, false, "Sign off"],
+    ["Paint touch-up", "North", 40, 1, 39, 700, false, "Release"],
+    ["Flooring", "Lift", 612, 2, 31, 196, true, "Release"],
+    ["Seat numbers", "Type", 82, 1, 28, 110, false, "Delivery"]
+  ].map(([item, vendor, amount, quotes, minutes, prior, sign, expected], i) => ({ ticket: "SD-" + (101 + i), item, vendor, amount, quotes, minutes, prior, sign, expected }));
+  function decide(x, rules2) {
+    rules2 = checkedRules(rules2);
+    const rule = (name2) => rules2.find((t) => t.startsWith("STAGE07-" + name2 + " |"));
+    const cut = (k2, p) => Number(rule(k2)?.match(p)?.[1]);
+    const cap = cut("CAP", /over \$(\d+)/), lead = cut("LEAD", /at least (\d+) minutes/), split = cut("SPLIT", /Above \$(\d+)/);
+    if (![cap, lead, split].every((v) => v > 0 && isFinite(v))) throw Error("Missing policy evidence. Hold for manual review.");
+    if (![x.amount, x.prior, x.minutes, x.quotes].every(Number.isSafeInteger) || !Number.isSafeInteger(x.amount + x.prior) || x.minutes < 0 || x.amount <= 0 || x.quotes <= 0 || x.prior < 0 || typeof x.sign !== "boolean") throw Error("Invalid ticket");
+    let trace = [];
+    function check(desk, key, seen, stop, reason, next) {
+      trace.push({ desk, policy: rule(key), seen, stop, reason, next });
+    }
+    check("Stage manager", "LEAD", x.minutes + " min before curtain", x.minutes < lead, "The crew needs " + lead + " minutes to set up.", "Bring delivery forward by " + Math.max(0, lead - x.minutes) + " minutes.");
+    check("Buyer", "CAP", "$" + x.amount + " with " + x.quotes + " quote" + (x.quotes === 1 ? "" : "s"), x.amount > cap && x.quotes < 2, "Orders above $" + cap + " need two quotes.", "Collect one more independent quote.");
+    check("Producer", "SPLIT", "$" + x.prior + " + $" + x.amount + " = $" + (x.amount + x.prior) + (x.sign ? " · signed" : " · unsigned"), x.amount + x.prior > split && !x.sign, "Spending above $" + split + " per vendor for this show needs a producer signature.", "Get producer sign-off on the combined amount.");
+    const k = trace.findIndex((t) => t.stop);
+    return { result: k < 0 ? "Release" : ["Delivery", "Quotes", "Sign off"][k], trace };
+  }
+
+  // site/chain.mjs
+  function checkTicket(row) {
+    const policies = row.trace.map((t) => t.policy);
+    if (new Set(policies).size !== 3) throw Error("Incomplete record");
+    const check = decide(row.x, policies);
+    if (JSON.stringify(check.trace) !== JSON.stringify(row.trace) || check.result !== row.result)
+      throw Error("The recorded decision and the retrieved rules disagree.");
+    return policies;
+  }
+  function checkpoint(row, previous, action) {
+    const policies = checkTicket(row);
+    let x = { ...row.x };
+    const changes = [];
+    for (const event of [...previous, action]) {
+      const before = decide(x, policies);
+      const pending = before.trace.filter((t) => t.stop);
+      const step = pending.find((t) => t.desk === event.desk);
+      if (!step) throw Error("No pending check for this desk.");
+      const fix = { "Stage manager": { minutes: 30 }, Buyer: { quotes: 2 }, Producer: { sign: true } }[step.desk];
+      const after = decide({ ...x, ...fix }, policies);
+      const blockers = after.trace.filter((t) => t.stop).map((t) => t.desk);
+      const record = { ticket: x.ticket, desk: step.desk, old: step.seen, rule: step.policy, change: fix, new: after.trace.find((t) => t.desk === step.desk).seen, blockers, outcome: after.result };
+      if (event !== action && JSON.stringify(record) !== JSON.stringify(event)) throw Error("Invalid checkpoint. Stop and review.");
+      changes.push(record);
+      x = { ...x, ...fix };
+    }
+    return changes.at(-1);
+  }
+
+  // site/brief.mjs
+  function brief(row, times, actions = []) {
+    const rules2 = checkTicket(row);
+    if (!Array.isArray(times) || row.recorded.some((t) => typeof t !== "string" || !t)) throw Error("Missing timing evidence");
+    if (row.recorded.length !== 3 || row.tools.filter((t) => t === "conversation_add_message").length !== 3 || row.tools.length !== times.length || times.some((n) => !Number.isSafeInteger(n) || n < 0) || !row.tools.includes("context_search") || row.tools.at(-1) !== "conversation_get")
+      throw Error("Incomplete source trace");
+    const applied = /* @__PURE__ */ new Set(), previous = [];
+    const values = { ...row.x };
+    for (const a of actions) {
+      if (a.ticket !== row.x.ticket || applied.has(a.desk)) throw Error("Mismatched handoff");
+      if (JSON.stringify(checkpoint(row, previous, { desk: a.desk })) !== JSON.stringify(a)) throw Error("Invalid handoff evidence");
+      previous.push(a);
+      applied.add(a.desk);
+      Object.assign(values, a.change);
+    }
+    const { amount, prior, minutes, sign, quotes } = values;
+    const v = decide(values, rules2);
+    const notes = [
+      [minutes + " min before curtain", minutes < 30 ? "Move delivery " + (30 - minutes) + " min earlier." : "Delivery meets the 30-minute minimum."],
+      ["$" + amount + " · " + quotes + (quotes === 1 ? " quote" : " quotes"), amount <= 500 ? "One quote is enough at $500 or less." : quotes < 2 ? "Get a second quote for this order over $500." : "Two quotes cover an order over $500."],
+      ["$" + prior + " + $" + amount + " = $" + (prior + amount), prior + amount <= 750 ? "The total is within the $750 limit." : sign ? "The producer signed for the full amount." : "Get the producer’s signature. The total exceeds $750 by $" + (prior + amount - 750) + "."]
+    ];
+    const lines = v.trace.map((t, i) => ({
+      desk: t.desk,
+      hold: t.stop,
+      fact: notes[i][0],
+      why: notes[i][1],
+      source: row.recorded[i],
+      evidence: row.trace[i].seen,
+      rule: t.policy,
+      changed: applied.has(t.desk)
+    }));
+    const holds = lines.filter((t) => t.hold);
+    const verdict = holds.length ? "Hold · " + holds.length + (holds.length === 1 ? " action" : " actions") : "All checks clear";
+    return { lines, verdict, holds: holds.map((t) => t.desk), order: values, turns: row.tools.map((name2, i) => ({ name: name2, ms: times[i] })) };
+  }
+
+  // site/receipt.mjs
+  function reconstruct(manifest, rows, ticket, rules2) {
+    const seen = /* @__PURE__ */ new Map();
+    const valid2 = (s) => typeof s === "string" && s.length > 0 && s === s.trim();
+    if (manifest?.closed !== true || !valid2(manifest.show) || !valid2(manifest.vendor) || !Array.isArray(manifest.ids) || !manifest.ids.length || !manifest.ids.every(valid2) || new Set(manifest.ids).size !== manifest.ids.length) throw Error("Unconfirmed shift close.");
+    if (!valid2(ticket.ticket) || ticket.show !== manifest.show || ticket.vendor !== manifest.vendor || ticket.currency !== "USD" || "prior" in ticket) throw Error("Wrong shift, vendor, currency or prefilled prior");
+    let ignored = 0, duplicates = 0;
+    for (const row of rows) {
+      if (!valid2(row.id) || !valid2(row.show) || !valid2(row.vendor) || row.id === ticket.ticket)
+        throw Error("Invalid receipt identity.");
+      if (row.show !== ticket.show || row.vendor !== ticket.vendor) {
+        if (manifest.ids.includes(row.id)) throw Error("Receipt identity conflict. Check which show and vendor own " + row.id + ".");
+        ignored++;
+        continue;
+      }
+      if (!manifest.ids.includes(row.id) || row.id === ticket.ticket || row.currency !== "USD" || row.status !== "posted" || !Number.isSafeInteger(row.amount) || row.amount <= 0)
+        throw Error("Unexpected or invalid receipt.");
+      if (seen.has(row.id)) {
+        if (seen.get(row.id) !== row.amount) throw Error("Conflicting copies.");
+        duplicates++;
+      }
+      seen.set(row.id, row.amount);
+    }
+    if (seen.size !== manifest.ids.length) throw Error("Receipt missing. Hold for review.");
+    const prior = Array.from(seen.values()).reduce((x, y) => x + y, 0);
+    if (!Number.isSafeInteger(prior + ticket.amount)) throw Error("Total out of range");
+    const check = decide({ ...ticket, prior }, rules2);
+    return { ids: [...seen.keys()].sort(), prior, ignored, duplicates, total: prior + ticket.amount, ...check };
+  }
+
+  // site/revision.mjs
+  function requireThat(ok, msg) {
+    if (!ok) throw Error(msg);
+  }
+  var valid = (x) => Number.isSafeInteger(x) && x >= 0;
+  function fields(x, names) {
+    requireThat(x && Object.getPrototypeOf(x) === Object.prototype && Object.keys(x).sort().join(",") === names.split(" ").sort().join(","), "Unexpected record fields");
+  }
+  function orderAt(version) {
+    const fields2 = { ticket: "SD-113", vendor: "Finch", item: "Follow spot", show: "Encore", currency: "USD", prior: 250, quotes: 1, minutes: 45, sign: false };
+    requireThat([1, 2].includes(version), "Unknown revision");
+    return { ...fields2, version, amount: version === 1 ? 500 : 501, replaces: version === 1 ? null : 1 };
+  }
+  function compare(v, w) {
+    return JSON.stringify(v) === JSON.stringify(w);
+  }
+  function review(docs, expect, policies) {
+    const rules2 = checkedRules(policies);
+    requireThat(Array.isArray(docs) && docs.length === expect && [1, 2].includes(expect), "Need the complete revision history");
+    const records = [...docs].sort((a, b) => a.version - b.version);
+    return records.map((x, i) => {
+      fields(x, "ticket vendor item show currency prior quotes minutes sign version amount replaces");
+      const v = i + 1;
+      requireThat(x.version === v && x.replaces === (i || null), "Broken revision sequence");
+      const anchor = records[0];
+      for (const key of ["ticket", "item", "currency", "vendor", "show", "prior", "minutes", "quotes", "sign"]) {
+        requireThat(x[key] === anchor[key], "Scope changed. Review the original order.");
+      }
+      requireThat([x.ticket, x.item, x.show, x.vendor].every((t) => typeof t === "string" && t.trim()) && x.currency === "USD", "Missing scope or wrong currency");
+      const result = decide(x, rules2);
+      return { version: v, amount: x.amount, total: x.prior + x.amount, blocks: result.trace.filter((t) => t.stop).map((t) => t.desk), first: result.result, checks: result.trace.map((t) => ({ desk: t.desk, fact: t.seen, rule: t.policy, stop: t.stop })) };
+    });
+  }
+  function verifyPackage(capture) {
+    fields(capture, "simulation independentSessions runs");
+    requireThat(capture.simulation === true && capture.independentSessions === true && capture.runs.length === 3, "Missing conversations");
+    const roles = ["request", "amend", "review"];
+    const templates = [
+      ["conversation_create", "artifact_put", "memory_add"],
+      ["conversation_create", "context_search", "artifact_get", "artifact_put", "memory_add"],
+      ["conversation_create", "context_search", "artifact_get", "context_search", "artifact_get", "context_search"]
+    ];
+    for (const [k, q] of capture.runs.entries()) {
+      fields(q, "role calls output");
+      requireThat(q.role === roles[k], "Wrong handoff order");
+      const order = [...templates[k], "conversation_add_message", "conversation_get"];
+      for (const [j, call] of q.calls.entries()) {
+        fields(call, "name ms");
+        requireThat(valid(call.ms) && call.name === (order[j] || "conversation_get"), "Incomplete call log");
+      }
+      requireThat(q.calls.length >= order.length, "Missing readback");
+    }
+    const [open, change, desk] = capture.runs.map((r) => r.output);
+    requireThat(compare(open, orderAt(1)) && compare(change, orderAt(2)), "Unverified ticket values");
+    fields(desk, "input policies decisions");
+    requireThat(compare(desk.input, [open, change]), "Reader saw different revisions");
+    requireThat(desk.policies.length === 3 && new Set(desk.policies).size === 3, "Policy count");
+    const answer = review([open, change], 2, desk.policies);
+    requireThat(compare(answer, desk.decisions), "Replayed result differs");
+    return answer;
+  }
+
+  // site/casebook.mjs
+  var equal = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+  function calls(list, sequence, end = []) {
+    const names = list.map((c) => c.name);
+    const extra = names.length - sequence.length - end.length;
+    requireThat(extra >= 0 && equal(names, [...sequence, ...Array(extra).fill("conversation_get"), ...end]), "Missing tool or reordered handoff");
+    for (const c of list) requireThat(Number.isSafeInteger(c.ms) && c.ms >= 0, "Missing timing");
+    return list;
+  }
+  var post = ["conversation_add_message", "conversation_get"];
+  var start = ["conversation_create", "context_search"];
+  var name = "conversation_add_message";
+  var sort = (o) => Object.fromEntries(Object.entries(o).sort(([k], [l]) => k.localeCompare(l)));
+  var describe = (parts) => parts.length ? "HOLD · " + parts.join(" + ") : "CLEAR";
+  var roleNames = ["Buyer request", "Supplier amendment", "Final review"];
+  function casebook({ rows, record, night, artifact, relay }) {
+    requireThat(rows.length === examples.length && new Set(rows.map((r) => r.x.ticket)).size === rows.length, "Incomplete queue");
+    const tickets = examples.map(({ expected, ...x2 }) => {
+      const row2 = rows.find((r) => r.x.ticket === x2.ticket);
+      requireThat(row2 && equal(sort(row2.x), sort(x2)) && row2.result === expected, "Order differs from original dispatch");
+      const b = brief(row2, record.times[x2.ticket]);
+      const times = row2.recorded.map((t) => Date.parse(t.replace(" ", "T").replace(/(\.\d{3})\d+/, "$1")));
+      requireThat(times.every((t, i) => Number.isFinite(t) && (!i || t >= times[i - 1])) && b.turns[1].ms === row2.ms, "Turn timing mismatch");
+      calls(b.turns, [...start, name, name, ...post]);
+      return {
+        id: x2.ticket,
+        item: x2.item,
+        vendor: x2.vendor,
+        amount: x2.amount,
+        total: x2.amount + x2.prior,
+        holds: b.holds,
+        facts: b.lines.map((l, i) => ({
+          desk: l.desk,
+          fact: l.evidence,
+          why: l.why,
+          rule: l.rule,
+          source: "Turn " + (i + 1) + " · " + l.source,
+          stop: l.hold
+        })),
+        runs: [{ role: "Original decision", calls: b.turns }],
+        note: "Three desk checks in one Meko conversation."
+      };
+    });
+    const haze = tickets[1], riser = tickets[6];
+    const { ledger, ticket, policies } = night;
+    const proof = reconstruct(ledger.manifest, ledger.receipts, ticket, policies);
+    const original = rows.find((r) => r.x.ticket === haze.id);
+    const { prior, ...old } = original.x;
+    requireThat(night.distinctConversations === true && night.simulation === true && equal(proof, night.recorded) && equal(proof.trace, original.trace) && prior === proof.prior && equal(sort({ ...old, show: "Night04", currency: "USD" }), sort(ticket)), "Ledger disagrees with SD-102");
+    haze.runs.push(
+      { role: "Night close", calls: calls(night.close, ["conversation_create", "artifact_put", "memory_add", ...post]) },
+      { role: "Ledger review", calls: calls(night.review, [...start, "artifact_get", "context_search", ...post]) }
+    );
+    haze.note = "A separate shift matched " + proof.ids.join(" and ") + " to Vale on Night04. $" + proof.prior + " was already committed. " + proof.ignored + " other bills did not belong.";
+    const row = rows.find((r) => r.x.ticket === riser.id);
+    const { actions, calls: log, split } = record.proof;
+    const end = brief(row, record.times[riser.id], actions);
+    requireThat(equal(artifact, { simulation: true, ticket: row.x, actions }) && actions.length === 2 && !end.holds.length, "Interrupted handoff is incomplete.");
+    riser.runs.push(
+      { role: "Before interruption", calls: calls(log.slice(0, split), [...start, ...post]) },
+      { role: "Resume and store", calls: calls(log.slice(split), ["conversation_get", ...post], ["artifact_put", "artifact_get"]) }
+    );
+    riser.note = "A separate recovery restored the saved turn. " + actions.map((a) => a.desk + " changed " + a.old + " to " + a.new + " → " + a.outcome + ".").join(" ");
+    const [first, last] = verifyPackage(relay);
+    const x = relay.runs[1].output;
+    tickets.push({
+      id: x.ticket,
+      item: x.item,
+      vendor: x.vendor,
+      amount: last.amount,
+      total: last.total,
+      holds: last.blocks,
+      facts: last.checks.map((c, i) => ({
+        ...c,
+        why: first.checks[i].fact === c.fact ? "Delivery did not change." : "Previously " + first.checks[i].fact + ". " + (i === 1 ? "Get an independent quote." : "Sign the new total."),
+        source: "Review turn · revision 2 · check " + (i + 1)
+      })),
+      runs: relay.runs.map((r, i) => ({ role: roleNames[i], calls: r.calls })),
+      note: "The $" + last.amount + " replacement supersedes $" + first.amount + ". Total moved from $" + first.total + " to $" + last.total + ". The dispatch lists two revisions."
+    });
+    const all = tickets.flatMap((t) => t.runs.flatMap((r) => r.calls));
+    const summary = {
+      orders: tickets.length,
+      held: tickets.filter((t) => t.holds.length).length,
+      turns: all.filter((c) => c.name === name).length,
+      calls: all.length,
+      searches: all.filter((c) => c.name === "context_search").length,
+      ms: all.reduce((n, c) => n + c.ms, 0)
+    };
+    return { summary, tickets };
+  }
+  function report({ summary: s, tickets }) {
+    return [
+      "STAGE DOOR   /   RECORDED AUDIT   /   SYNTHETIC ORDERS",
+      s.orders + " orders · " + s.held + " held · " + (s.orders - s.held) + " clear · " + s.turns + " Meko message writes",
+      s.calls + " recorded tool calls including readback retries · " + s.searches + " context searches · " + s.ms + " ms summed round trips",
+      "Scope: 12 original orders plus the latest of two quotes on SD-113. Related rehearsal calls count once. Seed setup excluded.",
+      "Scripted decisions. No measured model tokens. No local changes, purchases, or real signatures. Consistency checks cannot prove identity or completeness.",
+      ...tickets.flatMap((t) => [
+        "",
+        "─".repeat(52),
+        t.id + "  " + t.item + " · " + t.vendor + " · $" + t.amount + " · $" + t.total + " combined",
+        describe(t.holds),
+        t.note,
+        ...t.facts.flatMap((c) => ["", c.desk + " · " + (c.stop ? "HOLD" : "CLEAR") + " · " + c.fact, c.why, c.rule, c.source]),
+        ...t.runs.flatMap((r) => ["", r.role + " · " + r.calls.length + " calls", ...r.calls.map((c, i) => i + 1 + ". " + c.name + "  " + c.ms + " ms")])
+      ])
+    ].join("\n") + "\n";
+  }
+
+  // site/continuity.mjs
+  var format = "stage-door/continuity/1";
+  var allowed = ["quote", "approve", "revise", "lose", "recover"];
+  var identical = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+  function envelope(events) {
+    return { format, simulation: true, ticket: "SD-113", baseRevision: 2, events };
+  }
+  function resume(capture, doc = envelope([])) {
+    return replay(capture, doc);
+  }
+  function replay(capture, doc, advance) {
+    const decisions = verifyPackage(capture);
+    requireThat(doc && Array.isArray(doc.events) && doc.events.length <= 7 && identical(doc, envelope(doc.events)), "Invalid rehearsal file.");
+    const { input, policies } = capture.runs[2].output;
+    let x = { ...input.at(-1) }, missing = false;
+    const history = [];
+    function state() {
+      const check = decide(x, policies);
+      const blocks = missing ? ["Recover revision " + x.version] : check.trace.filter((t) => t.stop).map((t) => t.desk);
+      const options = missing ? ["recover"] : [
+        ...blocks.includes("Buyer") ? ["quote"] : [],
+        ...blocks.includes("Producer") ? ["approve"] : [],
+        ...x.version === 2 ? ["revise", "lose"] : []
+      ];
+      if (options.includes("lose") && history.some((e) => e.action === "lose")) options.splice(options.indexOf("lose"), 1);
+      return {
+        version: x.version,
+        total: missing ? null : x.prior + x.amount,
+        price: missing ? null : x.amount,
+        previous: x.prior,
+        missing,
+        blocks,
+        options,
+        clear: blocks.length === 0,
+        checks: missing ? [] : check.trace
+      };
+    }
+    function apply(action) {
+      requireThat(allowed.includes(action) && state().options.includes(action), "Action is stale, duplicate or out of order.");
+      const version = x.version, prior = x.prior;
+      let detail;
+      if (action === "quote") {
+        x.quotes = 2;
+        detail = "Buyer attached a second bid from Cobalt against Finch’s $" + x.amount + " quote.";
+      } else if (action === "approve") {
+        x.sign = true;
+        detail = "Producer signed the $" + (x.amount + prior) + " commitment for Encore.";
+      } else if (action === "revise") {
+        const expired = [x.quotes > 1 ? "second bid" : "", x.sign ? "signature" : ""].filter(Boolean);
+        x = { ...input[1], amount: 502, version: 3, replaces: 2 };
+        detail = "A new $502 quote replaces $501." + (expired.length ? " Recheck the old " + expired.join(" and ") + "." : "");
+      } else {
+        missing = action === "lose";
+        detail = missing ? "Revision 2 is missing. Ignore the obsolete $500 release." : "Recovered revision 2 from the verified replay and matched both copies.";
+      }
+      const event = { action, version, detail, total: state().total, blocks: state().blocks };
+      history.push(event);
+      return event;
+    }
+    for (const event of doc.events) requireThat(identical(apply(event.action), event), "The recorded step does not match replay.");
+    if (advance !== void 0) apply(advance);
+    const document2 = envelope(history);
+    return { ...state(), decisions, document: document2, next: (action) => {
+      requireThat(allowed.includes(action), "Unknown action.");
+      return replay(capture, document2, action);
+    } };
+  }
+
+  // viewer/controller.mjs
+  var $ = (id) => document.getElementById(id);
+  function put(parent, tag, text, cls = "") {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    el.className = cls;
+    parent.append(el);
+    return el;
+  }
+  function download(file, text, type = "text/plain") {
+    const url = URL.createObjectURL(new Blob([text], { type: type + ";charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = file;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2e3);
+  }
+  var descriptions = [
+    ["Start the request", "Store the original quote", "Publish its location in memory", "Save the original turn"],
+    ["Start a fresh shift", "Look up the first quote", "Fetch its original bytes", "Store the replacement", "Publish its new location", "Save the revised turn"],
+    ["Start independent review", "Find the original", "Read the original", "Find the replacement", "Read the replacement", "Retrieve the house rules", "Save both verdicts"]
+  ];
+  function logs(el, runs, explain = false) {
+    el.replaceChildren();
+    let count = 0;
+    for (const [i, run] of runs.entries()) {
+      const block = put(el, "details", "");
+      put(block, "summary", run.role + " · " + run.calls.length + " calls · " + run.calls.reduce((sum, c) => sum + c.ms, 0) + " ms");
+      run.calls.forEach((c, j) => {
+        const row = put(block, "p", "");
+        const note = explain ? " · " + (descriptions[i][j] || "Read back the recorded turn") : "";
+        put(row, "code", ++count + ". " + c.name + " · " + c.ms + " ms" + note);
+      });
+    }
+    return count;
+  }
+  function mount(data) {
+    const book = casebook(data), { summary: s, tickets } = book;
+    const relay = data.relay, u = tickets.at(-1), base = resume(relay);
+    const [one, two] = base.decisions;
+    const money = (n) => "$" + n;
+    $("old").textContent = money(one.amount);
+    $("initial").textContent = "One quote was enough. With earlier bills the total was exactly " + money(one.total) + ".";
+    $("new").textContent = money(two.amount);
+    $("changed").textContent = "Now above $500. The buyer needs a second independent bid.";
+    $("total").textContent = money(two.total);
+    $("final").textContent = "Now above $750. The producer must sign the combined amount.";
+    $("reason").textContent = "Only the replacement counts. Finch’s earlier $" + base.previous + " plus $" + two.amount + " comes to $" + two.total + ". Delivery at 45 minutes before curtain still allows 30 minutes for setup.";
+    $("trail").textContent = "Follow the evidence · " + logs($("relayCalls"), u.runs, true) + " Meko calls across three conversations";
+    put($("steps"), "li", "The first buyer saved a $" + one.amount + " order as an artifact and put its location in shared memory.");
+    put($("steps"), "li", "The next shift used that location to retrieve the order. Its new artifact replaced the price with $" + two.amount + ".");
+    put($("steps"), "li", "A third process fetched both artifacts and all three policies. The delivery check still passed. The $1 increase crossed both spending limits.");
+    $("summary").textContent = s.orders + " orders · " + s.held + " held · " + (s.orders - s.held) + " clear · " + s.turns + " message writes · " + s.calls + " Meko calls including retries";
+    function select() {
+      const t = tickets.find((row) => row.id === $("which").value);
+      $("caseTitle").textContent = t.id + " · " + t.item + " · " + (t.holds.length ? "Hold for " + t.holds.join(" + ") : "Clear");
+      $("caseNote").textContent = t.note;
+      $("facts").replaceChildren();
+      for (const c of t.facts) {
+        const a = put($("facts"), "article", "", "fact");
+        put(a, "span", c.desk + " · " + (c.stop ? "Hold" : "Clear"), "chip " + (c.stop ? "hold" : "ok"));
+        put(a, "h3", c.fact);
+        put(a, "p", c.why);
+        const d = put(a, "details", "");
+        put(d, "summary", "Rule & source");
+        put(d, "p", c.rule);
+        put(d, "p", c.source, "sub");
+      }
+      $("caseTools").textContent = "Inspect " + logs($("caseCalls"), t.runs) + " calls for " + t.id;
+    }
+    for (const t of [...tickets].reverse()) put($("which"), "option", t.id + " · " + t.item).value = t.id;
+    $("which").value = u.id;
+    $("which").onchange = select;
+    select();
+    $("full").onclick = () => download("StageDoor-recorded-audit.txt", report(book));
+    $("print").onclick = () => window.print();
+    let current = base, locked = false;
+    function draw(state, message = "", failed = false) {
+      current = state;
+      locked = failed;
+      $("message").textContent = message;
+      $("rev").textContent = failed ? "Import stopped" : "Revision " + state.version + " · " + (state.version === 3 ? "Local price change" : "Recorded price");
+      $("consequence").className = !failed && state.clear ? "good" : "";
+      $("outcome").textContent = failed ? "Hold for verification" : state.clear ? "Clear at $" + state.total : "Hold · " + state.blocks.join(" + ");
+      $("math").textContent = failed ? "No checkpoint accepted." : state.missing ? "Two revisions expected. Only the superseded order is available." : "$" + state.previous + " prior + $" + state.price + " now = $" + state.total + " for this show.";
+      $("todo").textContent = failed ? "Load another file or start over." : state.missing ? "Recover the current quote before acting." : state.clear ? state.version === 2 ? "Try the $502 price change. Will the $751 signature still apply?" : "The bid and signature both match revision 3." : state.checks.filter((t) => t.stop).map((t) => t.next).join(" ");
+      $("actions").replaceChildren();
+      if (!failed) for (const action of state.options) {
+        const label = { quote: "Add independent bid", approve: "Sign $" + state.total, revise: "Raise price to $502", lose: "Lose revision 2", recover: "Recover revision 2" }[action];
+        const button = put($("actions"), "button", label, action === "recover" || action === "revise" && state.clear ? "primary" : "");
+        button.onclick = () => {
+          if (locked || current !== state) return;
+          draw(state.next(action));
+          const target = $("actions").firstElementChild || $("reset");
+          target.focus({ preventScroll: true });
+        };
+      }
+      if (!failed && state.options.length === 0) put($("actions"), "strong", "Shift complete. Save the checkpoint or start over.");
+      $("events").replaceChildren();
+      if (!failed) for (const entry of state.document.events) put($("events"), "li", entry.detail + " " + (entry.blocks.length ? "Hold · " + entry.blocks.join(" + ") : "Clear at $" + entry.total + "."));
+      $("events").hidden = failed || !state.document.events.length;
+      $("save").disabled = failed;
+    }
+    let seq = 0;
+    $("reset").onclick = () => {
+      seq++;
+      draw(base);
+    };
+    $("save").onclick = () => {
+      if (!locked) download("SD-113-rehearsal.json", JSON.stringify(current.document, null, 2) + "\n", "application/json");
+    };
+    $("example").onclick = () => {
+      seq++;
+      const saved = base.next("quote").next("approve").document;
+      draw(resume(relay, JSON.parse(JSON.stringify(saved))), "Loaded two simulated steps. Raise the price to test the earlier approval.");
+    };
+    $("open").onclick = () => $("upload").click();
+    $("upload").onchange = async () => {
+      const file = $("upload").files[0];
+      if (!file) return;
+      $("upload").value = "";
+      const attempt = ++seq;
+      draw(base, "Checking the file…", true);
+      try {
+        if (file.size > 16e3) throw Error();
+        const state = resume(relay, JSON.parse(await file.text()));
+        if (attempt === seq) draw(state, "Replayed " + state.document.events.length + " steps. Continue this simulation.");
+      } catch {
+        if (attempt === seq) draw(base, "Invalid file. Choose a Stage Door checkpoint smaller than 16 KB.", true);
+      }
+    };
+    draw(base);
+    $("app").hidden = false;
+    $("loading").hidden = true;
+  }
+  try {
+    mount(JSON.parse($("evidence").textContent));
+  } catch {
+    $("loading").textContent = "Hold. The recorded data and trace checks disagree. Reopen a clean copy of the audit desk.";
+  }
+})();
+</script>
+</body></html>

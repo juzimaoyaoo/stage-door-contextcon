@@ -1,0 +1,435 @@
+STAGE DOOR   /   RECORDED AUDIT   /   SYNTHETIC ORDERS
+13 orders · 8 held · 5 clear · 43 Meko message writes
+132 recorded tool calls including readback retries · 19 context searches · 90378 ms summed round trips
+Scope: 12 original orders plus the latest of two quotes on SD-113. Related rehearsal calls count once. Seed setup excluded.
+Scripted decisions. No measured model tokens. No local changes, purchases, or real signatures. Consistency checks cannot prove identity or completeness.
+
+────────────────────────────────────────────────────
+SD-101  Backdrop rental · North · $520 · $520 combined
+HOLD · Buyer
+Three desk checks in one Meko conversation.
+
+Stage manager · CLEAR · 70 min before curtain
+Delivery meets the 30-minute minimum.
+STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.
+Turn 1 · 2026-12-21 01:27:51.634000+00:00
+
+Buyer · HOLD · $520 with 1 quote
+Get a second quote for this order over $500.
+STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.
+Turn 2 · 2026-12-21 01:27:51.963000+00:00
+
+Producer · CLEAR · $0 + $520 = $520 · unsigned
+The total is within the $750 limit.
+STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.
+Turn 3 · 2026-12-21 01:27:52.278000+00:00
+
+Original decision · 6 calls
+1. conversation_create  1693 ms
+2. context_search  970 ms
+3. conversation_add_message  1880 ms
+4. conversation_add_message  322 ms
+5. conversation_add_message  316 ms
+6. conversation_get  711 ms
+
+────────────────────────────────────────────────────
+SD-102  Haze fluid · Vale · $310 · $775 combined
+HOLD · Producer
+A separate shift matched R17 and R18 to Vale on Night04. $465 was already committed. 2 other bills did not belong.
+
+Stage manager · CLEAR · 70 min before curtain
+Delivery meets the 30-minute minimum.
+STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.
+Turn 1 · 2026-12-21 01:29:41.927000+00:00
+
+Buyer · CLEAR · $310 with 1 quote
+One quote is enough at $500 or less.
+STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.
+Turn 2 · 2026-12-21 01:29:42.270000+00:00
+
+Producer · HOLD · $465 + $310 = $775 · unsigned
+Get the producer’s signature. The total exceeds $750 by $25.
+STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.
+Turn 3 · 2026-12-21 01:29:42.969000+00:00
+
+Original decision · 6 calls
+1. conversation_create  1001 ms
+2. context_search  759 ms
+3. conversation_add_message  351 ms
+4. conversation_add_message  320 ms
+5. conversation_add_message  715 ms
+6. conversation_get  972 ms
+
+Night close · 8 calls
+1. conversation_create  1434 ms
+2. artifact_put  288 ms
+3. memory_add  562 ms
+4. conversation_add_message  1832 ms
+5. conversation_get  519 ms
+6. conversation_get  437 ms
+7. conversation_get  532 ms
+8. conversation_get  574 ms
+
+Ledger review · 9 calls
+1. conversation_create  759 ms
+2. context_search  2206 ms
+3. artifact_get  320 ms
+4. context_search  1887 ms
+5. conversation_add_message  322 ms
+6. conversation_get  500 ms
+7. conversation_get  731 ms
+8. conversation_get  350 ms
+9. conversation_get  361 ms
+
+────────────────────────────────────────────────────
+SD-103  Chorus scarves · Hatch · $500 · $750 combined
+CLEAR
+Three desk checks in one Meko conversation.
+
+Stage manager · CLEAR · 30 min before curtain
+Delivery meets the 30-minute minimum.
+STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.
+Turn 1 · 2026-12-21 01:29:45.630000+00:00
+
+Buyer · CLEAR · $500 with 1 quote
+One quote is enough at $500 or less.
+STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.
+Turn 2 · 2026-12-21 01:29:45.961000+00:00
+
+Producer · CLEAR · $250 + $500 = $750 · unsigned
+The total is within the $750 limit.
+STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.
+Turn 3 · 2026-12-21 01:29:46.648000+00:00
+
+Original decision · 6 calls
+1. conversation_create  292 ms
+2. context_search  696 ms
+3. conversation_add_message  703 ms
+4. conversation_add_message  292 ms
+5. conversation_add_message  727 ms
+6. conversation_get  562 ms
+
+────────────────────────────────────────────────────
+SD-104  Ticket paper · Type · $110 · $110 combined
+HOLD · Stage manager
+Three desk checks in one Meko conversation.
+
+Stage manager · HOLD · 26 min before curtain
+Move delivery 4 min earlier.
+STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.
+Turn 1 · 2026-12-21 01:29:49.146000+00:00
+
+Buyer · CLEAR · $110 with 1 quote
+One quote is enough at $500 or less.
+STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.
+Turn 2 · 2026-12-21 01:29:49.479000+00:00
+
+Producer · CLEAR · $0 + $110 = $110 · unsigned
+The total is within the $750 limit.
+STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.
+Turn 3 · 2026-12-21 01:29:50.168000+00:00
+
+Original decision · 6 calls
+1. conversation_create  527 ms
+2. context_search  687 ms
+3. conversation_add_message  714 ms
+4. conversation_add_message  297 ms
+5. conversation_add_message  940 ms
+6. conversation_get  276 ms
+
+────────────────────────────────────────────────────
+SD-105  Spare headset · North · $590 · $590 combined
+CLEAR
+Three desk checks in one Meko conversation.
+
+Stage manager · CLEAR · 42 min before curtain
+Delivery meets the 30-minute minimum.
+STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.
+Turn 1 · 2026-12-21 01:29:52.339000+00:00
+
+Buyer · CLEAR · $590 with 2 quotes
+Two quotes cover an order over $500.
+STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.
+Turn 2 · 2026-12-21 01:29:52.693000+00:00
+
+Producer · CLEAR · $0 + $590 = $590 · unsigned
+The total is within the $750 limit.
+STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.
+Turn 3 · 2026-12-21 01:29:53.352000+00:00
+
+Original decision · 6 calls
+1. conversation_create  265 ms
+2. context_search  729 ms
+3. conversation_add_message  696 ms
+4. conversation_add_message  316 ms
+5. conversation_add_message  688 ms
+6. conversation_get  218 ms
+
+────────────────────────────────────────────────────
+SD-106  Light gels · Vale · $380 · $845 combined
+CLEAR
+Three desk checks in one Meko conversation.
+
+Stage manager · CLEAR · 30 min before curtain
+Delivery meets the 30-minute minimum.
+STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.
+Turn 1 · 2026-12-21 01:29:55.228000+00:00
+
+Buyer · CLEAR · $380 with 1 quote
+One quote is enough at $500 or less.
+STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.
+Turn 2 · 2026-12-21 01:29:55.552000+00:00
+
+Producer · CLEAR · $465 + $380 = $845 · signed
+The producer signed for the full amount.
+STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.
+Turn 3 · 2026-12-21 01:29:56.247000+00:00
+
+Original decision · 6 calls
+1. conversation_create  274 ms
+2. context_search  680 ms
+3. conversation_add_message  698 ms
+4. conversation_add_message  321 ms
+5. conversation_add_message  692 ms
+6. conversation_get  435 ms
+
+────────────────────────────────────────────────────
+SD-107  Rolling riser · Lift · $745 · $955 combined
+HOLD · Stage manager + Producer
+A separate recovery restored the saved turn. Stage manager changed 16 min before curtain to 30 min before curtain → Sign off. Producer changed $210 + $745 = $955 · unsigned to $210 + $745 = $955 · signed → Release.
+
+Stage manager · HOLD · 16 min before curtain
+Move delivery 14 min earlier.
+STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.
+Turn 1 · 2026-12-21 01:29:58.645000+00:00
+
+Buyer · CLEAR · $745 with 2 quotes
+Two quotes cover an order over $500.
+STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.
+Turn 2 · 2026-12-21 01:29:59.020000+00:00
+
+Producer · HOLD · $210 + $745 = $955 · unsigned
+Get the producer’s signature. The total exceeds $750 by $205.
+STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.
+Turn 3 · 2026-12-21 01:29:59.685000+00:00
+
+Original decision · 6 calls
+1. conversation_create  301 ms
+2. context_search  970 ms
+3. conversation_add_message  698 ms
+4. conversation_add_message  349 ms
+5. conversation_add_message  689 ms
+6. conversation_get  226 ms
+
+Before interruption · 7 calls
+1. conversation_create  960 ms
+2. context_search  1418 ms
+3. conversation_add_message  1813 ms
+4. conversation_get  911 ms
+5. conversation_get  415 ms
+6. conversation_get  867 ms
+7. conversation_get  297 ms
+
+Resume and store · 8 calls
+1. conversation_get  897 ms
+2. conversation_add_message  459 ms
+3. conversation_get  404 ms
+4. conversation_get  408 ms
+5. conversation_get  460 ms
+6. conversation_get  428 ms
+7. artifact_put  1036 ms
+8. artifact_get  300 ms
+
+────────────────────────────────────────────────────
+SD-108  Music stands · Loop · $501 · $501 combined
+HOLD · Buyer
+Three desk checks in one Meko conversation.
+
+Stage manager · CLEAR · 30 min before curtain
+Delivery meets the 30-minute minimum.
+STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.
+Turn 1 · 2026-12-21 01:30:01.721000+00:00
+
+Buyer · HOLD · $501 with 1 quote
+Get a second quote for this order over $500.
+STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.
+Turn 2 · 2026-12-21 01:30:02.047000+00:00
+
+Producer · CLEAR · $0 + $501 = $501 · unsigned
+The total is within the $750 limit.
+STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.
+Turn 3 · 2026-12-21 01:30:02.398000+00:00
+
+Original decision · 6 calls
+1. conversation_create  268 ms
+2. context_search  734 ms
+3. conversation_add_message  802 ms
+4. conversation_add_message  307 ms
+5. conversation_add_message  375 ms
+6. conversation_get  407 ms
+
+────────────────────────────────────────────────────
+SD-109  Wardrobe repair · Hatch · $289 · $789 combined
+HOLD · Producer
+Three desk checks in one Meko conversation.
+
+Stage manager · CLEAR · 88 min before curtain
+Delivery meets the 30-minute minimum.
+STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.
+Turn 1 · 2026-12-21 01:30:04.709000+00:00
+
+Buyer · CLEAR · $289 with 1 quote
+One quote is enough at $500 or less.
+STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.
+Turn 2 · 2026-12-21 01:30:05.029000+00:00
+
+Producer · HOLD · $500 + $289 = $789 · unsigned
+Get the producer’s signature. The total exceeds $750 by $39.
+STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.
+Turn 3 · 2026-12-21 01:30:05.697000+00:00
+
+Original decision · 6 calls
+1. conversation_create  525 ms
+2. context_search  685 ms
+3. conversation_add_message  683 ms
+4. conversation_add_message  302 ms
+5. conversation_add_message  690 ms
+6. conversation_get  268 ms
+
+────────────────────────────────────────────────────
+SD-110  Paint touch-up · North · $40 · $740 combined
+CLEAR
+Three desk checks in one Meko conversation.
+
+Stage manager · CLEAR · 39 min before curtain
+Delivery meets the 30-minute minimum.
+STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.
+Turn 1 · 2026-12-21 01:30:07.633000+00:00
+
+Buyer · CLEAR · $40 with 1 quote
+One quote is enough at $500 or less.
+STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.
+Turn 2 · 2026-12-21 01:30:07.976000+00:00
+
+Producer · CLEAR · $700 + $40 = $740 · unsigned
+The total is within the $750 limit.
+STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.
+Turn 3 · 2026-12-21 01:30:08.673000+00:00
+
+Original decision · 6 calls
+1. conversation_create  283 ms
+2. context_search  688 ms
+3. conversation_add_message  705 ms
+4. conversation_add_message  303 ms
+5. conversation_add_message  723 ms
+6. conversation_get  223 ms
+
+────────────────────────────────────────────────────
+SD-111  Flooring · Lift · $612 · $808 combined
+CLEAR
+Three desk checks in one Meko conversation.
+
+Stage manager · CLEAR · 31 min before curtain
+Delivery meets the 30-minute minimum.
+STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.
+Turn 1 · 2026-12-21 01:30:10.629000+00:00
+
+Buyer · CLEAR · $612 with 2 quotes
+Two quotes cover an order over $500.
+STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.
+Turn 2 · 2026-12-21 01:30:11.352000+00:00
+
+Producer · CLEAR · $196 + $612 = $808 · signed
+The producer signed for the full amount.
+STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.
+Turn 3 · 2026-12-21 01:30:11.681000+00:00
+
+Original decision · 6 calls
+1. conversation_create  335 ms
+2. context_search  682 ms
+3. conversation_add_message  717 ms
+4. conversation_add_message  703 ms
+5. conversation_add_message  347 ms
+6. conversation_get  365 ms
+
+────────────────────────────────────────────────────
+SD-112  Seat numbers · Type · $82 · $192 combined
+HOLD · Stage manager
+Three desk checks in one Meko conversation.
+
+Stage manager · HOLD · 28 min before curtain
+Move delivery 2 min earlier.
+STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.
+Turn 1 · 2026-12-21 01:30:13.986000+00:00
+
+Buyer · CLEAR · $82 with 1 quote
+One quote is enough at $500 or less.
+STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.
+Turn 2 · 2026-12-21 01:30:15.238000+00:00
+
+Producer · CLEAR · $110 + $82 = $192 · unsigned
+The total is within the $750 limit.
+STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.
+Turn 3 · 2026-12-21 01:30:15.542000+00:00
+
+Original decision · 6 calls
+1. conversation_create  286 ms
+2. context_search  747 ms
+3. conversation_add_message  908 ms
+4. conversation_add_message  1228 ms
+5. conversation_add_message  391 ms
+6. conversation_get  276 ms
+
+────────────────────────────────────────────────────
+SD-113  Follow spot · Finch · $501 · $751 combined
+HOLD · Buyer + Producer
+The $501 replacement supersedes $500. Total moved from $750 to $751. The dispatch lists two revisions.
+
+Stage manager · CLEAR · 45 min before curtain
+Delivery did not change.
+STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.
+Review turn · revision 2 · check 1
+
+Buyer · HOLD · $501 with 1 quote
+Previously $500 with 1 quote. Get an independent quote.
+STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.
+Review turn · revision 2 · check 2
+
+Producer · HOLD · $250 + $501 = $751 · unsigned
+Previously $250 + $500 = $750 · unsigned. Sign the new total.
+STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.
+Review turn · revision 2 · check 3
+
+Buyer request · 7 calls
+1. conversation_create  2354 ms
+2. artifact_put  336 ms
+3. memory_add  557 ms
+4. conversation_add_message  435 ms
+5. conversation_get  1537 ms
+6. conversation_get  558 ms
+7. conversation_get  583 ms
+
+Supplier amendment · 10 calls
+1. conversation_create  2160 ms
+2. context_search  2967 ms
+3. artifact_get  742 ms
+4. artifact_put  270 ms
+5. memory_add  581 ms
+6. conversation_add_message  1183 ms
+7. conversation_get  309 ms
+8. conversation_get  531 ms
+9. conversation_get  537 ms
+10. conversation_get  399 ms
+
+Final review · 11 calls
+1. conversation_create  1167 ms
+2. context_search  1202 ms
+3. artifact_get  294 ms
+4. context_search  1076 ms
+5. artifact_get  348 ms
+6. context_search  742 ms
+7. conversation_add_message  773 ms
+8. conversation_get  511 ms
+9. conversation_get  613 ms
+10. conversation_get  445 ms
+11. conversation_get  557 ms
