@@ -111,10 +111,10 @@ footer{padding:16px 0 28px;border-top:1px solid var(--line)}
 </div>
 <ol id="events" class="log"></ol>
 <details id="handoff"><summary>Save or resume this shift</summary>
-<p class="sub">Share a local JSON checkpoint. Reopen this page, then choose the file. Each step is recalculated before the next shift can continue. The file cannot authenticate who took these steps.</p>
+<p class="sub">Share a local JSON checkpoint. This desk replays every step. A file must continue your current steps. Try the saved approval, raise the price, then try it again. Start over or reload to forget local history. Files cannot prove who acted.</p>
 <div class="tools compact" style="margin-top:12px"><button id="save">Save checkpoint ↓</button><button id="open">Load checkpoint</button>
 <input type="file" accept=".json,application/json" hidden id="upload"><button id="example">Try a saved $751 approval</button></div>
-<p role="status" id="message"></p></details>
+<p role="status" id="message"></p><button hidden id="keep">Resume this desk</button></details>
 </section>
 <section id="book">
 <p class="cap">Recorded decisions · Local experiments excluded</p>

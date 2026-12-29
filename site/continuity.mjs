@@ -63,3 +63,14 @@ function replay(capture,doc,advance){
    return replay(capture,document,action)
  }}
 }
+
+// Both inputs must be replayed first. A different history may describe a
+// legitimate parallel branch. Never combine its approvals without review.
+export function relation(active,incoming){
+ const a=active.document.events,b=incoming.document.events
+ let common=0
+ while(common<Math.min(a.length,b.length) && identical(a[common],b[common]))common++
+ if(common<a.length && common<b.length)return {kind:'fork',common}
+ if(common<a.length)return {kind:'older',common}
+ return {kind:b.length===a.length?'same':'extends',common}
+}

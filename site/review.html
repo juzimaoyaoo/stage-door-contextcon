@@ -111,10 +111,10 @@ footer{padding:16px 0 28px;border-top:1px solid var(--line)}
 </div>
 <ol id="events" class="log"></ol>
 <details id="handoff"><summary>Save or resume this shift</summary>
-<p class="sub">Share a local JSON checkpoint. Reopen this page, then choose the file. Each step is recalculated before the next shift can continue. The file cannot authenticate who took these steps.</p>
+<p class="sub">Share a local JSON checkpoint. This desk replays every step. A file must continue your current steps. Try the saved approval, raise the price, then try it again. Start over or reload to forget local history. Files cannot prove who acted.</p>
 <div class="tools compact" style="margin-top:12px"><button id="save">Save checkpoint ↓</button><button id="open">Load checkpoint</button>
 <input type="file" accept=".json,application/json" hidden id="upload"><button id="example">Try a saved $751 approval</button></div>
-<p role="status" id="message"></p></details>
+<p role="status" id="message"></p><button hidden id="keep">Resume this desk</button></details>
 </section>
 <section id="book">
 <p class="cap">Recorded decisions · Local experiments excluded</p>
@@ -816,6 +816,14 @@ footer{padding:16px 0 28px;border-top:1px solid var(--line)}
       return replay(capture, document2, action);
     } };
   }
+  function relation(active, incoming) {
+    const a = active.document.events, b = incoming.document.events;
+    let common = 0;
+    while (common < Math.min(a.length, b.length) && identical(a[common], b[common])) common++;
+    if (common < a.length && common < b.length) return { kind: "fork", common };
+    if (common < a.length) return { kind: "older", common };
+    return { kind: b.length === a.length ? "same" : "extends", common };
+  }
 
   // viewer/controller.mjs
   var $ = (id) => document.getElementById(id);
@@ -896,16 +904,18 @@ footer{padding:16px 0 28px;border-top:1px solid var(--line)}
     select();
     $("readReport").onclick = $("full").onclick = () => download("StageDoor-recorded-audit.txt", report(book));
     $("print").onclick = () => window.print();
-    let current = base, locked = false;
+    let current = base, locked = false, accepted = base;
     function draw(state, message = "", failed = false) {
       current = state;
       locked = failed;
+      if (!failed) accepted = state;
+      $("keep").hidden = !failed || !accepted.document.events.length;
       $("message").textContent = message;
       $("rev").textContent = failed ? "Import stopped" : "Revision " + state.version + " · " + (state.version === 3 ? "Local price change" : "Recorded price");
       $("consequence").className = !failed && state.clear ? "good" : "";
       $("outcome").textContent = failed ? "Hold for verification" : state.clear ? "Clear at $" + state.total : "Hold · " + state.blocks.join(" + ");
       $("math").textContent = failed ? "No checkpoint accepted." : state.missing ? "Two revisions expected. Only the superseded order is available." : "$" + state.previous + " prior + $" + state.price + " now = $" + state.total + " for this show.";
-      $("todo").textContent = failed ? "Load another file or start over." : state.missing ? "Recover the current quote before acting." : state.clear ? state.version === 2 ? "Try the $502 price change. Will the $751 signature still apply?" : "The bid and signature both match revision 3." : state.checks.filter((t) => t.stop).map((t) => t.next).join(" ");
+      $("todo").textContent = failed ? "Use a file that continues your steps, or start over." : state.missing ? "Recover the current quote before acting." : state.clear ? state.version === 2 ? "Try the $502 price change. Will the $751 signature still apply?" : "The bid and signature both match revision 3." : state.checks.filter((t) => t.stop).map((t) => t.next).join(" ");
       $("actions").replaceChildren();
       if (!failed) for (const action of state.options) {
         const label = { quote: "Add independent bid", approve: "Sign $" + state.total, revise: "Raise price to $502", lose: "Lose revision 2", recover: "Recover revision 2" }[action];
@@ -924,6 +934,21 @@ footer{padding:16px 0 28px;border-top:1px solid var(--line)}
       $("save").disabled = failed;
     }
     let seq = 0;
+    function offer(state, message) {
+      const { kind, common } = relation(accepted, state);
+      if (kind === "older" || kind === "fork") {
+        const why = kind === "older" ? "Older checkpoint." : "Separate histories after " + common + " shared steps.";
+        const last = accepted.version, other = state.version;
+        const note = kind === "older" ? " The file would undo local steps." : " Check the two histories with the other shift.";
+        draw(accepted, why + " This desk has revision " + last + ". The file has revision " + other + "." + note + " No approvals were merged. Resume this desk or start over for a separate exercise.", true);
+        return;
+      }
+      draw(state, kind === "same" ? "Same steps. No approvals changed." : message);
+    }
+    $("keep").onclick = () => {
+      seq++;
+      draw(accepted, "Resumed the local steps. The other file was not applied.");
+    };
     $("reset").onclick = () => {
       seq++;
       draw(base);
@@ -934,7 +959,7 @@ footer{padding:16px 0 28px;border-top:1px solid var(--line)}
     $("example").onclick = () => {
       seq++;
       const saved = base.next("quote").next("approve").document;
-      draw(resume(relay, JSON.parse(JSON.stringify(saved))), "Loaded two simulated steps. Raise the price to test the earlier approval.");
+      offer(resume(relay, JSON.parse(JSON.stringify(saved))), "Loaded two simulated steps. Raise the price to test the earlier approval.");
     };
     $("open").onclick = () => $("upload").click();
     $("upload").onchange = async () => {
@@ -946,7 +971,7 @@ footer{padding:16px 0 28px;border-top:1px solid var(--line)}
       try {
         if (file.size > 16e3) throw Error();
         const state = resume(relay, JSON.parse(await file.text()));
-        if (attempt === seq) draw(state, "Replayed " + state.document.events.length + " steps. Continue this simulation.");
+        if (attempt === seq) offer(state, "Replayed " + state.document.events.length + " steps. Continue this simulation.");
       } catch {
         if (attempt === seq) draw(base, "Invalid file. Choose a Stage Door checkpoint smaller than 16 KB.", true);
       }

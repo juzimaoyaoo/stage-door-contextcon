@@ -55,3 +55,28 @@ assert.equal(fork.clear,false)
 assert.equal(JSON.stringify(capture),clean)
 console.log('PASS '+states+' reachable event prefixes round-tripped · '+releases+' release states · '+rejections+' unavailable transitions rejected · '+faults.length+' inconsistent files rejected.')
 console.log('Ignoring revision scope would let '+wrongCarry+' of those prefixes pass with stale evidence. Synthetic branches, no frequency estimate.')
+
+import {relation} from './site/continuity.mjs'
+const runs=[]
+function collect(s,path=''){
+ runs.push([s,path])
+ for(const action of s.options)collect(s.next(action),path+'|'+action)
+}
+collect(start)
+const matrix={same:0,extends:0,older:0,fork:0}
+let badClears=0
+for(const [a,ap] of runs)for(const [b,bp] of runs){
+ const expected=ap===bp?'same':bp.startsWith(ap)?'extends':ap.startsWith(bp)?'older':'fork'
+ const {kind,common}=relation(a,b)
+ assert.equal(kind,expected)
+ const aa=ap.split('|').slice(1),bb=bp.split('|').slice(1)
+ assert.deepEqual(aa.slice(0,common),bb.slice(0,common))
+ assert(common===aa.length||common===bb.length||aa[common]!==bb[common])
+ matrix[kind]++
+ if(!a.clear&&b.clear&&['older','fork'].includes(kind))badClears++
+}
+assert.equal(runs.length,101)
+assert.equal(matrix.same,101)
+assert.equal(matrix.extends,matrix.older)
+assert(badClears>0)
+console.log('101 x 101 ordered checkpoint comparisons',JSON.stringify(matrix),badClears,'blocked changes from hold to clear on an older or divergent branch.')

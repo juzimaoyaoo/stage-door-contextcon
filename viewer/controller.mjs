@@ -1,6 +1,6 @@
 import {showProof} from './proof.mjs'
 import {casebook,report} from '../site/casebook.mjs'
-import {resume} from '../site/continuity.mjs'
+import {resume,relation} from '../site/continuity.mjs'
 const $=id=>document.getElementById(id)
 function put(parent,tag,text,cls=''){
  const el=document.createElement(tag)
@@ -73,15 +73,17 @@ function mount(data){
  $('readReport').onclick=$('full').onclick=()=>download('StageDoor-recorded-audit.txt',report(book))
  $('print').onclick=()=>window.print()
 
- let current=base,locked=false
+ let current=base,locked=false,accepted=base
  function draw(state,message='',failed=false){
    current=state;locked=failed
+   if(!failed)accepted=state
+   $('keep').hidden=!failed||!accepted.document.events.length
    $('message').textContent=message
    $('rev').textContent=failed?'Import stopped':'Revision '+state.version+' · '+(state.version===3?'Local price change':'Recorded price')
    $('consequence').className=!failed && state.clear?'good':''
    $('outcome').textContent=failed?'Hold for verification':state.clear?'Clear at $'+state.total:'Hold · '+state.blocks.join(' + ')
    $('math').textContent=failed?'No checkpoint accepted.':state.missing?'Two revisions expected. Only the superseded order is available.':'$'+state.previous+' prior + $'+state.price+' now = $'+state.total+' for this show.'
-   $('todo').textContent=failed?'Load another file or start over.':state.missing?'Recover the current quote before acting.':state.clear?
+   $('todo').textContent=failed?'Use a file that continues your steps, or start over.':state.missing?'Recover the current quote before acting.':state.clear?
      (state.version===2?'Try the $502 price change. Will the $751 signature still apply?':'The bid and signature both match revision 3.'):
      state.checks.filter(t=>t.stop).map(t=>t.next).join(' ')
    $('actions').replaceChildren()
@@ -102,6 +104,18 @@ function mount(data){
    $('save').disabled=failed
  }
  let seq=0
+ function offer(state,message){
+   const {kind,common}=relation(accepted,state)
+   if(kind==='older'||kind==='fork'){
+     const why=kind==='older'?'Older checkpoint.':'Separate histories after '+common+' shared steps.'
+     const last=accepted.version,other=state.version
+     const note=kind==='older'?' The file would undo local steps.':' Check the two histories with the other shift.'
+     draw(accepted,why+' This desk has revision '+last+'. The file has revision '+other+'.'+note+' No approvals were merged. Resume this desk or start over for a separate exercise.',true)
+     return
+   }
+   draw(state,kind==='same'?'Same steps. No approvals changed.':message)
+ }
+ $('keep').onclick=()=>{seq++;draw(accepted,'Resumed the local steps. The other file was not applied.')}
  $('reset').onclick=()=>{seq++;draw(base)}
  $('save').onclick=()=>{
    if(!locked)download('SD-113-rehearsal.json',JSON.stringify(current.document,null,2)+'\n','application/json')
@@ -109,7 +123,7 @@ function mount(data){
  $('example').onclick=()=>{
    seq++
    const saved=base.next('quote').next('approve').document
-   draw(resume(relay,JSON.parse(JSON.stringify(saved))),'Loaded two simulated steps. Raise the price to test the earlier approval.')
+   offer(resume(relay,JSON.parse(JSON.stringify(saved))),'Loaded two simulated steps. Raise the price to test the earlier approval.')
  }
  $('open').onclick=()=>$('upload').click()
  $('upload').onchange=async()=>{
@@ -121,7 +135,7 @@ function mount(data){
    try{
      if(file.size>16000)throw Error()
      const state=resume(relay,JSON.parse(await file.text()))
-     if(attempt===seq)draw(state,'Replayed '+state.document.events.length+' steps. Continue this simulation.')
+     if(attempt===seq)offer(state,'Replayed '+state.document.events.length+' steps. Continue this simulation.')
    }catch{
      if(attempt===seq)draw(base,'Invalid file. Choose a Stage Door checkpoint smaller than 16 KB.',true)
    }

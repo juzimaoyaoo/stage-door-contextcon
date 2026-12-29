@@ -2,7 +2,15 @@
 
 A theater clears a $500 light. The supplier changes the price to $501 just as the buying shift changes. One dollar now requires both a competing bid and a producer’s signature. Can the next shift show exactly why?
 
-**[Open the audit desk](https://stage-door-bx26.surge.sh/review.html)** · [Trace report](site/recorded-audit.txt) · [Recorded handoff](site/relay.json) · [56-second film about SD-107](https://stage-door-bx26.surge.sh/demo.mp4)
+**[Open the audit desk](https://stage-door-bx26.surge.sh/review.html)** · [Trace report](site/recorded-audit.txt) · [Recorded handoff](site/relay.json) · [64-second film about SD-107](https://stage-door-bx26.surge.sh/demo.mp4)
+
+### Try to reuse yesterday’s signature
+
+Open the local rehearsal. Choose **Try a saved $751 approval**, raise the price to $502 and choose the same approval again. Both files are individually valid. The older one would quietly bring back a green result for the wrong total. Stage Door now stops the import. Choose **Resume this desk** to keep the $752 hold.
+
+A saved file can repeat the current steps or extend them. Two parallel checklists can even describe the same approvals in different orders. The desk keeps those branches separate for a human to reconcile. Start over or reload to open a different exercise. A fresh page has no memory of previous imports.
+
+Run `node check-continuity.mjs` to compare every pair of the 101 reachable histories. We get 101 identical pairs, 451 extensions, 451 older copies and 9,198 divergent pairs. Of the older or divergent pairs, 2,250 would turn a held desk green if we simply replaced its history. This is an exhaustive exercise over a small simulation. It does not estimate how often staff make this mistake.
 
 ### Did the same decision survive a shift change?
 
@@ -34,7 +42,7 @@ The six failure examples are local drills. They use synthetic envelopes around p
 
 The original 12 orders had 36 recorded checks, five clear and seven held. The expanded report adds one order, SD-113, using the latest recorded version. It counts the 72 original tool calls, 17 ledger calls, 15 resume calls and 28 quote handoff calls once each. The later eight reads bring the total to 140 calls, including 43 message writes and 22 context searches. Times are summed request round trips including retries. They exclude initial seeding and do not measure elapsed time, model tokens or cost.
 
-Three separate scripted roles used the same Meko datapack for SD-113. Revision 3, approvals and lost documents are **local simulations** and never enter that report. Portable checkpoints check internal consistency, without proving authorship, preventing rollback or discovering unannounced revisions. Evidence links and explanations come from redacted field values and instrumented tool calls. The page does not claim a Meko Portal export, use of a generative model for purchases, or an independent user study.
+Three separate scripted roles used the same Meko datapack for SD-113. Revision 3, approvals and lost documents are **local simulations** and never enter that report. Portable checkpoints check internal consistency, without proving authorship, preventing rollback across reloads or discovering unannounced revisions. Evidence links and explanations come from redacted field values and instrumented tool calls. The page does not claim a Meko Portal export, use of a generative model for purchases, or an independent user study.
 
 ### Reproduce in Node.js 22+
 
