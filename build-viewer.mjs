@@ -12,3 +12,7 @@ const audit=report(casebook(data))
 writeFileSync('site/review.html',html)
 writeFileSync('site/recorded-audit.txt',audit)
 console.log('Built offline viewer and recorded audit.')
+
+const cold=execFileSync(command,['viewer/call.mjs','--bundle','--platform=browser','--format=iife','--target=es2020','--charset=utf8'],{encoding:'utf8'})
+const small=JSON.stringify({relay:data.relay,measured:data.measured}).replaceAll('<','\\u003c')
+writeFileSync('site/call.html',readFileSync('viewer/call.html','utf8').replace('@@RAW@@',()=>small).replace('@@SCRIPT@@',()=>cold))

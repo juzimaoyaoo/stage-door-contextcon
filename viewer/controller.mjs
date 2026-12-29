@@ -73,11 +73,48 @@ function mount(data){
  $('readReport').onclick=$('full').onclick=()=>download('StageDoor-recorded-audit.txt',report(book))
  $('print').onclick=()=>window.print()
 
- let current=base,locked=false,accepted=base
+ let current=base,locked=false,accepted=base,barrier=null
+ function branch(id,title,state,shared){
+   const card=$(id)
+   card.replaceChildren()
+   put(card,'span',title+' · Rev '+state.version,'cap')
+   const label=state.missing?'Quote missing':'$'+state.price+' quote · $'+state.total+' total'
+   put(card,'h3',label)
+   const event=state.document.events[shared]
+   put(card,'p',event?'First difference · '+event.detail:'No further steps.')
+   put(card,'p',state.clear?'Both approvals on this branch.':'Pending · '+state.blocks.join(' + '),'sub')
+ }
+ function compare(a,b,common){
+   $('fork').hidden=false
+   $('forkTitle').textContent='The two shifts share '+common+(common===1?' step.':' steps.')
+   branch('thisShift','This desk',a,common)
+   branch('nextShift','Other shift',b,common)
+   $('forkWhy').textContent=barrier==='revise'?
+     'The other shift changed the price. The earlier approval cannot cover $752. Confirm the quote with the team, then collect both approvals again.':
+     barrier==='lose'?'The other shift reported a missing quote. Recover the document and recheck both approvals.':
+     'The histories stay separate. Compare the records before resuming your desk.'
+   if(barrier){
+     $('keep').hidden=true
+     $('open').disabled=$('example').disabled=$('upload').disabled=true
+     $('recheck').hidden=false
+     $('recheck').textContent=barrier==='revise'?'Recheck $752 from scratch':'Recheck the missing quote'
+     $('todo').textContent=barrier==='revise'?'A newer price was reported. Review $752 below.':'A missing quote was reported. Review the records below.'
+   }
+   $('fork').scrollIntoView?.({block:'nearest'})
+ }
  function draw(state,message='',failed=false){
    current=state;locked=failed
    if(!failed)accepted=state
    $('keep').hidden=!failed||!accepted.document.events.length
+   $('recheck').hidden=true
+   $('fork').hidden=$('keep').hidden
+   $('demoBar').hidden=failed||!!state.document.events.length
+   $('example').disabled=$('open').disabled=$('upload').disabled=false
+   if(!$('fork').hidden){
+     $('thisShift').replaceChildren();$('nextShift').replaceChildren()
+     $('forkTitle').textContent='Your local steps are still available.'
+     $('forkWhy').textContent=message
+   }
    $('message').textContent=message
    $('rev').textContent=failed?'Import stopped':'Revision '+state.version+' · '+(state.version===3?'Local price change':'Recorded price')
    $('consequence').className=!failed && state.clear?'good':''
@@ -92,9 +129,11 @@ function mount(data){
      const button=put($('actions'),'button',label,action==='recover'||(action==='revise'&&state.clear)?'primary':'')
      button.onclick=()=>{
        if(locked||current!==state)return
-       draw(state.next(action))
-       const target=$('actions').firstElementChild||$('reset')
+       const next=state.next(action)
+       draw(next)
+       const target=next.options.length?$('actions').firstElementChild:$('reset')
        target.focus({preventScroll:true})
+       $('consequence').scrollIntoView?.({block:'nearest'})
      }
    }
    if(!failed && state.options.length===0)put($('actions'),'strong','Shift complete. Save the checkpoint or start over.')
@@ -105,22 +144,41 @@ function mount(data){
  }
  let seq=0
  function offer(state,message){
+   if(barrier)return
    const {kind,common}=relation(accepted,state)
    if(kind==='older'||kind==='fork'){
-     const why=kind==='older'?'Older checkpoint.':'Separate histories after '+common+' shared steps.'
+     const why=kind==='older'?'Older checkpoint.':'Separate histories after '+common+(common===1?' shared step.':' shared steps.')
      const last=accepted.version,other=state.version
      const note=kind==='older'?' The file would undo local steps.':' Check the two histories with the other shift.'
-     draw(accepted,why+' This desk has revision '+last+'. The file has revision '+other+'.'+note+' No approvals were merged. Resume this desk or start over for a separate exercise.',true)
+     barrier=kind!=='fork'?null:other>last?'revise':other===last&&state.missing&&!accepted.missing?'lose':null
+     draw(accepted,why+' This desk has revision '+last+'. The file has revision '+other+'.'+note+' No approvals were merged.'+(barrier?' Review the conflict before continuing.':' Resume this desk or start over for a separate exercise.'),true)
+     compare(accepted,state,common)
      return
    }
    draw(state,kind==='same'?'Same steps. No approvals changed.':message)
  }
- $('keep').onclick=()=>{seq++;draw(accepted,'Resumed the local steps. The other file was not applied.')}
- $('reset').onclick=()=>{seq++;draw(base)}
+ $('recheck').onclick=()=>{
+   if(!barrier)return
+   seq++
+   const action=barrier
+   barrier=null
+   draw(base.next(action),'A new review started. No approvals were carried over from either shift.')
+   $('consequence').scrollIntoView?.({block:'nearest'})
+   $('actions').firstElementChild?.focus({preventScroll:true})
+ }
+ $('compare').onclick=()=>{
+   if(locked||current.document.events.length)return
+   seq++
+   draw(base.next('quote').next('approve'))
+   offer(base.next('revise'),'')
+ }
+ $('keep').onclick=()=>{if(barrier)return;seq++;draw(accepted,'Resumed the local steps. The other file was not applied.')}
+ $('reset').onclick=()=>{seq++;barrier=null;draw(base)}
  $('save').onclick=()=>{
    if(!locked)download('SD-113-rehearsal.json',JSON.stringify(current.document,null,2)+'\n','application/json')
  }
  $('example').onclick=()=>{
+   if(barrier)return
    seq++
    const saved=base.next('quote').next('approve').document
    offer(resume(relay,JSON.parse(JSON.stringify(saved))),'Loaded two simulated steps. Raise the price to test the earlier approval.')
@@ -128,7 +186,7 @@ function mount(data){
  $('open').onclick=()=>$('upload').click()
  $('upload').onchange=async()=>{
    const file=$('upload').files[0]
-   if(!file)return
+   if(!file||barrier)return
    $('upload').value=''
    const attempt=++seq
    draw(base,'Checking the file…',true)

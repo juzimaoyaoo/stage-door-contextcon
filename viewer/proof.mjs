@@ -74,14 +74,17 @@ export function showProof(data,$,put,download){
       index++
       $('explain').textContent=(ok?'Correct. ':'Check the evidence. ')+why
       if(index<questions.length){ask();$('answers').firstElementChild.focus({preventScroll:true});return}
-      const seconds=((performance.now()-start)/1000).toFixed(1)
+      const elapsed=performance.now()-start
+      const seconds=(Math.ceil(elapsed/100)/10).toFixed(1)
       $('answers').replaceChildren()
-      $('question').textContent=score+' / 3 correct in '+seconds+' s · '+(seconds<=120?'Within two minutes':'Over two minutes')+'. Time stays on this device.'
+      $('question').textContent=score+' / 3 correct in '+seconds+' s · '+(elapsed<=120000?'Within two minutes':'Over two minutes')+'. Time stays on this device.'
       $('begin').textContent='Try again'
       $('begin').hidden=false
       $('begin').focus({preventScroll:true})
+      $('quizProof').scrollIntoView?.({block:'nearest'})
     }
   }
+  $('quizProof').scrollIntoView?.({block:'nearest'})
  }
  $('begin').onclick=()=>{
    start=performance.now();score=0;index=0

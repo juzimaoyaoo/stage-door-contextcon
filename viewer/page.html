@@ -23,6 +23,16 @@ h1{margin:10px 0 12px}h1 em{color:var(--gold)}.frame>p:last-child{max-width:70ch
 small,.sub,.note,footer{color:var(--muted)}.sub,.note,footer{font-size:14px}.note{padding:10px 0}
 details{border-top:1px solid var(--line);margin:13px 0 0;padding-top:12px}
 details>p,.facts{margin-top:10px}summary{cursor:pointer;font-weight:650}
+#fork{background:#fff9ef;border:1px solid #e3caab;border-radius:8px;padding:14px;margin-top:12px;overflow-wrap:anywhere}
+#fork h3{margin:3px 0 8px}#fork .two{margin:0;gap:8px}
+#fork article{padding:12px;background:white;border-left:3px solid var(--muted)}
+#fork article+article{border-left-color:var(--rust)}
+#fork p{font-size:15px}#fork .tools{margin-top:12px}
+#fork button:focus-visible{outline-offset:1px}
+#lab button:disabled{opacity:.55;cursor:default}
+#spans code,#relayCalls code,#caseCalls code{overflow-wrap:anywhere}
+#quizProof,#fork,#consequence{scroll-margin-block:15px}
+@media(max-width:620px){#lab button,#proof button,#book button,main summary{min-height:44px}#fork button{flex:1 1 100%}#actions button{flex-basis:100%}#lab .two{min-width:0;grid-template-columns:minmax(0,1fr)}#lab,#proof,#book{overflow-wrap:anywhere}}
 button,select,.button{font:inherit;max-width:100%;color:inherit;cursor:pointer;background:#fffefa;padding:10px 13px;border:1px solid #aab9ac;border-radius:6px;font-weight:600}
 button:hover,.button:hover,select:hover{background:#f5e6c6}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cd642c;outline-offset:3px}
 button.primary{background:var(--ink);color:white;border-color:var(--ink)}button.primary:hover{background:#23594b}
@@ -110,11 +120,19 @@ footer{padding:16px 0 28px;border-top:1px solid var(--line)}
 <div><div class="tools" id="actions"></div><p class="note">No purchase, signature or Meko write occurs.</p></div>
 </div>
 <ol id="events" class="log"></ol>
+<div id="fork" hidden aria-live="polite">
+<span class="cap">Conflicting handoff · Local rehearsal</span>
+<h3 id="forkTitle"></h3>
+<div class="two"><article id="thisShift"></article><article id="nextShift"></article></div>
+<p id="forkWhy" style="margin-top:10px"></p>
+<div class="tools"><button class="primary" id="recheck" hidden></button><button hidden id="keep">Resume this desk</button></div>
+</div>
+<div class="tools compact" id="demoBar"><button id="compare">Compare two shifts</button><span class="sub">One signed. The other changed the price.</span></div>
 <details id="handoff"><summary>Save or resume this shift</summary>
-<p class="sub">Share a local JSON checkpoint. This desk replays every step. A file must continue your current steps. Try the saved approval, raise the price, then try it again. Start over or reload to forget local history. Files cannot prove who acted.</p>
+<p class="sub">Share a local JSON checkpoint. This desk replays every step. A file must continue your current steps. A newer price on a separate branch requires a fresh review. A missing quotation must be recovered first. Try the saved approval, raise the price, then try it again. Start over or reload to forget local history. Files cannot prove who acted.</p>
 <div class="tools compact" style="margin-top:12px"><button id="save">Save checkpoint ↓</button><button id="open">Load checkpoint</button>
 <input type="file" accept=".json,application/json" hidden id="upload"><button id="example">Try a saved $751 approval</button></div>
-<p role="status" id="message"></p><button hidden id="keep">Resume this desk</button></details>
+<p role="status" id="message"></p></details>
 </section>
 <section id="book">
 <p class="cap">Recorded decisions · Local experiments excluded</p>
@@ -131,7 +149,7 @@ footer{padding:16px 0 28px;border-top:1px solid var(--line)}
 </main>
 <footer>
 <p>Fictional orders · Recorded Meko readbacks · Deterministic rules · No model token measurements. The two-version dispatch is known. An unknown later quote would need a trusted dispatch source.</p>
-<p><a href="./index.html">Original desk</a> · <a href="./shift.html">Find the other bills</a> · <a href="https://github.com/juzimaoyaoo/stage-door-contextcon">Source &amp; method ↗</a></p>
+<p><a href="./call.html">Make your own call</a> · <a href="./index.html">Original desk</a> · <a href="./shift.html">Find the other bills</a> · <a href="https://github.com/juzimaoyaoo/stage-door-contextcon">Source &amp; method ↗</a></p>
 </footer>
 <script id="evidence" type="application/json">@@DATA@@</script>
 <script>@@JS@@</script>

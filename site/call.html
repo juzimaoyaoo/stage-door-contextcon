@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage Door • Can you clear the light?</title>
+<style>
+:root{--ever:#103c33;--night:#0c2f2b;--paper:#faf6e9;--ink:#133f36;--dull:#476258;--brass:#ffc780;--rule:#bfc9bb;--red:#a13215}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+[hidden]{display:none!important}main,nav,footer{width:min(960px,92%);margin:auto}
+a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;background:none;cursor:pointer;padding:11px 16px;border:1px solid var(--rule);border-radius:5px;min-height:46px}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #d15f17;outline-offset:4px}
+nav,.bar,.row,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:16px 0}nav a{text-decoration:none;font:700 24px Georgia}nav a i{font-style:normal;color:var(--red)}
+small,time,.stamp,.label,.section{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.075em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2,.price,.sum{font:normal clamp(33px,4.5vw,48px)/1.04 Georgia,serif;letter-spacing:-.028em}
+h2{font-size:clamp(26px,3vw,34px)}p{max-width:62ch}h3{font-size:18px}
+.cover{position:relative;background:var(--night);color:var(--paper);border-radius:4px;padding:clamp(27px,5.6vw,62px);isolation:isolate;overflow:hidden}
+.cover h1{font-size:clamp(43px,6.1vw,70px);margin:28px 0 24px}.cover p{max-width:39ch;font-size:18px}.cover small,.cover em{color:var(--brass)}
+.scene{position:absolute;right:0;top:0;width:45%;height:100%;z-index:-1}
+.primary,a.primary{font-weight:700;color:#fffdf4;background:var(--ever);border:1px solid transparent;border-radius:5px;display:inline-block;text-decoration:none;padding:12px 18px}
+.cover button{margin:30px 0 12px;background:var(--brass);color:var(--night);min-width:205px}
+.cover .sub{font-size:14px;color:#cfdfd8}.clock{display:flex;align-items:center;gap:10px}
+footer{padding:20px 0 32px;font-size:14px;color:var(--dull)}.foot p{max-width:76ch}
+.bar{border-top:1px solid var(--rule);padding:15px 0}.bar p{font-size:15px;margin-top:6px;color:var(--dull)}
+time{font-size:16px;font-variant-numeric:tabular-nums}.section{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.slip{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;background:#fffef8;border:1.5px solid #bfc8bc;padding:14px 17px;gap:3px}
+.slip .tag{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.tick{display:inline-grid;place-items:center;width:23px;height:23px;border:1px solid #839d92;border-radius:5px;font-weight:700;font-size:16px;flex-shrink:0}
+[aria-pressed="true"]{background:#e4f0dd;border-color:#225d43;box-shadow:inset 0 0 0 1px #225d43}
+[aria-pressed="true"] .tick{background:#185940;color:#fff;border-color:#185940}
+[aria-pressed="true"] .tick:before{content:"✓"}
+.slip .price{font-size:41px;margin:4px 0;padding-bottom:10px;border-bottom:1px dashed #a2b2a1}
+.snip{font-size:15px;color:var(--dull)}.sum{font-size:25px}.hint{display:flex;align-items:center;justify-content:space-between;background:var(--ever);color:white;padding:11px 17px;margin-bottom:22px;border-radius:4px}
+.choice{display:flex;text-align:left;align-items:center;background:#fffef8;gap:12px;width:100%;height:100%;padding:12px;font-weight:650}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.choices small{display:block;font:normal 14px/1.4 system-ui;letter-spacing:0;text-transform:none;color:var(--dull);margin-top:2px}
+.submit{justify-content:flex-start;padding:6px 0}.msg{color:var(--red);font-weight:650}
+#head{background:var(--night);color:var(--paper);padding:clamp(19px,3vw,32px)}#head small{color:var(--brass)}
+#head h1{margin:9px 0 12px}#head p{max-width:70ch}.report{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:18px 0}
+.case{padding:16px 0;border-top:1px solid var(--rule)}.case h2{margin:8px 0 12px}.case p+p{margin-top:8px}
+.note{color:var(--dull);font-size:15px}.hot{color:var(--red)}.lane{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+#trace{border-top:1px solid var(--rule);padding:12px 0}.ink{color:var(--dull)}#trace p{max-width:none;margin-top:5px}.guide{margin-top:12px}
+@media(hover:hover){button:hover,a.primary:hover{filter:brightness(.94)}button[aria-pressed]:hover{border-color:#205644}}
+@media(max-width:750px){.cover p{max-width:60%}.scene{right:-4%}.slip{padding:12px}.slip .price{font-size:34px}}
+@media(max-width:615px){nav{padding:12px 0}.cover{padding:28px 21px}.cover h1{margin:23px 0}.cover p{font-size:16px;max-width:100%}.cover .sub{max-width:82%}.scene{top:-52px;right:-25px;width:45%;height:275px;opacity:.55}.cover button{margin-top:20px}
+.slip{padding:9px 10px;display:grid;gap:3px 12px;align-items:center;grid-template-columns:1fr auto}.slip .tag{grid-column:1;grid-row:1;justify-content:start}.slip .tick{width:18px;height:18px;font-size:14px}
+.slip .price{grid-column:2;grid-row:1/3;align-self:center;margin:0;border:none;padding:0;font-size:31px}.snip{font-size:14px}.grid,.report,.choices{grid-template-columns:1fr;gap:7px}.hint{margin-bottom:16px;padding:8px 12px}.bar{padding:10px 0;gap:5px}.bar h2{font-size:23px}.bar p{font-size:14px;margin-top:3px}.choice{padding:9px 12px;gap:10px}.choices small{margin-top:0;font-size:13px}.submit .primary{width:100%}.section,.label,time,small{font-size:11px}.report{gap:0;margin-bottom:4px}.case{padding:14px 0}.case h2{margin:4px 0 8px}.foot{gap:8px}}
+</style>
+</head>
+<body>
+<nav><a href="./index.html"><i>✳</i> Stage Door</a><span class="label">Encore &nbsp; / &nbsp; SD-113</span></nav>
+<main>
+<p id="warning" role="alert">Checking the recorded order. If this message stays here, reopen a complete copy before acting.</p>
+<section class="cover" id="intro" hidden>
+<svg viewBox="0 0 420 510" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" class="scene">
+<defs><linearGradient id="beam" x1="1" y1="0" x2=".5" y2="1"><stop stop-color="#ffe8b5" stop-opacity=".95"/><stop offset="1" stop-color="#ffc782" stop-opacity=".15"/></linearGradient></defs>
+<g stroke="#55756a" stroke-width="1.5" fill="none"><path d="M0 46h420M0 67h420M0 46l48 21 48-21 48 21 48-21 48 21 48-21 48 21 48-21 48 21M310 67v49"/><path d="M84 450h336m-292 20h292m-220 20h220"/></g>
+<path d="M266 135L14 432 308 432 303 164Z" fill="url(#beam)"/><ellipse cx="161" cy="432" rx="147" ry="18" fill="#ffd48c" opacity=".74"/>
+<g transform="translate(310 121) rotate(37)"><rect x="-34" y="-40" width="68" height="69" rx="13" fill="#1d4840" stroke="#edb268" stroke-width="3"/><path d="M-22-28H22M-22-19H22M-22-10H22" fill="none" stroke="#95ada2" stroke-width="4"/><rect x="-42" y="20" width="84" height="13" rx="3" fill="#f7bf76"/><path d="M-42 32l-14 36 28-36M42 32l14 36-28-36" fill="#d99455"/></g>
+<g fill="#fff1c8"><circle cx="210" cy="286" r="2.4"/><circle cx="150" cy="388" r="2.2"/><circle cx="213" cy="337" r="1.5"/><circle cx="172" cy="316" r="1.9"/><circle cx="250" cy="221" r="1.2"/><circle cx="116" cy="407" r="1.4"/></g></svg>
+<small>Opening night &nbsp; / &nbsp; A two-minute test</small>
+<h1>Can we clear<br> <em>the light?</em></h1>
+<p>The buyer has gone home. A follow spot is waiting on the dock. Read the two shifts’ records and decide what the theater still needs.</p>
+<button id="start" class="primary">Take the desk &nbsp; →</button>
+<p class="sub">Time starts when you open the slips. No cutoff.</p>
+</section>
+<section id="board" hidden>
+<div class="bar"><div><h2 id="case" tabindex="-1">Finch · One order</h2><p id="context"></p></div><div class="clock"><small>Elapsed</small><time id="clock">0:00</time></div></div>
+<h3><span class="section">01 &nbsp; / &nbsp;</span> Which amounts count towards this show’s total?</h3>
+<div class="grid" id="slips"></div>
+<div class="hint"><span>Your total</span><span class="sum" id="total" aria-live="polite"></span></div>
+<h3><span class="section">02 &nbsp; / &nbsp;</span> Which actions are still required?</h3>
+<div id="choices" class="choices"></div>
+<div class="row submit"><button class="primary" id="submit">Check against the trace &nbsp; →</button><p id="notice" role="status" class="msg"></p></div>
+</section>
+<section id="end" hidden>
+<div id="head"><small id="status"></small><h1 id="verdict" tabindex="-1"></h1><p id="recap"></p></div>
+<div class="report">
+<div class="case"><small class="section">01 &nbsp; / &nbsp; The two shifts</small><h2 id="before"></h2><p id="bill"></p><p class="note" id="diagnosis"></p></div>
+<div class="case"><small class="section">02 &nbsp; / &nbsp; The reviewers</small><h2 id="after"></h2><p id="action"></p><p class="note" id="miss"></p></div>
+</div>
+<div id="trace"><span class="section">Evidence &nbsp; / &nbsp; Meko</span><p id="proof"></p><div class="lane"><a class="primary" href="./review.html#lab">Compare two shifts →</a><a href="./review.html#proof">Inspect all eight reads</a><button id="save">Save my result ↓</button><button id="again">Retry</button></div></div>
+</section>
+<p class="guide note"><a href="./review.html">Open the full walkthrough</a> &nbsp; · &nbsp; <a href="./recorded-audit.txt">Read the 13-order audit</a></p>
+</main>
+<footer class="foot"><p>Fictional purchase. Verified against redacted Meko client records. No order is placed. Your answers stay in this tab unless you export them.</p></footer>
+<script type="application/json" id="raw">{"relay":{"simulation":true,"independentSessions":true,"runs":[{"role":"request","calls":[{"name":"conversation_create","ms":2354},{"name":"artifact_put","ms":336},{"name":"memory_add","ms":557},{"name":"conversation_add_message","ms":435},{"name":"conversation_get","ms":1537},{"name":"conversation_get","ms":558},{"name":"conversation_get","ms":583}],"output":{"ticket":"SD-113","vendor":"Finch","item":"Follow spot","show":"Encore","currency":"USD","prior":250,"quotes":1,"minutes":45,"sign":false,"version":1,"amount":500,"replaces":null}},{"role":"amend","calls":[{"name":"conversation_create","ms":2160},{"name":"context_search","ms":2967},{"name":"artifact_get","ms":742},{"name":"artifact_put","ms":270},{"name":"memory_add","ms":581},{"name":"conversation_add_message","ms":1183},{"name":"conversation_get","ms":309},{"name":"conversation_get","ms":531},{"name":"conversation_get","ms":537},{"name":"conversation_get","ms":399}],"output":{"ticket":"SD-113","vendor":"Finch","item":"Follow spot","show":"Encore","currency":"USD","prior":250,"quotes":1,"minutes":45,"sign":false,"version":2,"amount":501,"replaces":1}},{"role":"review","calls":[{"name":"conversation_create","ms":1167},{"name":"context_search","ms":1202},{"name":"artifact_get","ms":294},{"name":"context_search","ms":1076},{"name":"artifact_get","ms":348},{"name":"context_search","ms":742},{"name":"conversation_add_message","ms":773},{"name":"conversation_get","ms":511},{"name":"conversation_get","ms":613},{"name":"conversation_get","ms":445},{"name":"conversation_get","ms":557}],"output":{"input":[{"ticket":"SD-113","vendor":"Finch","item":"Follow spot","show":"Encore","currency":"USD","prior":250,"quotes":1,"minutes":45,"sign":false,"version":1,"amount":500,"replaces":null},{"ticket":"SD-113","vendor":"Finch","item":"Follow spot","show":"Encore","currency":"USD","prior":250,"quotes":1,"minutes":45,"sign":false,"version":2,"amount":501,"replaces":1}],"policies":["STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total."],"decisions":[{"version":1,"amount":500,"total":750,"blocks":[],"first":"Release","checks":[{"desk":"Stage manager","fact":"45 min before curtain","rule":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","stop":false},{"desk":"Buyer","fact":"$500 with 1 quote","rule":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","stop":false},{"desk":"Producer","fact":"$250 + $500 = $750 · unsigned","rule":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","stop":false}]},{"version":2,"amount":501,"total":751,"blocks":["Buyer","Producer"],"first":"Quotes","checks":[{"desk":"Stage manager","fact":"45 min before curtain","rule":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","stop":false},{"desk":"Buyer","fact":"$501 with 1 quote","rule":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","stop":true},{"desk":"Producer","fact":"$250 + $501 = $751 · unsigned","rule":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","stop":true}]}]}}]},"measured":{"mode":"live readback","ticket":"SD-113","simulation":true,"matchedTitles":3,"matchedTurns":3,"matchedArtifacts":2,"matchedPolicies":3,"decisions":[{"version":1,"total":750,"blocks":[]},{"version":2,"total":751,"blocks":["Buyer","Producer"]}],"calls":[{"name":"conversation_get","ms":3862},{"name":"conversation_get","ms":1000},{"name":"conversation_get","ms":2701},{"name":"context_search","ms":1993},{"name":"artifact_get","ms":270},{"name":"context_search","ms":1282},{"name":"artifact_get","ms":493},{"name":"context_search","ms":1366}]}}</script><script>(() => {
+  // site/house.mjs
+  var rules = [
+    "STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.",
+    "STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.",
+    "STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total."
+  ];
+  function checkedRules(hits) {
+    if (!Array.isArray(hits)) throw Error("No policy search results.");
+    const found = /* @__PURE__ */ new Set();
+    for (const line of hits) {
+      if (typeof line !== "string") throw Error("Unreadable policy evidence.");
+      if (!/^STAGE07-/i.test(line.trim())) continue;
+      if (!rules.includes(line)) throw Error("Policy conflict. Ask the producer to verify the active revision.");
+      found.add(line);
+    }
+    if (found.size !== rules.length) throw Error("Missing policy evidence. Hold for manual review.");
+    return [...found];
+  }
+  Object.freeze(rules);
+
+  // site/engine.mjs
+  var examples = [
+    ["Backdrop rental", "North", 520, 1, 70, 0, false, "Quotes"],
+    ["Haze fluid", "Vale", 310, 1, 70, 465, false, "Sign off"],
+    ["Chorus scarves", "Hatch", 500, 1, 30, 250, false, "Release"],
+    ["Ticket paper", "Type", 110, 1, 26, 0, false, "Delivery"],
+    ["Spare headset", "North", 590, 2, 42, 0, false, "Release"],
+    ["Light gels", "Vale", 380, 1, 30, 465, true, "Release"],
+    ["Rolling riser", "Lift", 745, 2, 16, 210, false, "Delivery"],
+    ["Music stands", "Loop", 501, 1, 30, 0, false, "Quotes"],
+    ["Wardrobe repair", "Hatch", 289, 1, 88, 500, false, "Sign off"],
+    ["Paint touch-up", "North", 40, 1, 39, 700, false, "Release"],
+    ["Flooring", "Lift", 612, 2, 31, 196, true, "Release"],
+    ["Seat numbers", "Type", 82, 1, 28, 110, false, "Delivery"]
+  ].map(([item, vendor, amount, quotes, minutes, prior, sign, expected], i) => ({ ticket: "SD-" + (101 + i), item, vendor, amount, quotes, minutes, prior, sign, expected }));
+  function decide(x, rules2) {
+    rules2 = checkedRules(rules2);
+    const rule = (name) => rules2.find((t) => t.startsWith("STAGE07-" + name + " |"));
+    const cut = (k2, p) => Number(rule(k2)?.match(p)?.[1]);
+    const cap = cut("CAP", /over \$(\d+)/), lead = cut("LEAD", /at least (\d+) minutes/), split = cut("SPLIT", /Above \$(\d+)/);
+    if (![cap, lead, split].every((v) => v > 0 && isFinite(v))) throw Error("Missing policy evidence. Hold for manual review.");
+    if (![x.amount, x.prior, x.minutes, x.quotes].every(Number.isSafeInteger) || !Number.isSafeInteger(x.amount + x.prior) || x.minutes < 0 || x.amount <= 0 || x.quotes <= 0 || x.prior < 0 || typeof x.sign !== "boolean") throw Error("Invalid ticket");
+    let trace = [];
+    function check(desk, key, seen, stop, reason, next) {
+      trace.push({ desk, policy: rule(key), seen, stop, reason, next });
+    }
+    check("Stage manager", "LEAD", x.minutes + " min before curtain", x.minutes < lead, "The crew needs " + lead + " minutes to set up.", "Bring delivery forward by " + Math.max(0, lead - x.minutes) + " minutes.");
+    check("Buyer", "CAP", "$" + x.amount + " with " + x.quotes + " quote" + (x.quotes === 1 ? "" : "s"), x.amount > cap && x.quotes < 2, "Orders above $" + cap + " need two quotes.", "Collect one more independent quote.");
+    check("Producer", "SPLIT", "$" + x.prior + " + $" + x.amount + " = $" + (x.amount + x.prior) + (x.sign ? " · signed" : " · unsigned"), x.amount + x.prior > split && !x.sign, "Spending above $" + split + " per vendor for this show needs a producer signature.", "Get producer sign-off on the combined amount.");
+    const k = trace.findIndex((t) => t.stop);
+    return { result: k < 0 ? "Release" : ["Delivery", "Quotes", "Sign off"][k], trace };
+  }
+
+  // site/revision.mjs
+  function requireThat(ok, msg) {
+    if (!ok) throw Error(msg);
+  }
+  var valid = (x) => Number.isSafeInteger(x) && x >= 0;
+  function fields(x, names) {
+    requireThat(x && Object.getPrototypeOf(x) === Object.prototype && Object.keys(x).sort().join(",") === names.split(" ").sort().join(","), "Unexpected record fields");
+  }
+  function orderAt(version) {
+    const fields2 = { ticket: "SD-113", vendor: "Finch", item: "Follow spot", show: "Encore", currency: "USD", prior: 250, quotes: 1, minutes: 45, sign: false };
+    requireThat([1, 2].includes(version), "Unknown revision");
+    return { ...fields2, version, amount: version === 1 ? 500 : 501, replaces: version === 1 ? null : 1 };
+  }
+  function compare(v, w) {
+    return JSON.stringify(v) === JSON.stringify(w);
+  }
+  function review(docs, expect, policies) {
+    const rules2 = checkedRules(policies);
+    requireThat(Array.isArray(docs) && docs.length === expect && [1, 2].includes(expect), "Need the complete revision history");
+    const records = [...docs].sort((a, b) => a.version - b.version);
+    return records.map((x, i) => {
+      fields(x, "ticket vendor item show currency prior quotes minutes sign version amount replaces");
+      const v = i + 1;
+      requireThat(x.version === v && x.replaces === (i || null), "Broken revision sequence");
+      const anchor = records[0];
+      for (const key of ["ticket", "item", "currency", "vendor", "show", "prior", "minutes", "quotes", "sign"]) {
+        requireThat(x[key] === anchor[key], "Scope changed. Review the original order.");
+      }
+      requireThat([x.ticket, x.item, x.show, x.vendor].every((t) => typeof t === "string" && t.trim()) && x.currency === "USD", "Missing scope or wrong currency");
+      const result = decide(x, rules2);
+      return { version: v, amount: x.amount, total: x.prior + x.amount, blocks: result.trace.filter((t) => t.stop).map((t) => t.desk), first: result.result, checks: result.trace.map((t) => ({ desk: t.desk, fact: t.seen, rule: t.policy, stop: t.stop })) };
+    });
+  }
+  function verifyPackage(capture) {
+    fields(capture, "simulation independentSessions runs");
+    requireThat(capture.simulation === true && capture.independentSessions === true && capture.runs.length === 3, "Missing conversations");
+    const roles = ["request", "amend", "review"];
+    const templates = [
+      ["conversation_create", "artifact_put", "memory_add"],
+      ["conversation_create", "context_search", "artifact_get", "artifact_put", "memory_add"],
+      ["conversation_create", "context_search", "artifact_get", "context_search", "artifact_get", "context_search"]
+    ];
+    for (const [k, q] of capture.runs.entries()) {
+      fields(q, "role calls output");
+      requireThat(q.role === roles[k], "Wrong handoff order");
+      const order = [...templates[k], "conversation_add_message", "conversation_get"];
+      for (const [j, call] of q.calls.entries()) {
+        fields(call, "name ms");
+        requireThat(valid(call.ms) && call.name === (order[j] || "conversation_get"), "Incomplete call log");
+      }
+      requireThat(q.calls.length >= order.length, "Missing readback");
+    }
+    const [open, change, desk] = capture.runs.map((r) => r.output);
+    requireThat(compare(open, orderAt(1)) && compare(change, orderAt(2)), "Unverified ticket values");
+    fields(desk, "input policies decisions");
+    requireThat(compare(desk.input, [open, change]), "Reader saw different revisions");
+    requireThat(desk.policies.length === 3 && new Set(desk.policies).size === 3, "Policy count");
+    const answer = review([open, change], 2, desk.policies);
+    requireThat(compare(answer, desk.decisions), "Replayed result differs");
+    return answer;
+  }
+
+  // site/reconcile-mcp.mjs
+  function same(a, b) {
+    if (Object.is(a, b)) return true;
+    if (!a || !b || typeof a !== "object" || typeof b !== "object" || Array.isArray(a) !== Array.isArray(b)) return false;
+    return Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => Object.hasOwn(b, k) && same(a[k], b[k]));
+  }
+
+  // site/two-days.mjs
+  var sequence = [
+    "conversation_get",
+    "conversation_get",
+    "conversation_get",
+    "context_search",
+    "artifact_get",
+    "context_search",
+    "artifact_get",
+    "context_search"
+  ];
+  var labels = [
+    "Request turn",
+    "Amendment turn",
+    "Review turn",
+    "Original pointer",
+    "Original quote",
+    "Replacement pointer",
+    "Replacement quote",
+    "House rules"
+  ];
+  function compareDays(relay, measured) {
+    const original = verifyPackage(relay).map(({ version, total, blocks }) => ({ version, total, blocks }));
+    const calls = sequence.map((name, i) => ({ name, ms: [3862, 1e3, 2701, 1993, 270, 1282, 493, 1366][i] }));
+    const expected = {
+      mode: "live readback",
+      ticket: "SD-113",
+      simulation: true,
+      matchedTitles: 3,
+      matchedTurns: 3,
+      matchedArtifacts: 2,
+      matchedPolicies: 3,
+      decisions: original,
+      calls
+    };
+    requireThat(same(expected, measured), "The second readback does not reconcile with the released evidence.");
+    const parts = measured.calls.map((c, i) => ({ ...c, label: labels[i] }));
+    const groups = [["Three conversations", 0, 3], ["Two artifacts via memory", 3, 7], ["Three rules", 7, 8]].map(([label, first, end]) => ({ label, ms: parts.slice(first, end).reduce((n, c) => n + c.ms, 0), first, end }));
+    return { parts, groups, ms: groups.reduce((n, g) => n + g.ms, 0), original, matched: measured.decisions };
+  }
+
+  // viewer/call.mjs
+  var $ = (id) => document.getElementById(id);
+  var put = (id, s) => $(id).textContent = s;
+  var usd = (n) => "$" + n.toLocaleString("en-US");
+  function node(parent, tag, text, cls) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    parent.append(n);
+    return n;
+  }
+  function mount({ relay, measured }) {
+    const [prev, now] = verifyPackage(relay), proof = compareDays(relay, measured);
+    const original = [[2354, 336, 557, 435, 1537, 558, 583], [2160, 2967, 742, 270, 581, 1183, 309, 531, 537, 399], [1167, 1202, 294, 1076, 348, 742, 773, 511, 613, 445, 557]];
+    if (JSON.stringify(relay.runs.map((r) => r.calls.map((c) => c.ms))) !== JSON.stringify(original)) throw Error("The released timings changed");
+    const [a, b] = relay.runs.map((r) => r.output);
+    const roles = ["Stage manager", "Buyer", "Producer", "Release"];
+    const amounts = [b.prior, a.amount, b.amount];
+    const bills = [
+      ["Earlier spend", "Same vendor and show"],
+      ["Shift A · v1", "First quote for the light"],
+      ["Shift B · v2", "Replaces the first quote"]
+    ];
+    const options = [
+      ["Move delivery earlier", "The crew needs at least 30 minutes."],
+      ["Get another bid", "Above $500, get two independent quotes."],
+      ["Get the producer’s signature", "Above $750 with this vendor, sign the total."],
+      ["Release the order", "All three conditions are already met."]
+    ];
+    let start = null, interval, attempt = 0, result = "", active = false;
+    const selected = /* @__PURE__ */ new Set(), actions = /* @__PURE__ */ new Set(), slips = [], buttons = [];
+    function display(id) {
+      for (const section of ["board", "end", "intro"]) $(section).hidden = section !== id;
+    }
+    function refresh() {
+      for (const [i, btn] of slips.entries()) btn.setAttribute("aria-pressed", String(selected.has(i)));
+      for (const [i, btn] of buttons.entries()) btn.setAttribute("aria-pressed", String(actions.has(i)));
+      put("total", usd(amounts.reduce((s, x, i) => s + (selected.has(i) ? x : 0), 0)));
+      put("notice", "");
+    }
+    function flip(group, i) {
+      if (!active) return;
+      if (group.has(i)) group.delete(i);
+      else {
+        if (group === actions) i === 3 ? actions.clear() : actions.delete(3);
+        group.add(i);
+      }
+      refresh();
+    }
+    for (const [i, [heading, note]] of bills.entries()) {
+      const btn = node($("slips"), "button", "", "slip");
+      const row = node(btn, "span", "", "tag");
+      node(row, "span", "", "tick").setAttribute("aria-hidden", "true");
+      node(row, "small", heading);
+      node(btn, "span", usd(amounts[i]), "price");
+      node(btn, "span", note, "snip");
+      btn.onclick = () => flip(selected, i);
+      slips.push(btn);
+    }
+    for (const [i, [name, rule]] of options.entries()) {
+      const btn = node($("choices"), "button", "", "choice");
+      node(btn, "span", "", "tick").setAttribute("aria-hidden", "true");
+      const block = node(btn, "span", name);
+      node(block, "small", rule);
+      btn.onclick = () => flip(actions, i);
+      buttons.push(btn);
+    }
+    put("case", b.vendor + " · " + b.item + " · " + b.show);
+    put("context", b.minutes + " min before curtain. One supplier has quoted. The producer has not signed.");
+    function tick() {
+      const elapsed = performance.now() - start, seconds = Math.floor(elapsed / 1e3);
+      put("clock", Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0") + (elapsed > 12e4 ? " · over" : ""));
+    }
+    function begin() {
+      if (active) return;
+      selected.clear();
+      actions.clear();
+      refresh();
+      display("board");
+      active = true;
+      attempt++;
+      result = "";
+      $("case").focus();
+      start = performance.now();
+      tick();
+      interval = setInterval(tick, 500);
+    }
+    $("start").onclick = $("again").onclick = begin;
+    $("submit").onclick = () => {
+      if (!active) return;
+      if (!selected.size || !actions.size) {
+        put("notice", !selected.size ? "Choose at least one slip." : "Choose an action or release the order.");
+        return;
+      }
+      const elapsed = performance.now() - start;
+      active = false;
+      clearInterval(interval);
+      const sum = $("total").textContent, picks = roles.filter((_, i) => actions.has(i));
+      const missing = now.blocks.filter((x) => !picks.includes(x)), extra = picks.filter((x) => !now.blocks.includes(x));
+      const money = selected.has(0) && selected.has(2) && !selected.has(1);
+      const right = money && !missing.length && !extra.length;
+      const duration = Math.ceil(elapsed / 100) / 10, met = elapsed <= 12e4;
+      put("status", "Attempt " + attempt + " · " + duration.toFixed(1) + " s · " + (met ? "within two minutes" : "over two minutes"));
+      const review2 = !money && (missing.length || extra.length) ? "Check both the total and the actions." : money ? "Your total matches. Review the actions." : "Your actions match. Recheck the total.";
+      put("verdict", right ? "Your call matches the trace." : review2);
+      put("recap", "The replacement raises the price by " + usd(b.amount - a.amount) + ". The buyer needs an independent bid and the producer must sign the " + usd(now.total) + " commitment.");
+      put("before", usd(prev.total) + " → " + usd(now.total));
+      put("bill", usd(b.prior) + " earlier + " + usd(b.amount) + " current. " + usd(a.amount) + " was the superseded quote. Finch quoted twice on the same light.");
+      put("diagnosis", "Your total was " + sum + ". " + (money ? "You counted the right records." : [
+        !selected.has(0) ? "Keep the earlier spend." : "",
+        selected.has(1) ? "Remove the old quote." : "",
+        !selected.has(2) ? "Add the replacement." : ""
+      ].filter(Boolean).join(" ")));
+      put("after", now.blocks.join(" + "));
+      put("action", usd(b.amount) + " exceeds the $500 single-order limit. " + usd(now.total) + " exceeds the $750 vendor limit. Delivery allows " + b.minutes + " minutes, enough for the crew.");
+      put("miss", "Your choice — " + picks.join(", ") + ". " + (missing.length ? "Missing — " + missing.join(", ") + ". " : "") + (extra.length ? "Remove — " + extra.join(", ") + "." : "") + (!extra.length && !missing.length ? "All actions match." : ""));
+      put("proof", "Three conversations, two artifacts and three rules. A second process checked them two days later in " + proof.parts.length + " reads. Summed round trips took " + (proof.ms / 1e3).toFixed(3) + " s.");
+      result = [
+        "STAGE DOOR / SD-113 / LOCAL REHEARSAL",
+        $("status").textContent,
+        "Selected slips — " + bills.map(([h], i) => selected.has(i) ? h + " " + usd(amounts[i]) : "").filter(Boolean).join(", "),
+        ...["verdict", "recap", "bill", "diagnosis", "action", "miss", "proof"].map((id) => $(id).textContent),
+        ...now.checks.map((c) => c.desk + " | " + c.fact + " | " + c.rule),
+        "Synthetic order. Browser timer begins when slips open, stops on submission. No provider signature or independent user test.",
+        ""
+      ].join("\n");
+      display("end");
+      $("verdict").focus();
+      $("head").scrollIntoView({ block: "start" });
+    };
+    $("save").onclick = () => {
+      if (!result) return;
+      const a2 = document.createElement("a"), url = URL.createObjectURL(new Blob([result], { type: "text/plain;charset=utf-8" }));
+      a2.href = url;
+      a2.download = "SD-113-my-review.txt";
+      document.body.append(a2);
+      a2.click();
+      a2.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2e3);
+    };
+    $("warning").hidden = true;
+    display("intro");
+  }
+  try {
+    mount(JSON.parse($("raw").textContent));
+  } catch {
+    $("warning").textContent = "Hold. The recorded sources disagree. Open a clean copy of the walkthrough.";
+  }
+})();
+</script></body></html>

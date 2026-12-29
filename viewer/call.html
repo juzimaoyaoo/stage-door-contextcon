@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage Door • Can you clear the light?</title>
+<style>
+:root{--ever:#103c33;--night:#0c2f2b;--paper:#faf6e9;--ink:#133f36;--dull:#476258;--brass:#ffc780;--rule:#bfc9bb;--red:#a13215}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+[hidden]{display:none!important}main,nav,footer{width:min(960px,92%);margin:auto}
+a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit;background:none;cursor:pointer;padding:11px 16px;border:1px solid var(--rule);border-radius:5px;min-height:46px}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #d15f17;outline-offset:4px}
+nav,.bar,.row,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:16px 0}nav a{text-decoration:none;font:700 24px Georgia}nav a i{font-style:normal;color:var(--red)}
+small,time,.stamp,.label,.section{font:700 12px/1.5 ui-monospace,monospace;letter-spacing:.075em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1,h2,.price,.sum{font:normal clamp(33px,4.5vw,48px)/1.04 Georgia,serif;letter-spacing:-.028em}
+h2{font-size:clamp(26px,3vw,34px)}p{max-width:62ch}h3{font-size:18px}
+.cover{position:relative;background:var(--night);color:var(--paper);border-radius:4px;padding:clamp(27px,5.6vw,62px);isolation:isolate;overflow:hidden}
+.cover h1{font-size:clamp(43px,6.1vw,70px);margin:28px 0 24px}.cover p{max-width:39ch;font-size:18px}.cover small,.cover em{color:var(--brass)}
+.scene{position:absolute;right:0;top:0;width:45%;height:100%;z-index:-1}
+.primary,a.primary{font-weight:700;color:#fffdf4;background:var(--ever);border:1px solid transparent;border-radius:5px;display:inline-block;text-decoration:none;padding:12px 18px}
+.cover button{margin:30px 0 12px;background:var(--brass);color:var(--night);min-width:205px}
+.cover .sub{font-size:14px;color:#cfdfd8}.clock{display:flex;align-items:center;gap:10px}
+footer{padding:20px 0 32px;font-size:14px;color:var(--dull)}.foot p{max-width:76ch}
+.bar{border-top:1px solid var(--rule);padding:15px 0}.bar p{font-size:15px;margin-top:6px;color:var(--dull)}
+time{font-size:16px;font-variant-numeric:tabular-nums}.section{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.slip{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;background:#fffef8;border:1.5px solid #bfc8bc;padding:14px 17px;gap:3px}
+.slip .tag{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.tick{display:inline-grid;place-items:center;width:23px;height:23px;border:1px solid #839d92;border-radius:5px;font-weight:700;font-size:16px;flex-shrink:0}
+[aria-pressed="true"]{background:#e4f0dd;border-color:#225d43;box-shadow:inset 0 0 0 1px #225d43}
+[aria-pressed="true"] .tick{background:#185940;color:#fff;border-color:#185940}
+[aria-pressed="true"] .tick:before{content:"✓"}
+.slip .price{font-size:41px;margin:4px 0;padding-bottom:10px;border-bottom:1px dashed #a2b2a1}
+.snip{font-size:15px;color:var(--dull)}.sum{font-size:25px}.hint{display:flex;align-items:center;justify-content:space-between;background:var(--ever);color:white;padding:11px 17px;margin-bottom:22px;border-radius:4px}
+.choice{display:flex;text-align:left;align-items:center;background:#fffef8;gap:12px;width:100%;height:100%;padding:12px;font-weight:650}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.choices small{display:block;font:normal 14px/1.4 system-ui;letter-spacing:0;text-transform:none;color:var(--dull);margin-top:2px}
+.submit{justify-content:flex-start;padding:6px 0}.msg{color:var(--red);font-weight:650}
+#head{background:var(--night);color:var(--paper);padding:clamp(19px,3vw,32px)}#head small{color:var(--brass)}
+#head h1{margin:9px 0 12px}#head p{max-width:70ch}.report{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:18px 0}
+.case{padding:16px 0;border-top:1px solid var(--rule)}.case h2{margin:8px 0 12px}.case p+p{margin-top:8px}
+.note{color:var(--dull);font-size:15px}.hot{color:var(--red)}.lane{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+#trace{border-top:1px solid var(--rule);padding:12px 0}.ink{color:var(--dull)}#trace p{max-width:none;margin-top:5px}.guide{margin-top:12px}
+@media(hover:hover){button:hover,a.primary:hover{filter:brightness(.94)}button[aria-pressed]:hover{border-color:#205644}}
+@media(max-width:750px){.cover p{max-width:60%}.scene{right:-4%}.slip{padding:12px}.slip .price{font-size:34px}}
+@media(max-width:615px){nav{padding:12px 0}.cover{padding:28px 21px}.cover h1{margin:23px 0}.cover p{font-size:16px;max-width:100%}.cover .sub{max-width:82%}.scene{top:-52px;right:-25px;width:45%;height:275px;opacity:.55}.cover button{margin-top:20px}
+.slip{padding:9px 10px;display:grid;gap:3px 12px;align-items:center;grid-template-columns:1fr auto}.slip .tag{grid-column:1;grid-row:1;justify-content:start}.slip .tick{width:18px;height:18px;font-size:14px}
+.slip .price{grid-column:2;grid-row:1/3;align-self:center;margin:0;border:none;padding:0;font-size:31px}.snip{font-size:14px}.grid,.report,.choices{grid-template-columns:1fr;gap:7px}.hint{margin-bottom:16px;padding:8px 12px}.bar{padding:10px 0;gap:5px}.bar h2{font-size:23px}.bar p{font-size:14px;margin-top:3px}.choice{padding:9px 12px;gap:10px}.choices small{margin-top:0;font-size:13px}.submit .primary{width:100%}.section,.label,time,small{font-size:11px}.report{gap:0;margin-bottom:4px}.case{padding:14px 0}.case h2{margin:4px 0 8px}.foot{gap:8px}}
+</style>
+</head>
+<body>
+<nav><a href="./index.html"><i>✳</i> Stage Door</a><span class="label">Encore &nbsp; / &nbsp; SD-113</span></nav>
+<main>
+<p id="warning" role="alert">Checking the recorded order. If this message stays here, reopen a complete copy before acting.</p>
+<section class="cover" id="intro" hidden>
+<svg viewBox="0 0 420 510" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" class="scene">
+<defs><linearGradient id="beam" x1="1" y1="0" x2=".5" y2="1"><stop stop-color="#ffe8b5" stop-opacity=".95"/><stop offset="1" stop-color="#ffc782" stop-opacity=".15"/></linearGradient></defs>
+<g stroke="#55756a" stroke-width="1.5" fill="none"><path d="M0 46h420M0 67h420M0 46l48 21 48-21 48 21 48-21 48 21 48-21 48 21 48-21 48 21M310 67v49"/><path d="M84 450h336m-292 20h292m-220 20h220"/></g>
+<path d="M266 135L14 432 308 432 303 164Z" fill="url(#beam)"/><ellipse cx="161" cy="432" rx="147" ry="18" fill="#ffd48c" opacity=".74"/>
+<g transform="translate(310 121) rotate(37)"><rect x="-34" y="-40" width="68" height="69" rx="13" fill="#1d4840" stroke="#edb268" stroke-width="3"/><path d="M-22-28H22M-22-19H22M-22-10H22" fill="none" stroke="#95ada2" stroke-width="4"/><rect x="-42" y="20" width="84" height="13" rx="3" fill="#f7bf76"/><path d="M-42 32l-14 36 28-36M42 32l14 36-28-36" fill="#d99455"/></g>
+<g fill="#fff1c8"><circle cx="210" cy="286" r="2.4"/><circle cx="150" cy="388" r="2.2"/><circle cx="213" cy="337" r="1.5"/><circle cx="172" cy="316" r="1.9"/><circle cx="250" cy="221" r="1.2"/><circle cx="116" cy="407" r="1.4"/></g></svg>
+<small>Opening night &nbsp; / &nbsp; A two-minute test</small>
+<h1>Can we clear<br> <em>the light?</em></h1>
+<p>The buyer has gone home. A follow spot is waiting on the dock. Read the two shifts’ records and decide what the theater still needs.</p>
+<button id="start" class="primary">Take the desk &nbsp; →</button>
+<p class="sub">Time starts when you open the slips. No cutoff.</p>
+</section>
+<section id="board" hidden>
+<div class="bar"><div><h2 id="case" tabindex="-1">Finch · One order</h2><p id="context"></p></div><div class="clock"><small>Elapsed</small><time id="clock">0:00</time></div></div>
+<h3><span class="section">01 &nbsp; / &nbsp;</span> Which amounts count towards this show’s total?</h3>
+<div class="grid" id="slips"></div>
+<div class="hint"><span>Your total</span><span class="sum" id="total" aria-live="polite"></span></div>
+<h3><span class="section">02 &nbsp; / &nbsp;</span> Which actions are still required?</h3>
+<div id="choices" class="choices"></div>
+<div class="row submit"><button class="primary" id="submit">Check against the trace &nbsp; →</button><p id="notice" role="status" class="msg"></p></div>
+</section>
+<section id="end" hidden>
+<div id="head"><small id="status"></small><h1 id="verdict" tabindex="-1"></h1><p id="recap"></p></div>
+<div class="report">
+<div class="case"><small class="section">01 &nbsp; / &nbsp; The two shifts</small><h2 id="before"></h2><p id="bill"></p><p class="note" id="diagnosis"></p></div>
+<div class="case"><small class="section">02 &nbsp; / &nbsp; The reviewers</small><h2 id="after"></h2><p id="action"></p><p class="note" id="miss"></p></div>
+</div>
+<div id="trace"><span class="section">Evidence &nbsp; / &nbsp; Meko</span><p id="proof"></p><div class="lane"><a class="primary" href="./review.html#lab">Compare two shifts →</a><a href="./review.html#proof">Inspect all eight reads</a><button id="save">Save my result ↓</button><button id="again">Retry</button></div></div>
+</section>
+<p class="guide note"><a href="./review.html">Open the full walkthrough</a> &nbsp; · &nbsp; <a href="./recorded-audit.txt">Read the 13-order audit</a></p>
+</main>
+<footer class="foot"><p>Fictional purchase. Verified against redacted Meko client records. No order is placed. Your answers stay in this tab unless you export them.</p></footer>
+<script type="application/json" id="raw">@@RAW@@</script><script>@@SCRIPT@@</script></body></html>

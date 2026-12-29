@@ -1,6 +1,18 @@
 # Stage Door · One dollar before curtain
 
-A theater clears a $500 light. The supplier changes the price to $501 just as the buying shift changes. One dollar now requires both a competing bid and a producer’s signature. Can the next shift show exactly why?
+[**Make the call before reading the answer**](https://stage-door-bx26.surge.sh/call.html) · [Four-page walkthrough](https://stage-door-bx26.surge.sh/StageDoor.pdf)
+
+A theater needs a light. Two shifts left different prices for it. Open **site/call.html** in the extracted source. Decide which records count and what the next shift must do. The clock starts when the slips appear. Your answers and elapsed time stay in the tab unless you save a text file. This exercise checks 56 possible answer combinations against a recorded decision. It has no independent reader timings.
+
+### What if the other shift has newer information?
+
+Open [Your handoff](https://stage-door-bx26.surge.sh/review.html#lab) and choose **Compare two shifts**. One side has a valid bid and signature for $751. The other reports a new price, taking the total to $752. Choose **Recheck $752 from scratch**. Get a new bid and signature. A reported missing quote also requires recovery before continuing.
+
+In 101 × 101 ordered handoffs, 1,380 divergent pairs brought a newer price and 58 brought a same-version missing document. Previously, resuming the current desk could re-export an old clearance in 590 and 32 of those pairs. This release blocks that route in all 622 cases. These are program states, not estimated incident rates. Run `node check-branches.mjs` to exercise the embedded page. A reload deliberately discards local history. This cannot replace a trusted version registry.
+
+### The decision
+
+A $500 light becomes $501. The buyer now needs a competing bid. Prior spending of $250 brings the commitment to $751, which requires the producer’s signature.
 
 **[Open the audit desk](https://stage-door-bx26.surge.sh/review.html)** · [Trace report](site/recorded-audit.txt) · [Recorded handoff](site/relay.json) · [64-second film about SD-107](https://stage-door-bx26.surge.sh/demo.mp4)
 
@@ -25,7 +37,7 @@ On 27 December three scripted roles made 28 Meko calls. On 29 December 2026 at 2
 
 [Live readback summary](site/measured.json) · [Original trace](site/relay.json) · [Cross-check](site/two-days.mjs) · [MCP verifier](site/reconcile-mcp.mjs)
 
-The second file is redacted client output, with operator-supplied run date and no provider signature. It records match counts, versioned verdicts and individual call times. It contains no raw Meko messages, IDs or keys. A compact replay checks the full summary against the first trace and the published timing vector. The exact release is pinned for offline verification. Other measured times from a fresh run belong in a separate trace.
+The live readback summary is redacted client output, with operator-supplied run date and no provider signature. It records match counts, versioned verdicts and individual call times. It contains no raw Meko messages, IDs or keys. A compact replay checks the full summary against the first trace and the published timing vector. The exact release is pinned for offline verification. Other measured times from a fresh run belong in a separate trace.
 
 ### Start here, offline
 
