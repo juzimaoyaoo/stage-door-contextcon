@@ -1,6 +1,8 @@
 STAGE DOOR   /   RECORDED AUDIT   /   SYNTHETIC ORDERS
 13 orders · 8 held · 5 clear · 43 Meko message writes
-132 recorded tool calls including readback retries · 19 context searches · 90378 ms summed round trips
+140 recorded tool calls including readback retries · 22 context searches · 103345 ms summed round trips
+SD-113 · 28 original calls on 27 Dec 2026 plus 8 later reads on 29 Dec 2026 · 22:53 UTC+8. Dates supplied by operator.
+Readback confirms both versions. $750 clear, $751 held for Buyer and Producer. Redacted client observations, no provider signature.
 Scope: 12 original orders plus the latest of two quotes on SD-113. Related rehearsal calls count once. Seed setup excluded.
 Scripted decisions. No measured model tokens. No local changes, purchases, or real signatures. Consistency checks cannot prove identity or completeness.
 
@@ -383,7 +385,7 @@ Original decision · 6 calls
 ────────────────────────────────────────────────────
 SD-113  Follow spot · Finch · $501 · $751 combined
 HOLD · Buyer + Producer
-The $501 replacement supersedes $500. Total moved from $750 to $751. The dispatch lists two revisions.
+The $501 replacement supersedes $500. Total moved from $750 to $751. The dispatch lists two revisions. On 29 Dec 2026 · 22:53 UTC+8, the 3 turns, 2 quotes and 3 rules still matched. The second pass used 8 reads totalling 12967 ms.
 
 Stage manager · CLEAR · 45 min before curtain
 Delivery did not change.
@@ -433,3 +435,13 @@ Final review · 11 calls
 9. conversation_get  613 ms
 10. conversation_get  445 ms
 11. conversation_get  557 ms
+
+Cross-day readback · 29 Dec 2026 · 22:53 UTC+8 · 8 calls
+1. conversation_get  3862 ms
+2. conversation_get  1000 ms
+3. conversation_get  2701 ms
+4. context_search  1993 ms
+5. artifact_get  270 ms
+6. context_search  1282 ms
+7. artifact_get  493 ms
+8. context_search  1366 ms

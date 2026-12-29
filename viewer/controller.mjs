@@ -1,3 +1,4 @@
+import {showProof} from './proof.mjs'
 import {casebook,report} from '../site/casebook.mjs'
 import {resume} from '../site/continuity.mjs'
 const $=id=>document.getElementById(id)
@@ -46,10 +47,11 @@ function mount(data){
  $('total').textContent=money(two.total)
  $('final').textContent='Now above $750. The producer must sign the combined amount.'
  $('reason').textContent='Only the replacement counts. Finch’s earlier $'+base.previous+' plus $'+two.amount+' comes to $'+two.total+'. Delivery at 45 minutes before curtain still allows 30 minutes for setup.'
- $('trail').textContent='Follow the evidence · '+logs($('relayCalls'),u.runs,true)+' Meko calls across three conversations'
+ $('trail').textContent='Follow the evidence · '+logs($('relayCalls'),u.runs.slice(0,3),true)+' Meko calls across three conversations'
  put($('steps'),'li','The first buyer saved a $'+one.amount+' order as an artifact and put its location in shared memory.')
  put($('steps'),'li','The next shift used that location to retrieve the order. Its new artifact replaced the price with $'+two.amount+'.')
  put($('steps'),'li','A third process fetched both artifacts and all three policies. The delivery check still passed. The $1 increase crossed both spending limits.')
+ showProof(data,$,put,download)
  $('summary').textContent=s.orders+' orders · '+s.held+' held · '+(s.orders-s.held)+' clear · '+s.turns+' message writes · '+s.calls+' Meko calls including retries'
  function select(){
    const t=tickets.find(row=>row.id===$('which').value)
@@ -68,7 +70,7 @@ function mount(data){
  }
  for(const t of [...tickets].reverse())put($('which'),'option',t.id+' · '+t.item).value=t.id
  $('which').value=u.id;$('which').onchange=select;select()
- $('full').onclick=()=>download('StageDoor-recorded-audit.txt',report(book))
+ $('readReport').onclick=$('full').onclick=()=>download('StageDoor-recorded-audit.txt',report(book))
  $('print').onclick=()=>window.print()
 
  let current=base,locked=false

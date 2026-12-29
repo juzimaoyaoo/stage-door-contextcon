@@ -45,10 +45,24 @@ footer{padding:16px 0 28px;border-top:1px solid var(--line)}
 @media(max-width:760px){.two,.facts{grid-template-columns:1fr}.two{gap:13px}.tape>div{padding:12px}.tape p{font-size:14px}.amount{font-size:31px}.frame{padding:20px 0}nav .cap{font-size:10px}}
 @media(max-width:540px){.tape{grid-template-columns:1fr}.tape>div{display:grid;grid-template-columns:36% 1fr;gap:2px 10px;align-items:center}.tape .cap{grid-column:1/-1}.tape>div+div{border-left:0;border-top:1px dashed #b2beae}.amount{font-size:29px}#actions button{flex-basis:100%}nav{padding:12px 0}nav a{font-size:21px}.frame>p:last-child{font-size:16px}}
 @media print{body,header{background:#fff;color:black;font-size:11pt}main,.frame{width:100%}nav,footer,.tools,#technical,#lab,#lookup,#spans,.noPrint,button{display:none}h1{font-size:25px}.frame{padding:4px}h1 em,.frame>.cap{color:black}.facts{grid-template-columns:1fr}.fact{break-inside:avoid}.tape>div{padding:9px}}
+#proof{padding:clamp(15px,3vw,24px);border:1px solid #b3c7bb;background:#edf3e8;border-radius:10px}
+#proof h2{margin:9px 0}.challenge{font-size:15px;font-weight:650}
+#quizProof h3:not(:empty),#answers:not(:empty),#explain:not(:empty){margin:10px 0}
+#timings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}
+#timings span,#timings meter{display:block;font-size:14px;width:100%}
+#measuredLog{padding-left:24px;overflow-wrap:anywhere}#measuredLog li{padding-bottom:5px}
+#try{background:#fffefa;border:1px solid #c6d1c1;border-radius:8px;padding:15px;margin-top:17px;scroll-margin-top:15px}
+#try .tools{align-items:end}#try label{max-width:100%}#drill{display:block;margin-top:4px}
+#progress{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:13px 0}
+#progress span{background:#d5e9dc;text-align:center;font-weight:650;padding:5px 0;font-size:14px;border-radius:3px}
+#progress .bad{background:#a13617;color:white}#progress .skip{background:#e4e5df;color:#536359}
+#drillFact{margin:6px 0}#try .sub{margin-top:7px}
+@media(max-width:620px){#timings{grid-template-columns:1fr}#progress{grid-template-columns:repeat(4,1fr)}#answers button{flex:1 1 100%}}
+@media print{#try,#quizProof,#proof details{display:none}}
 </style>
 </head>
 <body>
-<nav><a href="./index.html"><strong>✳</strong> Stage Door</a><span class="cap">Opening night · Audit desk</span></nav>
+<nav><a href="./index.html"><strong>✳</strong> Stage Door</a><a class="cap" style="border-bottom:1px solid" href="#proof">2-minute check ↓</a></nav>
 <header><div class="frame">
 <p class="cap">SD-113 · Encore · Finch Lighting</p>
 <h1>One more dollar. <em>Two holds.</em></h1>
@@ -67,6 +81,26 @@ footer{padding:16px 0 28px;border-top:1px solid var(--line)}
 <ol id="steps"></ol>
 <p class="sub">These three roles ran as separate scripted processes in one Meko datapack. Field values come from redacted turn outputs. Tool names and round trips are recorded. Call descriptions are reconstructed from the capture script.</p>
 <div id="relayCalls"></div></details>
+<section id="proof">
+<div class="cap" id="dates"></div>
+<h2 id="proofTitle"></h2><p id="match"></p>
+<div class="tools" style="margin:13px 0">
+<button class="primary" id="begin">Try the 2-minute check</button>
+<a href="#try" class="challenge">Change the evidence ↓</a></div>
+<div id="quizProof" aria-live="polite"><h3 id="question"></h3><div class="tools compact" id="answers"></div><p id="explain"></p></div>
+<details><summary id="sum"></summary>
+<div id="timings"></div><ol id="measuredLog"></ol>
+<p class="sub">An independent process read three role-owned conversations, searched memory for both locations, retrieved the artifacts and checked the rules. Measured times cover individual requests. The sum excludes setup and is separate from your quiz time.</p>
+<div class="tools compact" style="margin-top:10px"><button id="raw">Save readback JSON ↓</button><button id="readReport">Save full report ↓</button></div>
+<p class="sub">Redacted client output from a live MCP run on a synthetic order. The operator supplied the run time. The capture carries no provider signature. The browser only replays published records.</p></details>
+<div id="try">
+<div class="tools compact"><label><small>Local replay · Change one source</small><select id="drill"></select></label>
+<button id="restoreProof">Restore evidence</button></div>
+<div id="progress" aria-hidden="true"></div>
+<div aria-live="polite"><h3 id="drillResult"></h3><p id="drillFact"></p></div>
+<p class="sub">Faults use simulated responses and the same checks as the live reader. The recorded order and timings stay intact.</p>
+</div>
+</section>
 <section id="lab">
 <div class="line"><span class="cap">Your handoff · Local rehearsal</span><button id="reset">Start over</button></div>
 <h2>Would the next price still be covered?</h2>
@@ -91,7 +125,7 @@ footer{padding:16px 0 28px;border-top:1px solid var(--line)}
 <h3 id="caseTitle"></h3><p id="caseNote"></p>
 <div id="facts" class="facts"></div>
 <details id="spans"><summary id="caseTools"></summary><div id="caseCalls"></div></details>
-<p class="note">The report covers twelve original orders and the latest recorded quote for SD-113. Related calls from the SD-102 ledger and SD-107 recovery count once. Separate exercises leave the original verdicts intact.</p>
+<p class="note">The report covers twelve original orders and the latest recorded quote for SD-113. The 132 original calls and 8 later reads count once each. Separate exercises leave the original verdicts intact.</p>
 </section>
 </div>
 </main>

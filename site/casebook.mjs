@@ -1,3 +1,4 @@
+import {compareDays,dates} from './two-days.mjs'
 import {examples} from './engine.mjs'
 import {brief} from './brief.mjs'
 import {reconstruct} from './receipt.mjs'
@@ -20,7 +21,7 @@ const roleNames=['Buyer request','Supplier amendment','Final review']
 
 // Verify additional rehearsals against the original case file. They never alter
 // the number of distinct orders or the outcome of an original conversation.
-export function casebook({rows,record,night,artifact,relay}){
+export function casebook({rows,record,night,artifact,relay,measured}){
  need(rows.length===examples.length && new Set(rows.map(r=>r.x.ticket)).size===rows.length,'Incomplete queue')
  const tickets=examples.map(({expected,...x})=>{
    const row=rows.find(r=>r.x.ticket===x.ticket)
@@ -60,6 +61,10 @@ export function casebook({rows,record,night,artifact,relay}){
      source:'Review turn · revision 2 · check '+(i+1)})),
    runs:relay.runs.map((r,i)=>({role:roleNames[i],calls:r.calls})),
    note:'The $'+last.amount+' replacement supersedes $'+first.amount+'. Total moved from $'+first.total+' to $'+last.total+'. The dispatch lists two revisions.'})
+ const comparison=compareDays(relay,measured)
+ const latest=tickets.at(-1)
+ latest.runs.push({role:'Cross-day readback · '+dates[1],calls:measured.calls})
+ latest.note+=' On '+dates[1]+', the 3 turns, 2 quotes and 3 rules still matched. The second pass used 8 reads totalling '+comparison.ms+' ms.'
  const all=tickets.flatMap(t=>t.runs.flatMap(r=>r.calls))
  const summary={orders:tickets.length,held:tickets.filter(t=>t.holds.length).length,
    turns:all.filter(c=>c.name===name).length,calls:all.length,
@@ -72,6 +77,8 @@ export function report({summary:s,tickets}){
    'STAGE DOOR   /   RECORDED AUDIT   /   SYNTHETIC ORDERS',
    s.orders+' orders · '+s.held+' held · '+(s.orders-s.held)+' clear · '+s.turns+' Meko message writes',
    s.calls+' recorded tool calls including readback retries · '+s.searches+' context searches · '+s.ms+' ms summed round trips',
+   'SD-113 · 28 original calls on '+dates[0]+' plus 8 later reads on '+dates[1]+'. Dates supplied by operator.',
+   'Readback confirms both versions. $750 clear, $751 held for Buyer and Producer. Redacted client observations, no provider signature.',
    'Scope: 12 original orders plus the latest of two quotes on SD-113. Related rehearsal calls count once. Seed setup excluded.',
    'Scripted decisions. No measured model tokens. No local changes, purchases, or real signatures. Consistency checks cannot prove identity or completeness.',
    ...tickets.flatMap(t=>['','─'.repeat(52),t.id+'  '+t.item+' · '+t.vendor+' · $'+t.amount+' · $'+t.total+' combined',

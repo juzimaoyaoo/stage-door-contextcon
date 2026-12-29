@@ -25,7 +25,7 @@ function load(source=payload){
  let saved
  const document={body:new El('body'),getElementById:id=>e[id],createElement:tag=>new El(tag)}
  const URL={createObjectURL(blob){saved=blob;return 'local'},revokeObjectURL(){}}
- runInNewContext(code,{document,Blob,URL,setTimeout:()=>{}},{timeout:2000})
+ runInNewContext(code,{document,Blob,URL,atob,btoa,performance,TextDecoder,setTimeout:()=>{}},{timeout:2000})
  return {e,get:()=>saved.text()}
 }
 const {e,get}=load()
@@ -33,6 +33,26 @@ assert.equal(e.app.hidden,false)
 assert.match(e.trail.textContent,/28 Meko/)
 assert.equal(e.relayCalls.children.length,3)
 assert.equal(e.which.children.length,13)
+assert.match(e.sum.textContent,/12.967 s/)
+assert.equal(e.measuredLog.children.length,8)
+assert.equal(e.drill.children.length,7)
+e.raw.click()
+assert.equal(await get(),readFileSync('site/measured.json','utf8'))
+e.readReport.click()
+assert.equal(await get(),readFileSync('site/recorded-audit.txt','utf8'))
+for(const [value,step] of [['owner',2],['blocked',8],['drift',8],['stale',7],['scope',5],['verdict',8]]){
+ e.drill.value=value;await e.drill.onchange()
+ assert(e.drillResult.textContent.includes('Stop at read '+step))
+ assert.equal(e.progress.children[step-1].className,'bad')
+}
+await e.restoreProof.click()
+assert.match(e.drillResult.textContent,/8 checks match/)
+for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<2;k++){
+ e.begin.click()
+ for(const pick of [i,j,k])e.answers.children[pick].click()
+ assert(e.question.textContent.startsWith(((i===1)+(j===2)+(k===0))+' / 3'))
+}
+console.log('PASS dual-day UI · readback JSON, 6 fault scenarios, recovery and all 18 quiz paths.')
 for(const opt of e.which.children){
  e.which.value=opt.value;e.which.onchange()
  assert(e.caseTitle.textContent.startsWith(opt.value))

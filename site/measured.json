@@ -1,0 +1,58 @@
+{
+  "mode": "live readback",
+  "ticket": "SD-113",
+  "simulation": true,
+  "matchedTitles": 3,
+  "matchedTurns": 3,
+  "matchedArtifacts": 2,
+  "matchedPolicies": 3,
+  "decisions": [
+    {
+      "version": 1,
+      "total": 750,
+      "blocks": []
+    },
+    {
+      "version": 2,
+      "total": 751,
+      "blocks": [
+        "Buyer",
+        "Producer"
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "name": "conversation_get",
+      "ms": 3862
+    },
+    {
+      "name": "conversation_get",
+      "ms": 1000
+    },
+    {
+      "name": "conversation_get",
+      "ms": 2701
+    },
+    {
+      "name": "context_search",
+      "ms": 1993
+    },
+    {
+      "name": "artifact_get",
+      "ms": 270
+    },
+    {
+      "name": "context_search",
+      "ms": 1282
+    },
+    {
+      "name": "artifact_get",
+      "ms": 493
+    },
+    {
+      "name": "context_search",
+      "ms": 1366
+    }
+  ]
+}

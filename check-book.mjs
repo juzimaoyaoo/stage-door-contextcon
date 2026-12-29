@@ -6,10 +6,10 @@ const original=JSON.stringify(data)
 const book=casebook(data)
 const expected=report(book)
 assert.equal(expected,readFileSync('site/recorded-audit.txt','utf8'))
-assert.deepEqual(book.summary,{orders:13,held:8,turns:43,calls:132,searches:19,ms:90378})
+assert.deepEqual(book.summary,{orders:13,held:8,turns:43,calls:140,searches:22,ms:103345})
 for(const t of book.tickets){
  assert.equal(t.facts.length,3)
- assert.equal(t.runs.flatMap(r=>r.calls).length,{'SD-102':23,'SD-107':21,'SD-113':28}[t.id]||6)
+ assert.equal(t.runs.flatMap(r=>r.calls).length,{'SD-102':23,'SD-107':21,'SD-113':36}[t.id]||6)
 }
 assert.equal(report(casebook({...data,rows:[...data.rows].reverse()})),expected)
 const faults=[
@@ -25,4 +25,4 @@ for(const mutation of faults){
  const f=structuredClone(data);mutation(f);assert.throws(()=>casebook(f))
 }
 assert.equal(JSON.stringify(data),original)
-console.log('PASS 13 orders · 39 current checks · 43 recorded message writes · 132 calls · 19 searches · '+faults.length+' broken records rejected.')
+console.log('PASS 13 orders · 39 current checks · 43 recorded message writes · 140 calls · 22 searches · '+faults.length+' broken records rejected.')
