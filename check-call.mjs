@@ -166,3 +166,49 @@ for(const raw of invalid){
  phase(b.u,null);assert.equal(b.intervals.size,0);assert.equal(b.downloads.length,0)
 }
 console.log('PASS independent cold read · 56 legal answers, one exact match, 6 clocks including 120000/120001 ms, 62 exports, retry and release toggles, '+invalid.length+' invalid sources held.')
+
+// The two archived examples alone cannot disprove a single-limit rule.
+// Use the live handlers to try every path of up to five edits, including reset.
+const edits=['amount0','amount1','sum0','sum1','restore']
+const desk=open(), panel=desk.u
+panel.start.click();select(panel.slips.children,5);select(panel.choices.children,6)
+desk.advance(34899);panel.submit.click();panel.save.click()
+const immutable=await desk.downloads[0][1].text(),win=panel.verdict.textContent
+let paths=0,seen=new Set()
+function verifyLens(i,j){
+ const result=(i?'B':'-')+(j?'P':'-')
+ assert.equal(panel.math.textContent,'$'+(250+j-i)+' earlier + $'+(500+i)+' = $'+(750+j))
+ assert.equal(panel.origin.textContent,i!==j?'What if · local example':i?'Replacement · on file':'Original · superseded')
+ assert.equal(panel.ruleA.textContent,i?'Buyer · Get another bid.':'Buyer · One quote is enough.')
+ assert.equal(panel.ruleB.textContent,j?'Producer · Sign the total.':'Producer · No signature needed.')
+ for(let k=0;k<=1;k++){
+  assert.equal(panel['amount'+k].attrs['aria-pressed'],String(i===k))
+  assert.equal(panel['sum'+k].attrs['aria-pressed'],String(j===k))
+ }
+ assert.equal(panel.verdict.textContent,win)
+ assert.equal(desk.intervals.size,0)
+ seen.add(result)
+}
+for(let key=0;key<5**5;key++){
+ let i=1,j=1,variant=key
+ panel.restore.click()
+ for(let n=0;n<5;n++){
+  let pos=variant%5
+  variant=Math.floor(variant/5)
+  if(pos<2)i=pos
+  else if(pos<4)j=pos-2
+  else i=j=1
+  panel[edits[pos]].click();verifyLens(i,j);paths++
+ }
+}
+assert.equal(seen.size,4)
+assert.deepEqual(panel.tape.children.map(c=>c.children.at(-1).textContent),['artifact_get · 270 ms','artifact_get · 493 ms','context_search · 1366 ms'])
+panel.sum0.click();panel.save.click()
+assert.equal(await desk.downloads.at(-1)[1].text(),immutable)
+panel.receipts.open=true
+panel.again.click();select(panel.slips.children,1);select(panel.choices.children,8);panel.submit.click()
+assert.equal(panel.receipts.open,false)
+assert.equal(panel.origin.textContent,'Replacement · on file')
+assert.equal(panel.sum1.attrs['aria-pressed'],'true')
+desk.cleanup()
+console.log('PASS all four outcomes across '+paths+' taps. Recorded slips, elapsed time and export unchanged. Recovery after retry verified.')

@@ -1,3 +1,4 @@
+import {decide} from '../site/engine.mjs'
 import {compareDays} from '../site/two-days.mjs'
 import {verifyPackage} from '../site/revision.mjs'
 const $=id=>document.getElementById(id)
@@ -17,6 +18,45 @@ function mount({relay,measured}){
  const original=[[2354,336,557,435,1537,558,583],[2160,2967,742,270,581,1183,309,531,537,399],[1167,1202,294,1076,348,742,773,511,613,445,557]]
  if(JSON.stringify(relay.runs.map(r=>r.calls.map(c=>c.ms)))!==JSON.stringify(original))throw Error('The released timings changed')
  const [a,b]=relay.runs.map(r=>r.output)
+ // Two independent boundaries. Off-diagonal states are local experiments.
+ const saved=relay.runs[2].output
+ const quotes=[a.amount,b.amount],totals=[prev.total,now.total]
+ const statuses=['Original · superseded','Replacement · on file']
+ const basis=[a,b].map(x=>({...x}))
+ const cells=quotes.map((amount,i)=>totals.map((total,j)=>{
+   const prior=total-amount
+   const trace=decide({...basis[i],amount,prior},saved.policies).trace
+   const flags=trace.map(check=>check.stop)
+   if(i===j&&flags.some((flag,k)=>flag!==saved.decisions[i].checks[k].stop))throw Error('Recorded check differs')
+   return {amount,total,prior,flags,source:i===j?statuses[i]:'What if · local example'}
+ }))
+ let qIndex=1,tIndex=1
+ function showPair(i,j){
+   qIndex=i;tIndex=j
+   for(const k of [0,1]){
+     $('amount'+k).setAttribute('aria-pressed',String(i===k))
+     $('sum'+k).setAttribute('aria-pressed',String(j===k))
+   }
+   const {amount,total,prior,flags,source}=cells[i][j]
+   put('origin',source)
+   put('math',usd(prior)+' earlier + '+usd(amount)+' = '+usd(total))
+   put('ruleA',flags[1]?'Buyer · Get another bid.':'Buyer · One quote is enough.')
+   put('ruleB',flags[2]?'Producer · Sign the total.':'Producer · No signature needed.')
+ }
+ for(const k of [0,1]){
+   put('amount'+k,usd(quotes[k]));put('sum'+k,usd(totals[k]))
+   $('amount'+k).onclick=()=>showPair(k,tIndex)
+   $('sum'+k).onclick=()=>showPair(qIndex,k)
+ }
+ $('restore').onclick=()=>showPair(1,1)
+ for(const [index,caption] of [[4,usd(a.amount)+' · initial quote'],[6,usd(b.amount)+' · replaces the first'],[7,'Three rules retrieved']]){
+   const part=proof.parts[index]
+   const paper=node($('tape'),'div')
+   node(paper,'small','Read '+(index+1)+'  /  '+part.label)
+   node(paper,'span',caption)
+   node(paper,'code',part.name+' · '+part.ms+' ms')
+ }
+ put('receiptRule',now.checks.slice(1).map(c=>c.rule.split(' | ')[1]).join(' '))
  const roles=['Stage manager','Buyer','Producer','Release']
  const amounts=[b.prior,a.amount,b.amount]
  const bills=[
@@ -107,6 +147,7 @@ function mount({relay,measured}){
    ...['verdict','recap','bill','diagnosis','action','miss','proof'].map(id=>$(id).textContent),
    ...now.checks.map(c=>c.desk+' | '+c.fact+' | '+c.rule),
    'Synthetic order. Browser timer begins when slips open, stops on submission. No provider signature or independent user test.',''].join('\n')
+  $('receipts').open=false;showPair(1,1)
   display('end');$('verdict').focus();$('head').scrollIntoView({block:'start'})
  }
  $('save').onclick=()=>{

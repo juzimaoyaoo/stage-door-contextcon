@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Stage Door · Last van before curtain</title>
+<style>
+:root{--ink:#123630;--pine:#144b42;--warm:#ffd57e;--hot:#923617;--paper:#f5f3eb;--border:#ccd3ca;--light:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+header{color:var(--light);background:var(--ink)}
+.wrap{max-width:1140px;padding:0 32px;margin:auto}
+.bar,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar{height:64px}
+.brand{font:26px Georgia,serif;letter-spacing:-.7px}.brand i{font:23px Georgia;color:var(--warm);margin-right:6px}
+.tag,.flag,.key{font:600 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.1px}
+.tag{color:var(--warm)}.key{letter-spacing:.5px;color:var(--pine)}
+main{margin:clamp(24px,4vw,45px) 0 26px}
+p,h1,h2,h3{margin:0}
+h1,h2,.cost{font:normal clamp(36px,4.7vw,58px)/1.06 Georgia,serif;letter-spacing:-1.7px}
+h2{font-size:30px;letter-spacing:-.6px}
+h3{font-size:19px;letter-spacing:-.35px}
+h1:focus{outline:none}
+.lead{font-size:clamp(16px,2vw,19px);max-width:780px;line-height:1.4;margin-top:10px}
+small,.minor,footer{font-size:14px;color:#455e56}
+.mast{margin:8px 0 18px}
+.hero{max-width:calc(100% - 160px)}
+#van{width:142px;float:right;color:var(--pine);margin-top:8px}
+button,input,select{font:inherit;line-height:1.25;border:1px solid #93a9a0;background:var(--light);padding:11px 15px;border-radius:8px;color:var(--ink);min-height:45px;font-weight:570}
+button,select,summary,a{cursor:pointer}
+button:hover:enabled{background:#e5eee5;border-color:var(--ink)}
+button.primary{color:white;border-color:var(--pine);background:var(--pine)}
+button.primary:hover:enabled{background:#072c25}
+:focus-visible{outline:3px solid #c35825;outline-offset:4px}
+a{color:var(--pine);text-underline-offset:3px}
+button:disabled{cursor:default;opacity:.54}
+summary{font-weight:600;padding:9px 0}
+details>*+*{margin-top:10px}
+.actions{justify-content:flex-start;gap:9px}
+.grid,.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,.panel{border:1px solid var(--border);background:var(--light);padding:20px;border-radius:13px}
+.card{display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 0 #14373109}
+.card h3{display:flex;gap:11px;align-items:center}
+.card h3 span{font:600 16px ui-monospace,monospace;background:#efece2;padding:7px 10px;border-radius:6px}
+.cost{font-size:46px;margin-right:5px}
+.card .row{align-items:baseline;gap:4px}
+.arrival{color:#425e54;font-size:15px}
+.card button{margin-top:auto}
+.ticket{padding:15px 0 0;border-top:1px dashed #c5cabb}
+.best{background:#e2f2e7;border-color:#40806c}
+.best h3 span{color:white;background:var(--pine)}
+.best .result{color:var(--pine)}
+.result{font-size:17px;font-weight:650;color:var(--hot)}
+.strip{background:var(--ink);color:white;border-radius:10px;padding:16px 20px}
+.strip strong{color:var(--warm)}
+.stack>*+*{margin-top:17px}
+.group>*+*{margin-top:6px}
+.light{border-top:1px solid var(--border);padding-top:10px}
+footer{border-top:1px solid var(--border);padding:18px 0 30px}
+.notes{display:flex;flex-wrap:wrap;gap:8px 24px}
+.slab{border-left:4px solid var(--warm);padding-left:15px}
+.danger{color:var(--hot)}
+input{color:var(--ink);max-width:100%;font-size:17px}
+input[type=range]{accent-color:var(--pine);width:310px;padding:0;min-height:36px;vertical-align:middle}
+input[type=file]{font-size:14px}
+label{display:block}
+.formrow{display:grid;grid-template-columns:1.25fr 1fr 1fr;align-items:center;gap:8px}
+.formrow input,.duo input{width:100%}
+.formrow label,.duo label{font-size:14px}
+#proof{padding-top:10px}
+pre{background:#e8eade;border-radius:8px;font:14px/1.45 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap;padding:12px;max-height:260px;overflow:auto}
+.meter{display:flex;overflow:hidden;background:#e2e3d6;height:9px;position:relative;border-radius:4px}
+.meter span{background:#347767}.meter i{background:#dc953a}
+.meter.over i{background:#c14e22}
+.meter:after{content:"";position:absolute;background:#092f2a;left:75%;height:100%;width:2px}
+.line{font-size:15px}
+#halt{padding:15px;background:#f8e1d3;margin:18px auto}
+[hidden]{display:none!important}
+@media(max-width:830px){
+.wrap{padding:0 19px}.grid{gap:10px}.card{padding:14px;gap:9px}
+.cost{font-size:37px}.card h3{font-size:17px}.card h3 span{padding:5px 7px}#van{width:110px}.hero{max-width:calc(100% - 120px)}
+}
+@media(max-width:670px){
+.grid,.duo{grid-template-columns:1fr}.wrap{padding:0 16px}.bar{height:55px}.brand{font-size:23px}.tag{font-size:10px;letter-spacing:.35px}
+.hero{max-width:100%}#van{display:none}.mast{margin-bottom:12px}.lead{margin-top:8px}
+.cost{font-size:34px}.card{gap:9px}.card .row{justify-content:flex-start;gap:9px}
+.card button{font-size:16px}.panel,.strip{padding:14px}.stack>*+*{margin-top:13px}
+label{max-width:100%}input[type=range],select{width:100%}h2{font-size:25px}
+.formrow{grid-template-columns:1.05fr 1fr 1fr;font-size:14px}.formrow input{padding:10px 5px}
+}
+</style></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><i aria-hidden="true">✳</i>Stage Door</div><span class="tag">Night 04 / Dispatch</span></div></header>
+<div class="wrap">
+<noscript>This rehearsal needs local JavaScript. No order can be released.</noscript>
+<div id="halt" role="alert" hidden></div>
+<main id="stage"></main>
+<footer class="group">
+<p>Fictional rehearsal · Offline replay of a redacted Meko capture · No purchases or approvals</p>
+<details><summary>More tools in the review folder</summary>
+<div class="notes"><a href="offer.html">Original counteroffer &amp; evidence</a><a href="showbook.html">Open an unsigned order</a><a href="library.html">Earlier rehearsals</a></div>
+</details>
+</footer>
+</div>
+<template id="sketch"><svg id="van" aria-hidden="true" viewBox="0 0 160 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+<ellipse cx="85" cy="83" rx="72" ry="4" fill="#dce1d6" stroke="none"/>
+<path d="M20 26h80v44H20z" fill="#ffd57e"/><path d="M100 38h24l14 18 7 2v12h-45z" fill="#fffefa"/><path d="M108 43h13l9 12h-22z" fill="#c7e2dd"/>
+<path d="M4 37h27M13 46h18M2 55h29M39 67h95"/>
+<path d="M47 52l14-15 14 15-14 10z" fill="currentColor" stroke="none"/>
+<g fill="#123630"><circle cx="44" cy="71" r="10"/><circle cx="122" cy="71" r="10"/></g>
+<g fill="#fffefa"><circle cx="44" cy="71" r="5"/><circle cx="122" cy="71" r="5"/></g>
+</svg></template>
+<script type="application/json" id="night">{"simulation":true,"distinctConversations":true,"ticket":{"ticket":"SD-102","item":"Haze fluid","vendor":"Vale","show":"Night04","amount":310,"currency":"USD","minutes":70,"quotes":1,"sign":false},"ledger":{"manifest":{"show":"Night04","vendor":"Vale","closed":true,"ids":["R17","R18"]},"receipts":[{"id":"R17","amount":225,"show":"Night04","vendor":"Vale","currency":"USD","status":"posted"},{"id":"R18","amount":240,"show":"Night04","vendor":"Vale","currency":"USD","status":"posted"},{"id":"R19","amount":180,"show":"Night03","vendor":"Vale","currency":"USD","status":"posted"},{"id":"R20","amount":90,"show":"Night04","vendor":"Hatch","currency":"USD","status":"posted"}]},"policies":["STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total."],"recorded":{"ids":["R17","R18"],"prior":465,"ignored":2,"duplicates":0,"total":775,"result":"Sign off","trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"70 min before curtain","stop":false,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 0 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$310 with 1 quote","stop":false,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$465 + $310 = $775 · unsigned","stop":true,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}]},"close":[{"name":"conversation_create","ms":1434},{"name":"artifact_put","ms":288},{"name":"memory_add","ms":562},{"name":"conversation_add_message","ms":1832},{"name":"conversation_get","ms":519},{"name":"conversation_get","ms":437},{"name":"conversation_get","ms":532},{"name":"conversation_get","ms":574}],"review":[{"name":"conversation_create","ms":759},{"name":"context_search","ms":2206},{"name":"artifact_get","ms":320},{"name":"context_search","ms":1887},{"name":"conversation_add_message","ms":322},{"name":"conversation_get","ms":500},{"name":"conversation_get","ms":731},{"name":"conversation_get","ms":350},{"name":"conversation_get","ms":361}]}</script>
+<script>(() => {
+  // site/house.mjs
+  var rules = [
+    "STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.",
+    "STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.",
+    "STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total."
+  ];
+  function checkedRules(hits) {
+    if (!Array.isArray(hits)) throw Error("No policy search results.");
+    const found = /* @__PURE__ */ new Set();
+    for (const line of hits) {
+      if (typeof line !== "string") throw Error("Unreadable policy evidence.");
+      if (!/^STAGE07-/i.test(line.trim())) continue;
+      if (!rules.includes(line)) throw Error("Policy conflict. Ask the producer to verify the active revision.");
+      found.add(line);
+    }
+    if (found.size !== rules.length) throw Error("Missing policy evidence. Hold for manual review.");
+    return [...found];
+  }
+  Object.freeze(rules);
+
+  // site/engine.mjs
+  var examples = [
+    ["Backdrop rental", "North", 520, 1, 70, 0, false, "Quotes"],
+    ["Haze fluid", "Vale", 310, 1, 70, 465, false, "Sign off"],
+    ["Chorus scarves", "Hatch", 500, 1, 30, 250, false, "Release"],
+    ["Ticket paper", "Type", 110, 1, 26, 0, false, "Delivery"],
+    ["Spare headset", "North", 590, 2, 42, 0, false, "Release"],
+    ["Light gels", "Vale", 380, 1, 30, 465, true, "Release"],
+    ["Rolling riser", "Lift", 745, 2, 16, 210, false, "Delivery"],
+    ["Music stands", "Loop", 501, 1, 30, 0, false, "Quotes"],
+    ["Wardrobe repair", "Hatch", 289, 1, 88, 500, false, "Sign off"],
+    ["Paint touch-up", "North", 40, 1, 39, 700, false, "Release"],
+    ["Flooring", "Lift", 612, 2, 31, 196, true, "Release"],
+    ["Seat numbers", "Type", 82, 1, 28, 110, false, "Delivery"]
+  ].map(([item, vendor, amount, quotes, minutes, prior, sign, expected], i) => ({ ticket: "SD-" + (101 + i), item, vendor, amount, quotes, minutes, prior, sign, expected }));
+  function decide(x, rules2) {
+    rules2 = checkedRules(rules2);
+    const rule = (name) => rules2.find((t) => t.startsWith("STAGE07-" + name + " |"));
+    const cut = (k2, p) => Number(rule(k2)?.match(p)?.[1]);
+    const cap2 = cut("CAP", /over \$(\d+)/), lead = cut("LEAD", /at least (\d+) minutes/), split = cut("SPLIT", /Above \$(\d+)/);
+    if (![cap2, lead, split].every((v) => v > 0 && isFinite(v))) throw Error("Missing policy evidence. Hold for manual review.");
+    if (![x.amount, x.prior, x.minutes, x.quotes].every(Number.isSafeInteger) || !Number.isSafeInteger(x.amount + x.prior) || x.minutes < 0 || x.amount <= 0 || x.quotes <= 0 || x.prior < 0 || typeof x.sign !== "boolean") throw Error("Invalid ticket");
+    let trace = [];
+    function check(desk, key2, seen, stop2, reason, next) {
+      trace.push({ desk, policy: rule(key2), seen, stop: stop2, reason, next });
+    }
+    check("Stage manager", "LEAD", x.minutes + " min before curtain", x.minutes < lead, "The crew needs " + lead + " minutes to set up.", "Bring delivery forward by " + Math.max(0, lead - x.minutes) + " minutes.");
+    check("Buyer", "CAP", "$" + x.amount + " with " + x.quotes + " quote" + (x.quotes === 1 ? "" : "s"), x.amount > cap2 && x.quotes < 2, "Orders above $" + cap2 + " need two quotes.", "Collect one more independent quote.");
+    check("Producer", "SPLIT", "$" + x.prior + " + $" + x.amount + " = $" + (x.amount + x.prior) + (x.sign ? " · signed" : " · unsigned"), x.amount + x.prior > split && !x.sign, "Spending above $" + split + " per vendor for this show needs a producer signature.", "Get producer sign-off on the combined amount.");
+    const k = trace.findIndex((t) => t.stop);
+    return { result: k < 0 ? "Release" : ["Delivery", "Quotes", "Sign off"][k], trace };
+  }
+
+  // site/receipt.mjs
+  function reconstruct(manifest, rows, ticket2, rules2) {
+    const seen = /* @__PURE__ */ new Map();
+    const valid2 = (s) => typeof s === "string" && s.length > 0 && s === s.trim();
+    if (manifest?.closed !== true || !valid2(manifest.show) || !valid2(manifest.vendor) || !Array.isArray(manifest.ids) || !manifest.ids.length || !manifest.ids.every(valid2) || new Set(manifest.ids).size !== manifest.ids.length) throw Error("Unconfirmed shift close.");
+    if (!valid2(ticket2.ticket) || ticket2.show !== manifest.show || ticket2.vendor !== manifest.vendor || ticket2.currency !== "USD" || "prior" in ticket2) throw Error("Wrong shift, vendor, currency or prefilled prior");
+    let ignored = 0, duplicates = 0;
+    for (const row3 of rows) {
+      if (!valid2(row3.id) || !valid2(row3.show) || !valid2(row3.vendor) || row3.id === ticket2.ticket)
+        throw Error("Invalid receipt identity.");
+      if (row3.show !== ticket2.show || row3.vendor !== ticket2.vendor) {
+        if (manifest.ids.includes(row3.id)) throw Error("Receipt identity conflict. Check which show and vendor own " + row3.id + ".");
+        ignored++;
+        continue;
+      }
+      if (!manifest.ids.includes(row3.id) || row3.id === ticket2.ticket || row3.currency !== "USD" || row3.status !== "posted" || !Number.isSafeInteger(row3.amount) || row3.amount <= 0)
+        throw Error("Unexpected or invalid receipt.");
+      if (seen.has(row3.id)) {
+        if (seen.get(row3.id) !== row3.amount) throw Error("Conflicting copies.");
+        duplicates++;
+      }
+      seen.set(row3.id, row3.amount);
+    }
+    if (seen.size !== manifest.ids.length) throw Error("Receipt missing. Hold for review.");
+    const prior = Array.from(seen.values()).reduce((x, y) => x + y, 0);
+    if (!Number.isSafeInteger(prior + ticket2.amount)) throw Error("Total out of range");
+    const check = decide({ ...ticket2, prior }, rules2);
+    return { ids: [...seen.keys()].sort(), prior, ignored, duplicates, total: prior + ticket2.amount, ...check };
+  }
+
+  // site/trial.mjs
+  function verifyCapture(d) {
+    const { ticket: t, ledger: l, recorded: r } = d;
+    if (d.simulation !== true || d.distinctConversations !== true || t.ticket !== "SD-102" || t.item !== "Haze fluid" || t.amount !== 310 || t.sign !== false || t.quotes !== 1 || t.minutes !== 70 || t.vendor !== "Vale" || t.show !== "Night04") throw Error("Order mismatch");
+    if (![...d.close, ...d.review].every((c) => Number.isSafeInteger(c.ms) && c.ms >= 0)) throw Error("Unknown call timing");
+    for (const [calls2, names] of [[d.close, ["conversation_create", "artifact_put", "memory_add", "conversation_add_message"]], [d.review, ["conversation_create", "context_search", "artifact_get", "context_search", "conversation_add_message"]]]) {
+      const template = [...names, ...Array(4).fill("conversation_get")];
+      if (!Array.isArray(calls2) || template.length !== calls2.length || template.some((name, i) => calls2[i].name !== name)) throw Error("Incomplete call trace");
+    }
+    const expected = reconstruct(l.manifest, l.receipts, t, d.policies);
+    if (JSON.stringify(expected) !== JSON.stringify(r) || r.total !== 775 || r.result !== "Sign off" || r.ids.join(",") !== "R17,R18") throw Error("Recording mismatch");
+    const expectedRows = [["R17", "Vale", "Night04", 225], ["R18", "Vale", "Night04", 240], ["R19", "Vale", "Night03", 180], ["R20", "Hatch", "Night04", 90]];
+    if (!Array.isArray(l.receipts) || l.receipts.length !== 4 || !expectedRows.every(([id, vendor, show, amount]) => l.receipts.some((x) => x.id === id && x.vendor === vendor && x.show === show && x.amount === amount && x.currency === "USD" && x.status === "posted"))) throw Error("Receipt mismatch");
+  }
+
+  // site/book.mjs
+  var need = (x, m) => {
+    if (!x) throw Error(m || "The rehearsal file is inconsistent.");
+  };
+  var same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  var int = (x, min, max) => Number.isSafeInteger(x) && x >= min && x <= max;
+  var alias = (x) => typeof x === "string" && /^[A-Z][A-Z0-9-]{0,15}$/.test(x);
+  var sorted = (a) => [...a].sort((a2, b) => a2.id < b.id ? -1 : a2.id > b.id ? 1 : 0);
+  var arr = (a, n2) => Array.isArray(a) && a.length === n2;
+  var roles = (x) => x.trace.filter((t) => t.stop).map((t) => t.desk);
+  var route = (a) => a.length ? "Hold for " + a.join(" + ") : "Clear in rehearsal";
+  var rec = ([id, show, vendor, amount]) => ({ id, show, vendor, amount, currency: "USD", status: "posted" });
+  var row = (v) => [v.id, v.show, v.vendor, v.amount];
+  var orderId = (x) => x.show + " / " + x.vendor + " / " + x.ticket;
+  var format = "stage-door / local show book / 1";
+  var maxOps = 128;
+  var validateHeader = (r) => {
+    need(arr(r, 4) && r.slice(0, 3).every(alias), "Use three aliases of 1–16 letters, digits or hyphens. Start each with a letter.");
+    need(int(r[3], 1, 99999), "Use whole USD amounts from 1 to 99999.");
+  };
+  function archive(night) {
+    verifyCapture(night);
+    const calls2 = [...night.close, ...night.review];
+    need(same(calls2.map((v) => v.ms), [1434, 288, 562, 1832, 519, 437, 532, 574, 759, 2206, 320, 1887, 322, 500, 731, 350, 361]), "Archived timing did not match.");
+    need(calls2.length === 17 && calls2[10].name === "artifact_get" && calls2[10].ms === 320 && calls2[11].name === "context_search" && calls2[11].ms === 1887, "Archived readback mismatch.");
+    need(same(night.policies, rules) && night.recorded.total === 775 && night.recorded.prior === 465, "Recorded total mismatch.");
+    return {
+      rows: sorted(night.ledger.receipts).map((x) => [x.id, x.show.toUpperCase(), x.vendor.toUpperCase(), x.amount]),
+      earlier: night.recorded.prior,
+      ids: night.recorded.ids.slice(),
+      total: night.recorded.total
+    };
+  }
+  function totals(ticket2, entries) {
+    const ids = entries.filter((r) => r.show === ticket2.show && r.vendor === ticket2.vendor).map((r) => r.id).sort();
+    const { prior, ...obj } = ticket2;
+    if (ids.length) {
+      const capture = reconstruct({ ids, show: ticket2.show, vendor: ticket2.vendor, closed: true }, entries, obj, rules);
+      return { prior: capture.prior, ids: capture.ids };
+    }
+    return { prior: 0, ids: [] };
+  }
+  function memory(x, entries) {
+    const lost = roles(decide({ ...x, prior: 0, sign: false }, rules));
+    const { prior, ids } = totals(x, entries);
+    const full = roles(decide({ ...x, prior, sign: false }, rules));
+    const change = lost.length === full.length ? "same" : lost.length ? "missing" : "false";
+    return { lost, full, change, ids, prior };
+  }
+  function simulate(base, ops) {
+    need(Array.isArray(base) && base.length <= 24 && Array.isArray(ops) && ops.length > 0 && ops.length <= maxOps, "Invalid ledger or more than 128 steps.");
+    base.forEach(validateHeader);
+    const entries = sorted(base.map(rec)), initial = entries.map(row);
+    const ids = new Set(entries.map((r) => r.id));
+    need(ids.size === base.length, "Each prior receipt needs its own ID. Check duplicates.");
+    const log = [];
+    let x = null, restored = false, posted = false, revision = 0, compare = null, active = [], count = 0;
+    for (let i = 0; i < ops.length; i++) {
+      const cmd = ops[i];
+      need(Array.isArray(cmd) && typeof cmd[0] === "string", "Malformed step.");
+      const [kind] = cmd;
+      let story = "";
+      if (kind === "open") {
+        need((posted || !x) && arr(cmd, 7), "Finish the current order before starting another.");
+        validateHeader(cmd.slice(1, 5));
+        const [, ticket2, show, vendor, amount, minutes, quotes] = cmd;
+        need(int(minutes, 0, 1440) && int(quotes, 1, 2), "Invalid lead time or quote count.");
+        need(!ids.has(ticket2), "This receipt ID already belongs to a posted order.");
+        need(++count <= 12, "This rehearsal has room for 12 new orders.");
+        revision = 1;
+        restored = false;
+        posted = false;
+        compare = null;
+        active = [];
+        x = { ticket: ticket2, show, vendor, amount, minutes, quotes, sign: false, currency: "USD" };
+        story = "Intake · " + orderId(x) + " · $" + amount + " · " + minutes + " min · " + quotes + " quote" + (quotes === 1 ? "" : "s") + ". History pending.";
+      } else {
+        need(x && !posted, "No open order.");
+        if (kind === "read") {
+          need(!restored && arr(cmd, 1), "History already restored.");
+          restored = true;
+          compare = memory(x, entries);
+          x.prior = compare.prior;
+          story = "Restore · " + (compare.ids.join(" + ") || "No matching receipts") + " · $" + x.prior + " earlier + $" + x.amount + " now = $" + (x.prior + x.amount) + ". Without history · " + route(compare.lost) + ". With history ·";
+        } else {
+          need(restored, "Restore the prior shift before acting.");
+          if (kind === "revise") {
+            need(arr(cmd, 2) && int(cmd[1], 1, 99999) && cmd[1] !== x.amount, "Enter a different whole amount from 1 to 99999.");
+            need(revision < 5, "Five prices are allowed for this order.");
+            story = "Revise · $" + x.amount + " → $" + cmd[1] + " · total $" + (x.prior + cmd[1]) + ". Earlier bid and signature no longer apply.";
+            x.amount = cmd[1];
+            x.sign = false;
+            x.quotes = 1;
+            revision++;
+            compare = memory(x, entries);
+          } else {
+            need(arr(cmd, 1), "Invalid action details.");
+            if (kind === "post") {
+              need(!active.length && !ids.has(x.ticket), "Unresolved checks or duplicate receipt.");
+              entries.push(rec([x.ticket, x.show, x.vendor, x.amount]));
+              ids.add(x.ticket);
+              posted = true;
+              story = "Post · add $" + x.amount + " once to " + x.show + " / " + x.vendor + ".";
+            } else if (kind === "setup" && active.includes("Stage manager")) {
+              story = "Stage manager · " + x.minutes + " → 30 minutes before curtain.";
+              x.minutes = 30;
+            } else if (kind === "bid" && active.includes("Buyer")) {
+              story = "Buyer · second independent quote for $" + x.amount + " on version " + revision + ".";
+              x.quotes = 2;
+            } else if (kind === "approve" && active.includes("Producer")) {
+              story = "Producer · simulated signature for $" + (x.prior + x.amount) + " on version " + revision + ".";
+              x.sign = true;
+            } else throw Error("Not a pending check at this revision.");
+          }
+        }
+      }
+      active = restored ? roles(decide(x, rules)) : [];
+      if (restored && !posted) story += " " + route(active) + ".";
+      log.push([x.ticket, revision, story]);
+    }
+    const ledger = sorted(entries).map(row);
+    const state = { format, simulation: true, units: "USD", rules: [...rules], initial, steps: ops.map((a) => [...a]), log, ledger };
+    const comparison = compare && { ...compare, full: [...compare.full], lost: [...compare.lost], ids: [...compare.ids] };
+    const result = {
+      state,
+      x,
+      restored,
+      posted,
+      revision,
+      active,
+      count,
+      compare: comparison,
+      remaining: maxOps - ops.length,
+      trace: restored ? decide(x, rules).trace : [],
+      status: posted ? "Posted in rehearsal" : restored ? route(active) : "History pending"
+    };
+    const reserve = posted ? 0 : restored ? active.length + 1 : 5;
+    need(result.remaining >= reserve, "This file is full. Finish the existing order.");
+    return freeze(result);
+  }
+  function freeze(obj) {
+    for (const x of Object.values(obj)) if (x && typeof x === "object" && !Object.isFrozen(x)) freeze(x);
+    return Object.freeze(obj);
+  }
+  function create(initial, cmd) {
+    return simulate(initial, [cmd]);
+  }
+  function step(book, cmd) {
+    return simulate(book.state.initial, [...book.state.steps, cmd]);
+  }
+  var encode = (b) => JSON.stringify(b.state, null, 2) + "\n";
+
+  // site/recovery.mjs
+  var key = "STAGE07RECEIPT1";
+  var prefix = key + " | Night04 Vale shift close. Closed simulation ledger artifact ";
+  var findLedger = key + " Night04 Vale shift close simulation ledger artifact";
+  var findRules = "STAGE07-CAP STAGE07-SPLIT STAGE07-LEAD show night delivery vendor expenses";
+  var search = (query) => ({ name: "context_search", args: { query, force_source: "memory", limit: 10 } });
+  function* recovery(ticket2) {
+    const hits = yield search(findLedger);
+    if (!Array.isArray(hits) || !hits.every((x) => typeof x === "string")) throw Error("Unreadable ledger search.");
+    const refs = hits.filter((t) => t.startsWith(prefix));
+    if (!refs.length) throw Error("No matching ledger reference.");
+    if (refs.length !== 1) throw Error("Two ledger references match.");
+    const pointer = refs[0].slice(prefix.length);
+    if (!pointer || /\s/.test(pointer)) throw Error("Invalid ledger reference.");
+    const data = yield { name: "artifact_get", args: { content_hash: pointer } };
+    if (!data || data.manifest?.closed !== true || data.manifest.show !== ticket2.show || data.manifest.vendor !== ticket2.vendor) throw Error("The returned file has no matching shift close.");
+    const ids = data.manifest.ids;
+    if (!Array.isArray(ids) || ids.length === 0 || !Array.isArray(data.receipts)) throw Error("The ledger is incomplete.");
+    if (!ids.every((id) => data.receipts.some((r) => r?.id === id))) throw Error("A required receipt is missing.");
+    const applied = checkedRules(yield search(findRules));
+    const result = reconstruct(data.manifest, data.receipts, ticket2, applied);
+    return { data, applied, result };
+  }
+
+  // site/offer.mjs
+  var must = (x, msg) => {
+    if (!x) throw Error(msg || "This rehearsal cannot be verified.");
+  };
+  var same2 = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+  var int2 = (x, max = 99999) => Number.isSafeInteger(x) && x >= 0 && x <= max;
+  function freeze2(x) {
+    if (x && typeof x === "object" && !Object.isFrozen(x)) {
+      for (const item of Object.values(x)) freeze2(item);
+      Object.freeze(x);
+    }
+    return x;
+  }
+  var ticket = (d, amount = d.t.amount) => ["open", d.t.ticket, d.t.show, d.t.vendor, amount, d.t.minutes, d.t.quotes];
+  var row2 = ([id, show, vendor, amount]) => ({ id, show, vendor, amount, status: "posted", currency: "USD" });
+  var roles2 = (z) => z.trace.filter((t) => t.stop).map((t) => t.desk);
+  function cap(prior, minutes, quotes) {
+    must(int2(prior, 2399976) && int2(minutes, 1440) && (quotes === 1 || quotes === 2));
+    const at = (amount) => roles2(decide({ prior, minutes, quotes, amount, sign: false }, rules));
+    let lo = 0, hi = 1e5;
+    while (lo + 1 < hi) {
+      const v = Math.floor((lo + hi) / 2);
+      if (at(v).length) hi = v;
+      else lo = v;
+    }
+    must(hi <= 99999 && at(hi).length > 0 && (!lo || !at(lo).length));
+    return { limit: lo, next: at(hi) };
+  }
+  function proof(d, rows) {
+    const manifest = { closed: true, show: d.t.show, vendor: d.t.vendor, ids: d.must };
+    const got = reconstruct(manifest, rows.map(row2), d.t, rules);
+    must(same2(rows, d.rows), "The retrieved file differs from the closed copy.");
+    const pending = create(rows, ticket(d)), read = step(pending, ["read"]);
+    must(got.prior === read.x.prior && same2(roles2(got), read.active) && same2(got.ids, read.compare.ids));
+    return { read, pending };
+  }
+  function seal(raw) {
+    must(typeof raw === "string" && raw.length <= 12e3);
+    const n2 = JSON.parse(raw);
+    must(JSON.stringify(n2) === raw);
+    const snapshot = archive(n2);
+    must(n2.ledger.manifest.ids.join("|") === "R17|R18");
+    const t = { ...n2.ticket, show: "NIGHT04", vendor: "VALE" };
+    const d = { id: 0, rows: snapshot.rows, t, must: ["R17", "R18"], calls: [...n2.close, ...n2.review] };
+    const { read } = proof(d, d.rows);
+    must(read.x.prior === n2.recorded.prior && read.x.prior + t.amount === n2.recorded.total && same2(read.trace, n2.recorded.trace));
+    return freeze2(d);
+  }
+  function study(d, rows = d.rows) {
+    const { read } = proof(d, rows);
+    const { minutes, quotes } = d.t;
+    return freeze2({ prior: read.x.prior, lost: cap(0, minutes, quotes), real: cap(read.x.prior, minutes, quotes), route: [...read.active], total: read.x.prior + d.t.amount });
+  }
+  function tally(text) {
+    let sum = 0, weighted = 0;
+    for (let i = 0; i < text.length; i++) {
+      sum += text.charCodeAt(i);
+      weighted += (i + 1) * text.charCodeAt(i);
+    }
+    return [text.length, sum, weighted].join("/");
+  }
+
+  // site/witness.mjs
+  var must2 = (x) => {
+    if (!x) throw Error("The rehearsal disagrees with the stored evidence.");
+  };
+  var calls = (n2) => [...n2.close, ...n2.review];
+  var identical = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  var faults = [
+    ["ok", "All sources", 0, ""],
+    ["none", "No reference", 10, "Ask the closing shift to confirm the ledger reference."],
+    ["two", "Two references", 10, "Reconcile the two leads before opening a file."],
+    ["moved", "Wrong show", 11, "Retrieve the ledger for Night 04."],
+    ["missing", "Lose R18", 11, "Retrieve R18 before using the other slips."],
+    ["policy", "No signature rule", 12, "Recover the approved signature rule."],
+    ["drift", "Limit changed to $900", 12, "Confirm the active rule with the producer."],
+    ["turn", "Changed reply", 17, "Reconcile the saved decision before handing over."]
+  ];
+  var words = [
+    ["Open the first shift", "Start a conversation for closing the desk."],
+    ["File the ledger", "Store the closure and all four slips together as an artifact."],
+    ["Leave a reference", "Save the search cue with the returned locator in Meko memory."],
+    ["Record the close", "Ask Meko to store which bills belong to this show and vendor."],
+    ["Check the close", "The client polls for the stored turn."],
+    ["Start a separate conversation", "A fresh process has the ticket and search cue. It reads no handoff file from the first process."],
+    ["Find the ledger", "Search Meko memory. Proceed only with one matching reference."],
+    ["Read the four slips", "Use the returned locator to retrieve the file. Check that all bills named at close are present."],
+    ["Read the house rules", "Search for the three constraints. The client checks the retrieved revision."],
+    ["Record the decision", "The client sums the eligible slips, checks all three desks and sends its decision for storage."],
+    ["Check the decision", "The client polls for the saved turn."]
+  ];
+  function describe(n2, id) {
+    const c = calls(n2)[id - 1], first2 = id <= 8, i = first2 ? id - 1 : id - 9;
+    const part = id <= 4 ? id - 1 : id <= 8 ? 4 : id <= 13 ? id - 4 : 10;
+    const [title, how] = words[part], path = (first2 ? "close" : "review") + "[" + i + "]";
+    const item = { id, title, how, path, operation: c.name, ms: c.ms, fields: [], client: "" };
+    if (id === 2) item.fields = ["ledger"];
+    if (id === 3) item.client = "The client wrote the cue “" + prefix.trim() + "” with the private reference. The reference is omitted.";
+    if (id === 4) item.fields = ["ledger.manifest"];
+    if (id === 9) item.fields = ["ticket"];
+    if (id === 10) item.client = "Query from the client code · " + findLedger + ". The archive omits the reference and raw hits.";
+    if (id === 11) item.fields = ["ledger.manifest", "ledger.receipts"];
+    if (id === 12) {
+      item.fields = ["policies"];
+      item.client = "Query from the client code · " + findRules + ". Matching rules are retained.";
+    }
+    if (id === 13) item.fields = ["recorded"];
+    if (id >= 5 && id <= 8 || id >= 14) {
+      item.client = "Read " + (first2 ? id - 4 : id - 13) + " of 4. " + (id === 8 || id === 17 ? "The capture program only completes after matching the saved output." : "The client is waiting for the stored turn.") + " Individual response bodies were not retained.";
+      if (id === 8) item.fields = ["ledger.manifest"];
+      if (id === 17) item.fields = ["recorded"];
+    }
+    return item;
+  }
+  function panel(n2, id) {
+    must2(Number.isInteger(id) && id > 0 && id <= 17);
+    const card = describe(n2, id);
+    const pick = (k) => {
+      const value = k === card.path ? calls(n2)[id - 1] : k.split(".").reduce((v, key2) => v[key2], n2);
+      must2(value !== void 0);
+      return value;
+    };
+    const fields = Object.fromEntries([card.path, ...card.fields].map((k) => [k, pick(k)]));
+    return { ...card, fields };
+  }
+  function replay(n2, scenario = "ok") {
+    const chosen = faults.find((f) => f[0] === scenario);
+    must2(chosen);
+    const [, , , remedy] = chosen;
+    const rec2 = seal(JSON.stringify(n2));
+    const engine = recovery(n2.ticket);
+    const attempted = [];
+    const token = "local-stand-in";
+    let at = 0, decision, reason;
+    try {
+      const ask2 = engine.next();
+      at = 10;
+      attempted.push(at);
+      must2(!ask2.done && ask2.value.name === "context_search" && ask2.value.args.query === findLedger);
+      const rows = scenario === "none" ? [] : scenario === "two" ? [prefix + token, prefix + "second"] : [prefix + token];
+      const get = engine.next(rows);
+      at = 11;
+      attempted.push(at);
+      must2(!get.done && get.value.name === "artifact_get" && get.value.args.content_hash === token);
+      const doc = JSON.parse(JSON.stringify(n2.ledger));
+      if (scenario === "missing") doc.receipts = doc.receipts.filter((x) => x.id !== "R18");
+      if (scenario === "moved") doc.manifest.show = "Night03";
+      const policy = engine.next(doc);
+      at = 12;
+      attempted.push(at);
+      must2(!policy.done && policy.value.name === "context_search" && policy.value.args.query === findRules);
+      const hits = n2.policies.filter((x) => scenario !== "policy" || !x.startsWith("STAGE07-SPLIT")).map((x) => scenario === "drift" ? x.replace("$750", "$900") : x);
+      const read = engine.next(hits);
+      must2(read.done && identical(read.value.result, n2.recorded));
+      at = 17;
+      attempted.push(at);
+      const saved = JSON.parse(JSON.stringify(n2.recorded));
+      if (scenario === "turn") saved.result = "Release";
+      if (!identical(saved, read.value.result)) throw Error("The stored decision and local calculation disagree.");
+      const answers = study(rec2);
+      const check = cap(read.value.result.prior, n2.ticket.minutes, n2.ticket.quotes);
+      must2(check.limit === answers.real.limit);
+      const absent = decide({ ...n2.ticket, prior: 0 }, n2.policies);
+      decision = { ...read.value.result, ceiling: check.limit, naive: absent.result, unsafeCeiling: answers.lost.limit };
+    } catch (e) {
+      reason = e.message;
+    }
+    if (reason) {
+      must2(chosen[2] === at);
+      return { scenario, attempted, stop: at, reason, remedy };
+    }
+    must2(!chosen[2] && decision);
+    return { scenario, attempted, stop: 0, decision };
+  }
+  function document2(n2) {
+    const raw = JSON.stringify(n2);
+    const complete = replay(n2);
+    const entries = calls(n2).map((c, i) => panel(n2, i + 1));
+    const runs = faults.slice(1).map(([id]) => replay(n2, id));
+    const statements = [
+      "STAGE DOOR   /   SD-102   /   OFFLINE EVIDENCE",
+      "Fictional order. Client capture from two Meko conversations. No live requests here.",
+      "Each path names a field in SD-102.json. The explanations use night.mjs.",
+      "The client saved timings and selected evidence. Original IDs, locator and raw replies are omitted.",
+      "A local stand-in connects the search to the file in replay. The archive has no server signature.",
+      "",
+      "THE RECORDED ORDER",
+      ...n2.recorded.trace.map((t) => t.desk + " · " + t.seen + " · " + (t.stop ? "HOLD · " + t.next : "CLEAR") + "\n" + t.policy),
+      "",
+      "LOCAL PRICE COMPARISON",
+      "Zero prior shortcut · " + complete.decision.naive + " at $" + n2.ticket.amount + " · ceiling $" + complete.decision.unsafeCeiling,
+      "Restored receipts · " + complete.decision.result + " at $" + n2.ticket.amount + " · ceiling $" + complete.decision.ceiling,
+      "",
+      "LOCAL FAILURE DRILLS",
+      ...runs.map((r) => "Step " + r.stop + " · " + r.scenario + " · " + r.reason + " " + r.remedy),
+      "",
+      "17 ARCHIVED CLIENT CALLS",
+      ...entries.map((k) => ["", k.id + ". " + k.title, k.how, k.client, JSON.stringify(k.fields, null, 2)].filter(Boolean).join("\n"))
+    ];
+    must2(JSON.stringify(n2) === raw);
+    return statements.join("\n") + "\n";
+  }
+
+  // site/dispatch.mjs
+  var need2 = (x) => {
+    if (!x) throw Error("Use an intact Stage Door dispatch file. No orders can move.");
+  };
+  var fmt = "Stage Door / dispatch / 1";
+  var whole = (n2, lo, hi) => Number.isSafeInteger(n2) && n2 >= lo && n2 <= hi;
+  var same3 = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  var valid = (p) => Array.isArray(p) && p.length === 8 && p.every((n2, i) => i < 6 ? i % 2 ? whole(n2, 0, 180) : whole(n2, 1, 9999) : whole(n2, 0, 9999));
+  var opening = Object.freeze([310, 70, 355, 35, 260, 24, 0, 0]);
+  var vans = ["Vale direct", "Hatch express", "Vale shared"];
+  var labels = ["A", "B", "C", "Hold"];
+  var supplier = ["VALE", "HATCH", "VALE"];
+  function pack(p) {
+    need2(valid(p));
+    const body = {
+      format: fmt,
+      simulation: true,
+      show: "NIGHT04",
+      source: "SD-102",
+      localClose: { HATCH: ["R20"], extraUSD: { VALE: p[6], HATCH: p[7] } },
+      offers: vans.map((v, i) => [v, p[i * 2], p[i * 2 + 1]])
+    };
+    return JSON.stringify({ ...body, check: tally(JSON.stringify(body)) }, null, 2) + "\n";
+  }
+  function unpack(s) {
+    need2(typeof s === "string" && s.length < 2048);
+    const b = JSON.parse(s);
+    const p = [...b.offers.flatMap((x) => x.slice(1)), b.localClose.extraUSD.VALE, b.localClose.extraUSD.HATCH];
+    need2(pack(p) === s.replace(/\r\n/g, "\n"));
+    return Object.freeze(p);
+  }
+  function board(n2, p, delay = 0, fault = "ok") {
+    need2(valid(p) && whole(delay, 0, 180));
+    const read = replay(n2, fault);
+    if (read.stop) return { stop: read.stop, reason: read.reason, remedy: read.remedy };
+    const { rows } = archive(n2);
+    for (let i = 0; i < 2; i++) if (p[6 + i]) rows.push(["X" + (i + 1), "NIGHT04", supplier[i], p[i + 6]]);
+    const routes = vans.map((name, i) => {
+      const amount = p[i * 2], minutes = Math.max(0, p[i * 2 + 1] - delay);
+      const empty = create(rows, ["open", "VAN-" + labels[i], "NIGHT04", supplier[i], amount, minutes, 2]);
+      const full = step(empty, ["read"]);
+      const { prior, ids, lost } = full.compare;
+      const total = prior + amount;
+      need2(!full.x.sign && !full.posted && same3(full.compare.full, full.active));
+      return { name, id: i, amount, minutes, prior, total, ids, lost, blocks: full.active, book: encode(empty) };
+    });
+    const best = (key2) => {
+      const ok = routes.filter((v) => !v[key2].length);
+      if (!ok.length) return [3];
+      return ok.filter((v) => v.amount === Math.min(...ok.map((w) => w.amount))).map((v) => v.id);
+    };
+    return { rows, routes, best: best("blocks"), shortcut: best("lost"), delay };
+  }
+  function score(n2, p, first2, second2) {
+    need2(whole(first2, 0, 3) && whole(second2, 0, 3));
+    const { best, shortcut, routes } = board(n2, p);
+    return {
+      first: labels[first2],
+      second: labels[second2],
+      noHistory: shortcut.map((i) => labels[i]),
+      best: best.map((i) => labels[i]),
+      before: best.includes(first2),
+      after: best.includes(second2),
+      reasons: routes.map(({ name, prior, ids, amount, total, minutes, blocks }) => ({ name, prior, ids, amount, total, minutes, blocks }))
+    };
+  }
+  function receipt(n2, p, first2, second2) {
+    return JSON.stringify({ trial: "Stage Door / dispatch trial / 1", job: JSON.parse(pack(p)), choices: score(n2, p, first2, second2) }, null, 2) + "\n";
+  }
+
+  // viewer/dispatch.mjs
+  var stage = document.getElementById("stage");
+  var alert = document.getElementById("halt");
+  var version = 0;
+  var job = opening;
+  var source = "Opening drill";
+  var first;
+  var second;
+  var n;
+  var delayNow = 0;
+  function stop(message) {
+    version++;
+    stage.replaceChildren();
+    alert.textContent = message;
+    alert.hidden = false;
+    alert.tabIndex = -1;
+    alert.focus();
+  }
+  function fatal() {
+    stop("Hold all orders. This copy cannot verify the handoff. Reopen an intact file.");
+  }
+  function add(parent, tag, text, css, id) {
+    const item = document.createElement(tag);
+    if (css) item.className = css;
+    if (id) item.id = id;
+    if (text) item.textContent = text;
+    parent.append(item);
+    return item;
+  }
+  function safe(fn) {
+    const guard = version;
+    return (e) => {
+      if (version === guard) try {
+        fn(e);
+      } catch {
+        fatal();
+      }
+    };
+  }
+  function action(parent, text, fn, primary = false, id) {
+    const a = add(parent, "button", text, primary ? "primary" : "", id);
+    a.type = "button";
+    a.onclick = safe((e) => {
+      if (document.body.contains(a)) fn(e);
+    });
+    return a;
+  }
+  function screen(flag, name, text, draw = false) {
+    const mark = ++version;
+    alert.hidden = true;
+    const page = document.createElement("section");
+    page.className = "stack";
+    const title = add(page, "div");
+    if (draw) title.append(document.getElementById("sketch").content.cloneNode(true));
+    add(title, "div", flag, "key");
+    const top = add(title, "h1", name, draw ? "mast hero" : "mast", "headline");
+    top.tabIndex = -1;
+    if (text) add(title, "p", text, "lead");
+    stage.replaceChildren(page);
+    const focus = () => {
+      if (mark === version) {
+        top.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+    };
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(focus);
+    else focus();
+    return page;
+  }
+  function note(parent, title) {
+    const e = add(parent, "details");
+    add(e, "summary", title);
+    return e;
+  }
+  function download(name, body, type = "application/json") {
+    const url = URL.createObjectURL(new Blob([body], { type }));
+    const link = add(document.body, "a");
+    link.href = url;
+    link.download = name;
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 45e3);
+  }
+  var usd = (x) => "$" + x;
+  var named = (i) => i === 3 ? "Hold" : labels[i] + " · " + vans[i];
+  var list = (a) => a.map(named).join(" or ");
+  function inbox(page) {
+    const area = add(page, "div", "", "row light");
+    if (first !== void 0 || source === "Opening drill") action(area, "Make a handoff →", compose, false, "compose");
+    else add(area, "p", "Your partner’s extra bills stay out of view until you choose.", "minor");
+    const entry = add(area, "label", "Open a handoff (.json)  ", "minor");
+    const input = add(entry, "input", "", "", "incoming");
+    input.type = "file";
+    input.accept = ".json,application/json";
+    input.onchange = safe(() => {
+      const file = input.files?.[0];
+      if (!file) return;
+      const ticket2 = version + 1;
+      screen("Local import", "Checking the new job…", "All choices are paused.");
+      const fail = () => {
+        if (ticket2 !== version) return;
+        const p = screen("Dispatch stopped", "That handoff did not open.", "Ask the closing shift for its original dispatch JSON. A trial report or unsigned order belongs to a different step.");
+        inbox(p);
+        action(p, "Start the separate opening drill", () => start(opening, "Opening drill"));
+      };
+      if (!file.size || file.size >= 2048) {
+        fail();
+        return;
+      }
+      file.text().then((raw) => {
+        if (ticket2 === version) start(unpack(raw), "Imported handoff");
+      }).catch(fail);
+    });
+  }
+  function start(p, origin) {
+    job = unpack(pack(p));
+    first = second = void 0;
+    source = origin;
+    delayNow = 0;
+    ask();
+  }
+  function ask() {
+    const blind = first === void 0;
+    const p = screen(
+      source + " · " + (blind ? "01 / 03" : "02 / 03"),
+      blind ? "Which van would you send?" : "Would you switch vans?",
+      blind ? "The stage needs one delivery of haze fluid. Pick the cheapest van that arrives at least 30 minutes before curtain and needs no signature." : "A fresh Meko conversation recovered the four original slips. Check tonight’s bills before you commit.",
+      blind
+    );
+    if (blind) {
+      add(p, "p", "For your first pick, assume no earlier spending. Above $750 with one vendor tonight, you need the producer.", "slab");
+    } else {
+      const { rows } = board(n, job);
+      const bills = add(p, "div", "", "strip group", "bills");
+      add(bills, "strong", "Recovered · Night 04");
+      for (const vendor of ["VALE", "HATCH"]) {
+        const active = rows.filter((r) => r[1] === "NIGHT04" && r[2] === vendor);
+        add(bills, "p", vendor + "   /   " + active.map((r) => r[0] + " " + usd(r[3])).join("  +  ") + "   =   " + usd(active.reduce((t, r) => t + r[3], 0)) + " earlier");
+      }
+      add(bills, "p", "R19 is from Night 03. Leave it out.", "line");
+      add(p, "p", "First pick · " + named(first) + ". Allow 30 minutes. Keep tonight’s total at or below $750 per vendor.", "slab");
+    }
+    const pick = (i, e) => {
+      if (e?.detail > 1) return;
+      if (blind) {
+        first = i;
+        ask();
+      } else {
+        second = i;
+        results();
+      }
+    };
+    const grid = add(p, "div", "", "grid", "vans");
+    for (let i = 0; i < 3; i++) {
+      const card = add(grid, "div", "", "card");
+      cardLabel(card, i, job[i * 2], job[i * 2 + 1]);
+      action(card, (blind ? "Try " : "Choose ") + labels[i] + " →", (e) => pick(i, e), true, "pick" + i);
+    }
+    const row3 = add(p, "div", "", "row");
+    action(row3, "Hold all three", (e) => pick(3, e), false, "pick3");
+    add(row3, "p", blind ? "Both vendors filed an independent bid. Your pick only reveals the ledger." : "A second pick locks both answers. You can test delays next.", "minor");
+    if (blind) inbox(p);
+    else add(p, "p", "The capture lists four slips. This exercise closes Hatch locally with R20. Any X bills are local additions.", "minor");
+  }
+  function cardLabel(parent, i, amount, minutes) {
+    const head = add(parent, "h3");
+    add(head, "span", labels[i]);
+    add(head, "b", vans[i]);
+    const row3 = add(parent, "div", "", "row");
+    add(row3, "div", usd(amount), "cost");
+    add(row3, "div", minutes + " min before curtain", "arrival");
+  }
+  function results() {
+    const s = score(n, job, first, second);
+    const fixed = board(n, job);
+    const title = fixed.best[0] === 3 ? "Hold every van." : "Send " + list(fixed.best) + ".";
+    const label = s.after ? s.before ? "Both picks worked." : "You found the right call." : "Check your second pick.";
+    const p = screen(source + " · 03 / 03", title, "");
+    const banner = add(p, "div", "", "strip group", "result");
+    add(banner, "strong", "At handoff   /   " + s.first + "  →  " + s.second + "     ·     " + label);
+    add(banner, "p", "Best at handoff · " + list(fixed.best) + ".", "line");
+    const a = labels[first];
+    if (first !== 3 && fixed.routes[first].blocks.length) {
+      const v = fixed.routes[first], notes = [];
+      if (v.minutes < 30) notes.push("arrives " + (30 - v.minutes) + " min too late");
+      if (v.total > 750) notes.push("needs a signature at " + usd(v.total));
+      add(banner, "p", a + " " + notes.join(" and ") + ".");
+    }
+    const holder = add(p, "div", "", "stack", "simulation");
+    const tail = document.createElement("div");
+    tail.className = "stack";
+    function play(delay = 0) {
+      holder.replaceChildren();
+      const row3 = add(holder, "div", "", "row");
+      const sliderLabel = add(row3, "label", "Delay all vans by ", "", "delayLabel");
+      const clock = add(sliderLabel, "b");
+      const slider = add(sliderLabel, "input", "", "", "delay");
+      slider.type = "range";
+      slider.min = "0";
+      slider.max = "180";
+      slider.step = "1";
+      slider.value = String(delay);
+      slider.setAttribute("aria-label", "Delay every van by this many minutes");
+      const shortcuts = add(row3, "div", "", "actions");
+      const next = action(shortcuts, "+1 min", () => draw(Number(slider.value) + 1), false, "one");
+      const edge = action(shortcuts, "Last safe minute", () => draw(safeUntil), false, "edge");
+      const reset = action(shortcuts, "Reset", () => draw(0), false, "reset");
+      const live = add(holder, "div", "", "group");
+      live.setAttribute("aria-live", "polite");
+      const headline = add(live, "h2", "", "", "current");
+      const difference = add(live, "p", "", "minor", "delta");
+      const grid = add(holder, "div", "", "grid", "routes");
+      add(holder, "p", "Green marks earlier bills. The next segment is this price. The line is $750. Save one unsigned order to continue in the rehearsal ledger.", "minor");
+      const safeUntil = Math.max(-1, ...fixed.routes.filter((v) => v.total <= 750).map((v) => v.minutes - 30));
+      let epoch = 0;
+      function draw(t) {
+        const stamp = ++epoch;
+        const view = board(n, job, t);
+        delayNow = t;
+        clock.textContent = t + " min ";
+        slider.value = String(t);
+        slider.setAttribute("aria-valuetext", t + " minutes");
+        next.disabled = t >= 180;
+        edge.disabled = safeUntil < 0 || t === safeUntil;
+        reset.disabled = !t;
+        document.getElementById("headline").textContent = view.best[0] === 3 ? "Hold every van." : "Send " + list(view.best) + ".";
+        headline.textContent = (t ? "At +" + t + " min · " : "Now · ") + (view.best[0] === 3 ? "No van can leave" : list(view.best));
+        difference.textContent = "Ignoring the ledger would suggest " + list(view.shortcut) + ". " + (safeUntil < 0 ? "No clear window for this job." : "The last option expires after " + safeUntil + " min of delay.");
+        grid.replaceChildren();
+        for (const v of view.routes) {
+          const best = view.best.includes(v.id);
+          const card = add(grid, "div", "", "card" + (best ? " best" : ""));
+          cardLabel(card, v.id, v.amount, v.minutes);
+          add(card, "p", v.ids.join(" + ") + " · " + usd(v.prior) + " earlier", "ticket line");
+          const bar = add(card, "div", "", "meter" + (v.total > 750 ? " over" : ""));
+          bar.setAttribute("aria-hidden", "true");
+          add(bar, "span").style.width = Math.min(100, v.prior / 10) + "%";
+          add(bar, "i").style.width = Math.min(v.amount / 10, Math.max(0, 100 - v.prior / 10)) + "%";
+          add(card, "p", usd(v.total) + " total · " + (v.total > 750 ? usd(v.total - 750) + " over" : usd(750 - v.total) + " left"), "line");
+          const reasons = [];
+          if (v.minutes < 30) reasons.push(30 - v.minutes + " min late");
+          if (v.total > 750) reasons.push("Producer needed");
+          add(card, "p", best ? "Lowest eligible price" : reasons.join(" · ") || "Eligible at a higher price", "result");
+          if (!v.blocks.length) {
+            action(card, "Save " + labels[v.id] + " unsigned", () => {
+              if (stamp !== epoch || !holder.contains(grid) || Number(slider.value) !== t) return;
+              const check = board(n, job, t).routes[v.id];
+              if (!check.blocks.length) download("Stage-Door-" + labels[v.id] + "-unsigned.json", check.book);
+            }, best, "save" + v.id);
+          }
+        }
+      }
+      slider.oninput = slider.onchange = safe(() => {
+        if (holder.contains(slider)) draw(Number(slider.value));
+      });
+      draw(delay);
+      const controls = add(holder, "div", "", "actions");
+      action(controls, "Remove the Meko reference", () => {
+        epoch++;
+        const heldDelay = Number(slider.value);
+        const blocked = board(n, job, heldDelay, "none");
+        if (blocked.stop !== 10) throw Error("Unexpected recovery.");
+        holder.replaceChildren();
+        tail.replaceChildren();
+        document.getElementById("headline").textContent = "Hold every van.";
+        const panel2 = add(holder, "div", "", "panel group");
+        const title2 = add(panel2, "h2", "No dispatch · Call 10 stopped", "", "pause");
+        title2.tabIndex = -1;
+        title2.focus();
+        add(panel2, "p", blocked.reason + " " + blocked.remedy);
+        add(panel2, "p", "The picks above remain on file. All current routes and order exports are paused.", "minor");
+        action(panel2, "Restore the reference", () => {
+          play(heldDelay);
+          document.getElementById("delay").focus();
+        }, true, "restore");
+      }, false, "cut");
+      action(controls, "Save both picks", () => download("Stage-Door-trial.json", receipt(n, job, first, second)), false, "trial");
+      inbox(tail);
+    }
+    play(delayNow);
+    evidence(p);
+    p.append(tail);
+  }
+  function evidence(p) {
+    const ev = note(p, "How Meko found the ledger · 17 recorded calls");
+    add(ev, "p", "A closing conversation saved a ledger and left a reference. A new conversation found it from a search cue. The client checked the rules and added the bills.");
+    add(ev, "p", "This redacted capture covers the original $310 Vale order. Hatch’s local close, new slips, competing quotes and delays are fictional. Private references and raw replies were omitted.", "minor");
+    const field = add(ev, "select", "", "", "call");
+    field.setAttribute("aria-label", "Archived client call");
+    for (let i = 1; i <= 17; i++) add(field, "option", i + " · " + panel(n, i).title).value = String(i);
+    field.value = "10";
+    const title = add(ev, "h3"), explain = add(ev, "p"), raw = add(ev, "pre", "", "", "fields");
+    raw.tabIndex = 0;
+    function paint() {
+      const r = panel(n, Number(field.value));
+      title.textContent = r.operation + " · " + r.ms + " ms";
+      explain.textContent = r.how + " " + r.client;
+      raw.textContent = JSON.stringify(r.fields, null, 2);
+    }
+    field.onchange = safe(paint);
+    paint();
+    action(ev, "Save original trace", () => download("Stage-Door-source.txt", document2(n), "text/plain;charset=utf-8"));
+  }
+  function compose() {
+    const p = screen("Closing shift · Local rehearsal", "What changed on your shift?", "Change a price, move a delivery or add a bill from your shift. Give the next person just the job. They have to find a route.");
+    const form = add(p, "div", "", "panel stack");
+    const fields = [];
+    const field = (parent, i, name) => {
+      const label = add(parent, "label", name);
+      const f = add(label, "input", "", "", "f" + i);
+      f.inputMode = "numeric";
+      f.maxLength = 4;
+      f.value = String(job[i]);
+      fields.push(f);
+      f.setAttribute("aria-label", (i < 6 ? vans[Math.floor(i / 2)] + " " : "") + name);
+    };
+    for (let i = 0; i < 3; i++) {
+      const row3 = add(form, "div", "", "formrow");
+      add(row3, "b", named(i));
+      field(row3, 2 * i, "Price ($)");
+      field(row3, 2 * i + 1, "Min before curtain");
+    }
+    const local = add(form, "div", "", "duo light");
+    field(local, 6, "Additional Vale bill ($)");
+    field(local, 7, "Additional Hatch bill ($)");
+    add(form, "p", "Whole dollars up to 9999. Lead time 0–180 minutes. An extra bill of 0 means none. This local close uses R17 and R18 for Vale and R20 for Hatch.", "minor");
+    const error = add(form, "p", "", "danger", "bad");
+    error.setAttribute("role", "alert");
+    const bar = add(form, "div", "", "actions");
+    function send(here) {
+      let packText;
+      try {
+        packText = pack(fields.map((f) => /^(0|[1-9]\d{0,3})$/.test(f.value.trim()) ? Number(f.value) : NaN));
+      } catch {
+        error.textContent = "Check the ranges above. Each price must be positive. Enter whole numbers in all eight fields.";
+        return;
+      }
+      error.textContent = "";
+      if (here) start(unpack(packText), "Passed handoff");
+      else {
+        download("Stage-Door-job.json", packText);
+        message.textContent = "Open Stage-Door-job.json on another copy of this desk. It carries no choices or verdict.";
+      }
+    }
+    action(bar, "Save job for another desk", () => send(false), true, "exportJob");
+    action(bar, "Pass this screen →", () => send(true), false, "pass");
+    action(bar, "Cancel", () => first === void 0 ? ask() : results(), false, "cancel");
+    const message = add(p, "p", "Passing the screen replaces this run. Save any result before you switch.", "minor", "message");
+    message.setAttribute("role", "status");
+    for (const f of fields) f.oninput = safe(() => {
+      message.textContent = "Edited. Save again before sharing.";
+    });
+  }
+  try {
+    n = JSON.parse(document.getElementById("night").textContent);
+    board(n, opening);
+    start(opening, source);
+  } catch {
+    fatal();
+  }
+})();
+</script>
+</body></html>

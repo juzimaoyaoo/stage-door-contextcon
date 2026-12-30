@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Stage Door · The next order</title>
+<style>
+:root{--ink:#152f2d;--mid:#405f5d;--teal:#125e50;--dark:#153e38;--paper:#fffdf7;--cream:#f4f0e6;--line:#cccfc1;--gold:#ffd282;--warn:#a43920;--green:#dceee1}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+[hidden]{display:none!important}main{margin:auto;width:min(1160px,93%);padding-bottom:24px}
+header,.row,footer,.toolbar,.chooser{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding:15px 0;margin-bottom:19px}
+.logo{font:700 24px/1 Georgia,serif;letter-spacing:-1px}.logo i,.rust{font-style:normal;color:var(--warn)}a{font-weight:650;color:var(--teal);text-underline-offset:4px}
+.toolbar{justify-content:flex-start;gap:8px}.chooser{gap:12px;margin-top:14px}
+button,input,textarea,select{border:1px solid #93a49b;color:var(--ink);background:white;border-radius:5px;font:inherit;max-width:100%;min-width:0}
+button,input,select{padding:10px 12px;min-height:44px}button{font-size:14px;font-weight:660;cursor:pointer;text-align:left}
+button:hover:enabled{box-shadow:0 0 0 2px var(--teal)}button:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.plain{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+input,textarea,select{width:100%}input{font:600 16px/1.1 Menlo,monospace;text-transform:uppercase}
+textarea{font:14px/1.5 Menlo,monospace;padding:10px;min-height:92px}
+:focus-visible{outline:3px solid #cb6219;outline-offset:3px}
+h1:focus,h2:focus,h3:focus{outline:0}
+h1,h2,h3,p{margin:0}h1,h2,.title{font:400 clamp(30px,4.2vw,51px)/1.03 Georgia,serif;letter-spacing:-.035em;margin:6px 0 11px;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;line-height:1.25;margin:8px 0}
+p{max-width:68ch}.caption,footer{font-size:14px;color:var(--mid)}.caption{margin-top:6px}
+.eyebrow,small{font:700 12px/1.4 Menlo,Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+#alert{padding:12px 14px;border-left:4px solid var(--warn);background:#ffe2d4;color:#7b260f;margin-bottom:14px;font-weight:600;overflow-wrap:anywhere}
+#alert:empty,#message:empty,#errRows:empty{display:none}
+#message{background:var(--green);padding:10px 14px;margin:12px 0}
+.intro,.order{background:var(--dark);color:var(--paper);border-radius:10px;padding:clamp(19px,3.5vw,34px);display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:24px}
+.intro .eyebrow,.order .eyebrow{color:var(--gold)}
+.intro p,.order p{color:#ecf1e1;max-width:55ch}.intro button{background:var(--gold);border:0;margin:0 0 9px;font-size:16px;padding:13px 17px}.intro .caption{font-size:14px;margin:0}
+#seed{border-left:1px solid #5a7b6a;padding-left:30px}
+.grid{display:grid;grid-template-columns:.89fr 1.11fr;gap:16px;margin:16px 0;align-items:start}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:clamp(14px,2vw,22px);min-width:0}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mid);font-weight:620;min-width:0}
+.grid label input,.grid label select{font-size:16px}.tick{display:flex;flex-direction:row;align-items:flex-start;font-weight:500;color:var(--ink);gap:10px;margin:12px 0}
+.tick input{width:20px;height:20px;min-height:20px;flex-shrink:0;accent-color:var(--teal);margin:1px 0}
+.tiny{font:600 13px/1.3 Menlo,monospace}
+#rows>div{display:grid;grid-template-columns:1fr 1.15fr 1.1fr .85fr 36px;gap:6px;align-items:end;margin:12px 0}
+#rows input{padding:9px 7px;font:600 14px Menlo,monospace}
+#rows button{padding:8px;text-align:center;color:var(--warn);font-size:18px}
+#rows:empty{margin:18px 0;padding:22px;border:1px dashed #9cad9c;border-radius:6px}
+#rows:empty::after{content:'No receipts yet. Add earlier bills or confirm an empty opening ledger.';color:var(--mid);font-size:14px}
+details{border-top:1px solid var(--line);padding-top:13px;margin:16px 0 0}summary{cursor:pointer;font-weight:650;color:var(--teal)}
+details p,details .toolbar{margin:8px 0}#importRows button{margin-top:6px}
+#seal{padding:12px 17px}
+#bookActions{margin:14px 0}
+.order{grid-template-columns:1fr auto;gap:20px}.order h1{overflow-wrap:anywhere;font-size:clamp(28px,4vw,44px)}
+.order button{background:var(--gold);border:none}
+#loss{background:var(--paper);border:1px solid var(--line);padding:17px;margin:15px 0;border-radius:9px}
+.beforeafter{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.metric{padding:17px 20px;border-radius:8px;background:#e8e5db;overflow-wrap:anywhere}
+.metric.new{background:var(--green);border-left:5px solid var(--teal)}
+.metric.new[data-hold=true]{background:#ffe2d1;border-left-color:var(--warn)}
+.metric .large{font:400 clamp(27px,4vw,42px)/1.18 Georgia,serif;letter-spacing:-.02em;margin:8px 0}
+.metric strong{display:block;margin:6px 0}.metric button{margin:14px 0 5px}
+#desk .grid{grid-template-columns:1fr 1.08fr}
+.check{border-top:1px solid var(--line);padding:12px 0}.check b{font-size:16px}
+.check p{font-size:14px;color:var(--mid)}
+.check button{margin:8px 0 0}
+.pass{color:var(--teal)}.hold{color:var(--warn)}.post{width:100%;text-align:center}
+#revise label{width:150px}.end{align-items:end}
+.ledger{margin:8px 0}.ledger article{display:grid;grid-template-columns:1fr auto;gap:5px 12px;border-top:1px solid var(--line);padding:11px 0;overflow-wrap:anywhere}
+.ledger small{font-size:11px;letter-spacing:.4px;grid-column:1/-1;color:var(--mid)}
+.ledger .included small,.ledger .included strong{color:var(--teal)}
+#entryCount{font-size:12px}
+#proof,#trail{margin:12px 0}#trail article{display:grid;grid-template-columns:minmax(100px,180px) auto;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+#trail .tiny{color:var(--teal)}#trail article:last-child{font-weight:680}
+#upload{margin:0;padding:8px}footer{margin-top:22px;border-top:1px solid #bec5b9;padding-top:13px}
+#final{background:var(--green);padding:13px;border-radius:6px;font-weight:620}
+@media(max-width:850px){.grid,#desk .grid,.intro,.order{grid-template-columns:1fr}.intro,.order{gap:14px}.intro #seed{padding:12px 0 0;border-left:0;border-top:1px solid #748d7f}.grid{gap:12px}#form .grid>.paper:nth-child(2){grid-row:2}.order>div:nth-child(2){justify-self:start}.eyebrow{letter-spacing:.6px}}
+@media(max-width:600px){main{width:92%}header .eyebrow{display:none}.beforeafter{grid-template-columns:1fr}.grid .paper{padding:14px}.metric{padding:14px}#rows>div{grid-template-columns:1fr 1fr 36px;border-top:1px solid var(--line);padding:9px 0;gap:8px}#rows input{font-size:16px}#rows button{grid-column:3;grid-row:2}#rows label:nth-child(3){grid-column:1}#rows label:nth-child(4){grid-column:2}#trail article{grid-template-columns:1fr;gap:5px}.order h1{font-size:27px}.cells{gap:9px}}
+@media(max-width:360px){.cells{grid-template-columns:1fr}}
+</style>
+</head><body><main>
+<header><div class="toolbar"><span class="logo"><i aria-hidden="true">✳</i> Stage Door</span><small class="eyebrow">Rehearsal ledger</small></div><div class="toolbar"><button id="choose" disabled>Open a handoff ↑</button><input type="file" accept=".json,application/json" id="upload" hidden></div></header>
+<div role="alert" id="alert">Checking the archived rule set. JavaScript is required.</div>
+<div role="status" id="message"></div>
+<section id="form" hidden>
+ <div class="intro">
+  <div><span class="eyebrow" id="tag">A new rehearsal · Whole USD</span><h1 id="head" tabindex="-1">What did the last shift spend?</h1>
+   <p id="intro">Make up an order. Save it for the next shift or play both roles here. Discover which earlier bills change the decision.</p></div>
+  <div id="seed"><button id="sample">Try four recorded receipts →</button>
+   <p class="caption">Start with the earlier bills from SD-102. Change the new order to any price. All new work stays local.</p></div>
+  <div id="again" hidden><button id="cancel">← Back to the last order</button></div>
+ </div>
+ <div class="grid">
+  <section class="paper">
+   <small id="label">1 / Your new order</small>
+   <h2>Request</h2>
+   <p class="caption">Use made-up aliases. Never enter names or private records. Aliases use letters, numbers and hyphens, starting with a letter.</p>
+   <div class="cells">
+    <label>Receipt ID<input id="ticket" maxlength="16" autocomplete="off" placeholder="ACT-01"></label>
+    <label>Show code<input id="show" maxlength="16" autocomplete="off" placeholder="NIGHT04"></label>
+    <label>Vendor code<input id="vendor" maxlength="16" autocomplete="off" placeholder="VALE"></label>
+    <label>Purchase price ($)<input id="amount" maxlength="5" inputmode="numeric" autocomplete="off" placeholder="396"></label>
+    <label>Minutes before curtain<input id="minutes" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="35"></label>
+    <label>Independent quotes<select id="quotes"><option value="1">1 quote</option><option value="2">2 quotes</option></select></label>
+   </div>
+   <p class="caption">Each request begins unsigned. Earlier bills must be from this vendor and this show to count. Aliases match regardless of case.</p>
+  </section>
+  <section class="paper" id="opening">
+   <div class="row"><small>2 / Opening ledger</small><small id="entryCount"></small></div>
+   <h2>Earlier receipts</h2>
+   <p class="caption">One row per posted bill. Include other shows or vendors to test which receipts belong. Receipt IDs must be unique.</p>
+   <div id="rows"></div>
+   <div class="toolbar"><button id="add">+ Add receipt</button><button id="empty" class="plain">Clear rows</button></div>
+   <details id="importRows"><summary>Paste rows from a worksheet</summary>
+    <label>Receipt ID, show code, vendor code, amount<textarea id="bulk" maxlength="3200" placeholder="B1,NIGHT04,VALE,95&#10;B2,NIGHT04,VALE,70" autocomplete="off"></textarea></label>
+    <button id="apply">Replace rows with pasted list</button>
+    <p class="caption">Comma or tab separated, no headings. Maximum 24 rows.</p></details>
+  </section>
+  <section class="paper" id="carry" hidden><small>2 / Reused ledger</small><h2>Earlier receipts</h2>
+   <p>All earlier bills travel with this order. The new request gets a fresh ID and its own reviews.</p><div id="previous" class="ledger"></div>
+  </section>
+ </div>
+ <div class="paper"><label class="tick"><input type="checkbox" id="checked"><span>I checked that this fictional opening ledger is complete, including any earlier bills for this show and vendor.</span></label>
+  <div class="toolbar"><button class="primary" id="seal">Prepare the handoff →</button><span class="caption">No network or purchases. No changes to the Meko archive.</span></div>
+  <p class="hold" id="formWarning" role="status"></p>
+ </div>
+</section>
+<section id="desk" hidden>
+ <div class="order"><div><span class="eyebrow" id="where"></span><h1 id="name" tabindex="-1"></h1><p id="request"></p></div>
+ <div><button id="save">Save handoff ↓</button></div></div>
+ <p class="caption" id="handoff">To switch desks, open showbook.html in a fresh tab and load the saved JSON. Each file is a local simulation, without verified authorship.</p>
+ <section id="loss" hidden>
+  <small>Incoming desk · History missing</small><h2>Did anyone buy from this vendor?</h2>
+  <p>The new bill alone cannot answer that. Restore the opening ledger before recording any decision.</p>
+  <div class="toolbar" style="margin-top:14px"><button class="primary" id="recover">Restore prior receipts →</button></div>
+ </section>
+ <section id="analysis" hidden>
+  <div class="beforeafter">
+   <div class="metric"><small>Without history · What if</small><div class="large" id="fake"></div><strong id="alone"></strong><p class="caption">Assumes zero earlier spend. For comparison only.</p></div>
+   <div class="metric new" id="effect"><small>With history · Before remedies</small><div class="large" id="true"></div><strong id="actual"></strong><p id="impact"></p></div>
+  </div>
+  <div class="grid">
+   <section class="paper"><small>Matched by show and vendor</small><h2>Which bills count?</h2><p id="math"></p><div class="ledger" id="list"></div>
+    <p class="caption" id="scope"></p></section>
+   <section class="paper"><small>Working copy · All actions simulated</small><h2 id="state" tabindex="-1"></h2>
+    <div id="checks"></div>
+    <div id="revise">
+     <details id="edit"><summary>Did the price change?</summary><p>A revision retires the old signature and bids. The new price starts with one quote.</p>
+     <div class="toolbar end"><label>New price ($)<input id="price" inputmode="numeric" maxlength="5" autocomplete="off"></label><button id="change">Revise &amp; recheck</button></div>
+     <p role="alert" class="hold" id="badPrice"></p></details>
+    </div>
+    <div id="bookActions"></div>
+    <div id="finished" hidden><p id="final"></p><div class="toolbar" style="margin-top:12px"><button class="primary" id="next">Start the next order →</button></div></div>
+   </section>
+  </div>
+ </section>
+ <section class="paper"><div class="row"><h2>Decision history</h2><button id="audit">Save text audit ↓</button></div>
+  <div id="trail"></div><p class="caption">Save before closing the tab. Reloading clears this desk. The text audit is for reading. Only the JSON can reopen a case.</p>
+ </section>
+</section>
+<details id="pair"><summary>Try a saved handoff instead</summary>
+ <p>Use a fresh tab for this example. These two files belong to one fictional rehearsal, outside the Meko archive.</p>
+ <p><a href="./showbook-first.json" download>1 · First desk ↓</a> &nbsp; <a href="./showbook-next.json" download>2 · Next shift ↓</a> &nbsp; <a href="./showbook-audit.txt">Compare the audit</a></p>
+ <p>Open the first file with “Open a handoff” and restore its receipts. The first purchase reaches $750. Post it, open the second file and restore once more. One additional dollar brings the same vendor above the limit.</p>
+ </details>
+ <details id="proof">
+ <summary>Which parts actually came from Meko?</summary>
+ <p id="cite"></p>
+ <p>The optional opening ledger copies four fictional bills from the SD-102 client capture. The new order, comparisons, approvals and export are local. No model or Meko API runs here. A complete, consistently rewritten file could look genuine. Always check the latest source.</p>
+ <p><a href="./night.json">Recorded SD-102 data</a> &nbsp; <a href="./memory.html">Inspect the original example</a> &nbsp; <a href="./dock.html">Try a timed handoff</a></p>
+</details>
+<footer><span>Whole US dollars · Local rehearsal · 12 orders per book</span><span>Only share invented examples. No real approvals.</span></footer>
+</main><script id="input" type="application/json">@@NIGHT@@</script><script>@@JS@@</script></body></html>

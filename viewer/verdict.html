@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Stage Door · The spotlight order</title>
+<style>
+:root{--ink:#103733;--paper:#f7f5ef;--green:#125a4e;--rule:#d5dbd1;--gold:#fbd18c;--rust:#983714;--soft:#526461;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+p,h1,h2,h3{margin:0}
+.wrap{width:min(1120px,92%);margin:auto}
+header{color:#fffcf3;background:var(--ink)}
+.top,.line,.links,.track,.sum{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{height:62px;border-bottom:1px solid #ffffff30}
+.brand{font:25px Georgia,serif;letter-spacing:-.55px}
+.brand i{font:21px Georgia;color:var(--gold);margin-right:7px}
+.flag,.step{font:600 12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:1px}
+.flag{color:var(--green)}
+header .flag{color:var(--gold)}
+.light{position:relative;padding:29px 0 35px}
+.light>div{max-width:70%;position:relative}
+h1,h2{font-weight:400;font-family:Georgia,serif;letter-spacing:-1.55px;line-height:1.08}
+h1{font-size:clamp(40px,4.6vw,66px);margin:7px 0 11px}
+h1 em{color:var(--gold);font-weight:400}
+h2{font-size:clamp(29px,3vw,38px);letter-spacing:-.9px}
+h3{font-size:19px;line-height:1.3}
+.light p{max-width:650px;color:#eef3e7;font-size:clamp(16px,1.5vw,19px)}
+.spot{position:absolute;right:0;top:0;height:100%;max-width:32%}
+main{padding:25px 0}
+.panel{padding:22px 24px;background:#fffefa;border:1px solid var(--rule);border-radius:14px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stack>*+*{margin-top:18px}
+.unit>*+*{margin-top:8px}
+.track{align-items:stretch;gap:8px}
+.track button{flex:1;line-height:1.35;text-align:left}
+.step{display:block;font-size:11px;color:var(--soft);margin-bottom:4px;letter-spacing:.65px}
+button,select{font:inherit;font-weight:570;color:var(--ink);background:#fffefa;border:1px solid #b9c7bf;min-height:44px;padding:10px 14px;border-radius:9px;cursor:pointer;line-height:1.3}
+button:hover,select:hover{border-color:var(--green);background:#e6eee7}
+button[aria-pressed=true]{color:#fffefa;background:var(--green);border-color:var(--green)}
+button[aria-pressed=true] .step{color:#fce2b2}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #d07c25;outline-offset:4px}
+h2:focus{outline:none}
+a{color:var(--green);text-underline-offset:4px;font-weight:550}
+header a{font-size:14px;color:#fffefa}
+.links{justify-content:flex-start;gap:10px;flex-wrap:wrap}
+.line{flex-wrap:wrap}
+.small,footer{font-size:14px;color:var(--soft)}
+.source{font-family:var(--mono);overflow-wrap:anywhere;font-size:13px}
+.rule{border-top:1px solid var(--rule);padding-top:14px}
+.amount{display:block;font:normal clamp(28px,3vw,39px)/1 Georgia,serif;letter-spacing:-.7px;margin-top:2px}
+.sum{border-block:1px dashed var(--rule);padding:13px 0;gap:8px}
+.sum div{min-width:0}
+.sum span{font-size:14px;color:var(--soft)}
+.sum b:last-child{color:var(--ink)}
+.sum .op{font-size:22px;font-weight:400;color:var(--soft)}
+#verdict{color:var(--rust)}
+#trail{display:grid;gap:12px;list-style:none;padding:0;margin:18px 0 0;border-left:1px solid var(--rule)}
+#trail li{position:relative;padding-left:20px;margin-left:4px}
+#trail li:before{content:'';position:absolute;top:6px;left:-10px;width:10px;height:10px;background:var(--green);border:2px solid #fffefa;outline:1px solid var(--green);border-radius:8px}
+#trail li.off:before{background:var(--rust);outline-color:var(--rust)}
+#trail p{color:var(--soft);margin-top:2px;font-size:15px}
+#trail li.off b{color:var(--rust)}
+#trail b{font-size:17px}
+#route{display:flex;flex-direction:column}
+#route button{align-self:flex-start}
+.note{padding:11px 15px;background:#f3efe3;border-left:3px solid #c79033;border-radius:3px}
+details{padding:4px 0}
+summary{cursor:pointer;font-weight:620;line-height:1.4}
+summary:hover,a:hover{color:var(--rust)}
+header a:hover{color:var(--gold)}
+#inspector{scroll-margin-top:18px}
+select{width:100%;font-weight:500}
+code,pre{font:14px/1.5 var(--mono)}
+pre{background:#102f2d;border-radius:10px;color:#fff4d8;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:370px;min-height:162px;padding:16px;margin:0}
+footer{padding:15px 0 30px;border-top:1px solid var(--rule)}
+footer .links{gap:10px 18px}
+#warning{margin:24px auto;padding:24px}
+[hidden]{display:none!important}
+@media(max-width:890px){
+ .wrap{width:94%}.panel{padding:16px}.grid{gap:12px}.track button{font-size:15px;padding:10px}
+ .track{gap:6px}.flag{letter-spacing:.6px}.step{font-size:10px;letter-spacing:0}
+}
+@media(max-width:720px){
+ .wrap{width:91%}.top{height:55px}.brand{font-size:22px}header a{font-size:13px}
+ .spot{display:none}.light>div{max-width:100%}.light{padding:19px 0 24px}
+ h1{font-size:clamp(35px,8.5vw,47px)}.flag{font-size:11px}
+ .grid{grid-template-columns:1fr}.track{display:grid;grid-template-columns:1fr 1fr}
+ .track button{font-size:15px}.step{font-size:11px;margin-bottom:2px}
+ .stack>*+*{margin-top:14px}main{padding:18px 0}.panel{padding:15px}.sum span{font-size:13px}
+ .amount{font-size:29px}.sum{gap:5px}
+}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="top"><div class="brand"><i aria-hidden="true">✳</i>Stage Door</div>
+<a href="dispatch.html">Try the dispatch desk →</a></div>
+<div class="light">
+<svg class="spot" viewBox="0 0 346 235" aria-hidden="true" fill="none">
+<path d="M223 73 20 212h223l28-109z" fill="#ffe49d" opacity=".18"/>
+<path d="M230 78 57 211h157l50-112z" fill="#ffdb85" opacity=".25"/>
+<path d="m238 83-142 128h91l70-116z" fill="#ffc465" opacity=".3"/>
+<ellipse cx="131" cy="212" rx="111" ry="10" fill="#fed388"/>
+<path d="M12 224h319M209 0h126M257 0v34M230 0v15h53V0" stroke="#f4dbc0" stroke-width="1.6"/>
+<path d="M218 38h83v23q0 12-10 12h-40" stroke="#e5b984" stroke-width="3"/>
+<g transform="translate(264 59) rotate(31)" stroke="#f6c880" stroke-width="2">
+<rect x="-28" y="-30" width="56" height="65" rx="5" fill="#143e37"/>
+<path d="M-28-17h56M-15 0h30M-15 7h30M-15 14h30M-31 26h62"/>
+<rect x="-35" y="33" width="70" height="9" rx="3" fill="#ffd58b"/>
+</g>
+<g fill="#ffdc92"><circle cx="150" cy="158" r="2"/><circle cx="194" cy="138" r="2"/><circle cx="221" cy="157" r="2"/><circle cx="124" cy="182" r="2"/><circle cx="175" cy="180" r="1.5"/><circle cx="210" cy="119" r="1.5"/></g>
+</svg>
+<div><div class="flag">ContextCon 07 &nbsp; / &nbsp; Show Your Work</div>
+<h1><span id="subject">A spotlight.</span> <em id="hook">Two quotes.</em></h1>
+<p id="premise">A new shift must verify the supplier’s replacement quote.</p>
+</div></div>
+</div></header>
+<div class="wrap">
+<noscript>Enable JavaScript to check the archived rehearsal. No purchase can be approved here.</noscript>
+<div id="warning" role="alert" hidden></div>
+<main id="stage" class="stack" hidden>
+ <div class="line">
+  <b>Replay the handoff</b>
+  <span class="small">Offline · Fictional order · 27 and 29 Dec 2026</span>
+ </div>
+ <div class="track" role="group" aria-label="Compare delivery of the replacement quote">
+  <button id="archive" aria-controls="summary"><span class="step">01 · Meko capture</span>Recover both quotes</button>
+  <button id="missing" aria-controls="summary"><span class="step">02 · Local test</span>Remove the reference</button>
+  <button id="stale" aria-controls="summary"><span class="step">03 · Unsafe test</span>Trust the old quote</button>
+  <button id="manual" aria-controls="summary"><span class="step">04 · Local control</span>Carry both files</button>
+ </div>
+ <div class="grid" id="summary">
+  <section class="panel stack" aria-labelledby="verdict">
+    <div class="unit" aria-live="polite" aria-atomic="true">
+     <div id="mode" class="flag"></div><h2 id="verdict"></h2>
+    </div>
+    <div class="unit"><p id="baseline" class="small" hidden></p><div class="sum" id="math"></div></div>
+    <div class="unit" id="checks"></div>
+    <p class="note" id="meaning"></p>
+  </section>
+  <section class="panel stack" id="route" aria-labelledby="routeName">
+    <div class="unit"><div class="flag" id="routeTag"></div><h3 id="routeName"></h3></div>
+    <ol id="trail"></ol>
+    <button id="recover" aria-controls="summary" hidden>Restore the Meko reference ↑</button>
+    <button id="show" aria-controls="inspector" aria-expanded="false">Inspect the Meko calls ↓</button>
+  </section>
+ </div>
+ <section class="panel stack" id="inspector" aria-labelledby="recordName" hidden>
+  <div class="line"><h2 id="recordName" tabindex="-1">The client record</h2><button id="close">Back to the comparison ↑</button></div>
+  <p class="small">The 28 original operations include repeated reads while each turn was saved. A separate check two days later made eight reads. These are redacted client observations. The operator supplied the dates.</p>
+  <div class="track" role="group" aria-label="Recorded conversations and later audit">
+   <button id="g0"><span class="step">7 operations</span>First quote</button>
+   <button id="g1"><span class="step">10 operations</span>Amendment</button>
+   <button id="g2"><span class="step">11 operations</span>Review</button>
+   <button id="g3"><span class="step">8 reads</span>Two days later</button>
+  </div>
+  <div class="grid">
+    <div class="stack">
+     <label class="unit"><b>Archived operation</b><select id="op"></select></label>
+     <div class="unit"><h3 id="method"></h3><p class="source" id="path"></p><p id="annotation"></p></div>
+     <div class="note" id="footnote"></div>
+     <p class="small">Methods and timings come from the logs. The client code explains the purpose. Related fields come from saved outputs. Private locators and raw replies were omitted.</p>
+    </div>
+    <div class="unit">
+     <b>Archived fields</b>
+     <pre id="fields" tabindex="0" aria-label="Original log entry and associated fields"></pre>
+    </div>
+  </div>
+  <div class="links">
+   <a href="relay.json" download>Original record (.json)</a>
+   <a href="measured.json" download>Later readback (.json)</a>
+   <a href="proof.txt" download>Cross-check (.txt)</a>
+  </div>
+ </section>
+ <details class="panel unit" id="verify">
+  <summary>Verify the result independently</summary>
+  <p>In the extracted review folder, run <code>node verify-handoff.cjs</code> with Node.js 24 or newer. No install, account or network required. Compare the output with <a href="proof.txt" download>proof.txt</a>.</p>
+  <p>A fresh local reader gets the order identity and expected revision count. It has no file access to the two captures. It asks for references, files and policy texts. A local adapter supplies the published fields and placeholder references. The parent checks its decisions against the archive.</p>
+  <p>The request and amendment were stored in separate Meko conversations. The third process knew to expect two versions. It could not discover an unannounced third. The client checked the rules. Another complete handoff gives the same result.</p>
+  <p class="small">This checks consistency, without certifying private service responses or measuring savings. Only the 36 historical calls shown here are in this case. They are already included in the <a href="recorded-audit.txt">13-order audit</a>.</p>
+ </details>
+</main>
+<footer class="unit"><div class="links"><a href="shift-test.html">Try a two-minute review</a><a href="dispatch.html">Pass a dispatch job</a><a href="offer.html">Trace the receipt ledger</a><a href="library.html">More rehearsals</a></div>
+<p>Binbin Xu · Fictional theater · No purchases, signatures or new service calls</p></footer>
+</div>
+<script id="raw" type="application/json">@@DATA@@</script>
+<script>@@JS@@</script>
+</body></html>

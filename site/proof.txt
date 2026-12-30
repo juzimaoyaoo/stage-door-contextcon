@@ -1,0 +1,68 @@
+STAGE DOOR  /  SD-113  /  OFFLINE CROSS-CHECK
+Fictional order. Redacted client observations. No provider signature.
+Operator dates · 27 Dec 2026  /  29 Dec 2026 · 22:53 UTC+8
+Native archive · 3 conversations, 28 original calls, 8 later reads.
+Later readback · 3 turns, 2 artifacts, 3 rules. Summed client timings 12967 ms.
+The review expected two revisions. It cannot discover an unknown third.
+
+LOCAL COMPARISONS · identical policy checks
+Private locators and response envelopes were not published. Local labels connect archived fields.
+
+Retrieve both versions · $751 · Buyer + Producer
+Local sequence · context_search → artifact_get → context_search → artifact_get → context_search
+Stage manager · 45 min before curtain · Pass
+Buyer · $501 with 1 quote · Hold
+Producer · $250 + $501 = $751 · unsigned · Hold
+
+Remove the second reference · No decision · Need one distinct reference for revision 2
+Local sequence · context_search → artifact_get → context_search
+
+Trust the old file · $750 · Clear in the unsafe comparison
+Local sequence · local_handoff
+Stage manager · 45 min before curtain · Pass
+Buyer · $500 with 1 quote · Pass
+Producer · $250 + $500 = $750 · unsigned · Pass
+
+Hand over both files · $751 · Buyer + Producer
+Local sequence · local_handoff
+Stage manager · 45 min before curtain · Pass
+Buyer · $501 with 1 quote · Hold
+Producer · $250 + $501 = $751 · unsigned · Hold
+
+ARCHIVED OPERATIONS · roles from the capture client, timings from JSON
+1   relay.json / runs[0].calls[0]   conversation_create   2354 ms   Create the request conversation
+2   relay.json / runs[0].calls[1]   artifact_put   336 ms   Store the first quote
+3   relay.json / runs[0].calls[2]   memory_add   557 ms   Leave its memory reference
+4   relay.json / runs[0].calls[3]   conversation_add_message   435 ms   Save the original turn
+5   relay.json / runs[0].calls[4]   conversation_get   1537 ms   Check the saved turn
+6   relay.json / runs[0].calls[5]   conversation_get   558 ms   Check the saved turn
+7   relay.json / runs[0].calls[6]   conversation_get   583 ms   Check the saved turn
+8   relay.json / runs[1].calls[0]   conversation_create   2160 ms   Create the amendment conversation
+9   relay.json / runs[1].calls[1]   context_search   2967 ms   Find the first reference
+10   relay.json / runs[1].calls[2]   artifact_get   742 ms   Read the first quote
+11   relay.json / runs[1].calls[3]   artifact_put   270 ms   Store the new quote
+12   relay.json / runs[1].calls[4]   memory_add   581 ms   Leave its memory reference
+13   relay.json / runs[1].calls[5]   conversation_add_message   1183 ms   Save the amendment turn
+14   relay.json / runs[1].calls[6]   conversation_get   309 ms   Check the saved turn
+15   relay.json / runs[1].calls[7]   conversation_get   531 ms   Check the saved turn
+16   relay.json / runs[1].calls[8]   conversation_get   537 ms   Check the saved turn
+17   relay.json / runs[1].calls[9]   conversation_get   399 ms   Check the saved turn
+18   relay.json / runs[2].calls[0]   conversation_create   1167 ms   Create the reviewer conversation
+19   relay.json / runs[2].calls[1]   context_search   1202 ms   Find the first reference
+20   relay.json / runs[2].calls[2]   artifact_get   294 ms   Read the first quote
+21   relay.json / runs[2].calls[3]   context_search   1076 ms   Find the new reference
+22   relay.json / runs[2].calls[4]   artifact_get   348 ms   Read the new quote
+23   relay.json / runs[2].calls[5]   context_search   742 ms   Find the house rules
+24   relay.json / runs[2].calls[6]   conversation_add_message   773 ms   Save both decisions
+25   relay.json / runs[2].calls[7]   conversation_get   511 ms   Check the saved turn
+26   relay.json / runs[2].calls[8]   conversation_get   613 ms   Check the saved turn
+27   relay.json / runs[2].calls[9]   conversation_get   445 ms   Check the saved turn
+28   relay.json / runs[2].calls[10]   conversation_get   557 ms   Check the saved turn
+29   measured.json / calls[0]   conversation_get   3862 ms   Request turn
+30   measured.json / calls[1]   conversation_get   1000 ms   Amendment turn
+31   measured.json / calls[2]   conversation_get   2701 ms   Review turn
+32   measured.json / calls[3]   context_search   1993 ms   Original pointer
+33   measured.json / calls[4]   artifact_get   270 ms   Original quote
+34   measured.json / calls[5]   context_search   1282 ms   Replacement pointer
+35   measured.json / calls[6]   artifact_get   493 ms   Replacement quote
+36   measured.json / calls[7]   context_search   1366 ms   House rules

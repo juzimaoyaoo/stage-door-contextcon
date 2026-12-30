@@ -1,0 +1,777 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Stage Door · The next order</title>
+<style>
+:root{--ink:#152f2d;--mid:#405f5d;--teal:#125e50;--dark:#153e38;--paper:#fffdf7;--cream:#f4f0e6;--line:#cccfc1;--gold:#ffd282;--warn:#a43920;--green:#dceee1}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+[hidden]{display:none!important}main{margin:auto;width:min(1160px,93%);padding-bottom:24px}
+header,.row,footer,.toolbar,.chooser{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding:15px 0;margin-bottom:19px}
+.logo{font:700 24px/1 Georgia,serif;letter-spacing:-1px}.logo i,.rust{font-style:normal;color:var(--warn)}a{font-weight:650;color:var(--teal);text-underline-offset:4px}
+.toolbar{justify-content:flex-start;gap:8px}.chooser{gap:12px;margin-top:14px}
+button,input,textarea,select{border:1px solid #93a49b;color:var(--ink);background:white;border-radius:5px;font:inherit;max-width:100%;min-width:0}
+button,input,select{padding:10px 12px;min-height:44px}button{font-size:14px;font-weight:660;cursor:pointer;text-align:left}
+button:hover:enabled{box-shadow:0 0 0 2px var(--teal)}button:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}button.plain{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+input,textarea,select{width:100%}input{font:600 16px/1.1 Menlo,monospace;text-transform:uppercase}
+textarea{font:14px/1.5 Menlo,monospace;padding:10px;min-height:92px}
+:focus-visible{outline:3px solid #cb6219;outline-offset:3px}
+h1:focus,h2:focus,h3:focus{outline:0}
+h1,h2,h3,p{margin:0}h1,h2,.title{font:400 clamp(30px,4.2vw,51px)/1.03 Georgia,serif;letter-spacing:-.035em;margin:6px 0 11px;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;line-height:1.25;margin:8px 0}
+p{max-width:68ch}.caption,footer{font-size:14px;color:var(--mid)}.caption{margin-top:6px}
+.eyebrow,small{font:700 12px/1.4 Menlo,Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+#alert{padding:12px 14px;border-left:4px solid var(--warn);background:#ffe2d4;color:#7b260f;margin-bottom:14px;font-weight:600;overflow-wrap:anywhere}
+#alert:empty,#message:empty,#errRows:empty{display:none}
+#message{background:var(--green);padding:10px 14px;margin:12px 0}
+.intro,.order{background:var(--dark);color:var(--paper);border-radius:10px;padding:clamp(19px,3.5vw,34px);display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:24px}
+.intro .eyebrow,.order .eyebrow{color:var(--gold)}
+.intro p,.order p{color:#ecf1e1;max-width:55ch}.intro button{background:var(--gold);border:0;margin:0 0 9px;font-size:16px;padding:13px 17px}.intro .caption{font-size:14px;margin:0}
+#seed{border-left:1px solid #5a7b6a;padding-left:30px}
+.grid{display:grid;grid-template-columns:.89fr 1.11fr;gap:16px;margin:16px 0;align-items:start}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:clamp(14px,2vw,22px);min-width:0}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--mid);font-weight:620;min-width:0}
+.grid label input,.grid label select{font-size:16px}.tick{display:flex;flex-direction:row;align-items:flex-start;font-weight:500;color:var(--ink);gap:10px;margin:12px 0}
+.tick input{width:20px;height:20px;min-height:20px;flex-shrink:0;accent-color:var(--teal);margin:1px 0}
+.tiny{font:600 13px/1.3 Menlo,monospace}
+#rows>div{display:grid;grid-template-columns:1fr 1.15fr 1.1fr .85fr 36px;gap:6px;align-items:end;margin:12px 0}
+#rows input{padding:9px 7px;font:600 14px Menlo,monospace}
+#rows button{padding:8px;text-align:center;color:var(--warn);font-size:18px}
+#rows:empty{margin:18px 0;padding:22px;border:1px dashed #9cad9c;border-radius:6px}
+#rows:empty::after{content:'No receipts yet. Add earlier bills or confirm an empty opening ledger.';color:var(--mid);font-size:14px}
+details{border-top:1px solid var(--line);padding-top:13px;margin:16px 0 0}summary{cursor:pointer;font-weight:650;color:var(--teal)}
+details p,details .toolbar{margin:8px 0}#importRows button{margin-top:6px}
+#seal{padding:12px 17px}
+#bookActions{margin:14px 0}
+.order{grid-template-columns:1fr auto;gap:20px}.order h1{overflow-wrap:anywhere;font-size:clamp(28px,4vw,44px)}
+.order button{background:var(--gold);border:none}
+#loss{background:var(--paper);border:1px solid var(--line);padding:17px;margin:15px 0;border-radius:9px}
+.beforeafter{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.metric{padding:17px 20px;border-radius:8px;background:#e8e5db;overflow-wrap:anywhere}
+.metric.new{background:var(--green);border-left:5px solid var(--teal)}
+.metric.new[data-hold=true]{background:#ffe2d1;border-left-color:var(--warn)}
+.metric .large{font:400 clamp(27px,4vw,42px)/1.18 Georgia,serif;letter-spacing:-.02em;margin:8px 0}
+.metric strong{display:block;margin:6px 0}.metric button{margin:14px 0 5px}
+#desk .grid{grid-template-columns:1fr 1.08fr}
+.check{border-top:1px solid var(--line);padding:12px 0}.check b{font-size:16px}
+.check p{font-size:14px;color:var(--mid)}
+.check button{margin:8px 0 0}
+.pass{color:var(--teal)}.hold{color:var(--warn)}.post{width:100%;text-align:center}
+#revise label{width:150px}.end{align-items:end}
+.ledger{margin:8px 0}.ledger article{display:grid;grid-template-columns:1fr auto;gap:5px 12px;border-top:1px solid var(--line);padding:11px 0;overflow-wrap:anywhere}
+.ledger small{font-size:11px;letter-spacing:.4px;grid-column:1/-1;color:var(--mid)}
+.ledger .included small,.ledger .included strong{color:var(--teal)}
+#entryCount{font-size:12px}
+#proof,#trail{margin:12px 0}#trail article{display:grid;grid-template-columns:minmax(100px,180px) auto;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+#trail .tiny{color:var(--teal)}#trail article:last-child{font-weight:680}
+#upload{margin:0;padding:8px}footer{margin-top:22px;border-top:1px solid #bec5b9;padding-top:13px}
+#final{background:var(--green);padding:13px;border-radius:6px;font-weight:620}
+@media(max-width:850px){.grid,#desk .grid,.intro,.order{grid-template-columns:1fr}.intro,.order{gap:14px}.intro #seed{padding:12px 0 0;border-left:0;border-top:1px solid #748d7f}.grid{gap:12px}#form .grid>.paper:nth-child(2){grid-row:2}.order>div:nth-child(2){justify-self:start}.eyebrow{letter-spacing:.6px}}
+@media(max-width:600px){main{width:92%}header .eyebrow{display:none}.beforeafter{grid-template-columns:1fr}.grid .paper{padding:14px}.metric{padding:14px}#rows>div{grid-template-columns:1fr 1fr 36px;border-top:1px solid var(--line);padding:9px 0;gap:8px}#rows input{font-size:16px}#rows button{grid-column:3;grid-row:2}#rows label:nth-child(3){grid-column:1}#rows label:nth-child(4){grid-column:2}#trail article{grid-template-columns:1fr;gap:5px}.order h1{font-size:27px}.cells{gap:9px}}
+@media(max-width:360px){.cells{grid-template-columns:1fr}}
+</style>
+</head><body><main>
+<header><div class="toolbar"><span class="logo"><i aria-hidden="true">✳</i> Stage Door</span><small class="eyebrow">Rehearsal ledger</small></div><div class="toolbar"><button id="choose" disabled>Open a handoff ↑</button><input type="file" accept=".json,application/json" id="upload" hidden></div></header>
+<div role="alert" id="alert">Checking the archived rule set. JavaScript is required.</div>
+<div role="status" id="message"></div>
+<section id="form" hidden>
+ <div class="intro">
+  <div><span class="eyebrow" id="tag">A new rehearsal · Whole USD</span><h1 id="head" tabindex="-1">What did the last shift spend?</h1>
+   <p id="intro">Make up an order. Save it for the next shift or play both roles here. Discover which earlier bills change the decision.</p></div>
+  <div id="seed"><button id="sample">Try four recorded receipts →</button>
+   <p class="caption">Start with the earlier bills from SD-102. Change the new order to any price. All new work stays local.</p></div>
+  <div id="again" hidden><button id="cancel">← Back to the last order</button></div>
+ </div>
+ <div class="grid">
+  <section class="paper">
+   <small id="label">1 / Your new order</small>
+   <h2>Request</h2>
+   <p class="caption">Use made-up aliases. Never enter names or private records. Aliases use letters, numbers and hyphens, starting with a letter.</p>
+   <div class="cells">
+    <label>Receipt ID<input id="ticket" maxlength="16" autocomplete="off" placeholder="ACT-01"></label>
+    <label>Show code<input id="show" maxlength="16" autocomplete="off" placeholder="NIGHT04"></label>
+    <label>Vendor code<input id="vendor" maxlength="16" autocomplete="off" placeholder="VALE"></label>
+    <label>Purchase price ($)<input id="amount" maxlength="5" inputmode="numeric" autocomplete="off" placeholder="396"></label>
+    <label>Minutes before curtain<input id="minutes" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="35"></label>
+    <label>Independent quotes<select id="quotes"><option value="1">1 quote</option><option value="2">2 quotes</option></select></label>
+   </div>
+   <p class="caption">Each request begins unsigned. Earlier bills must be from this vendor and this show to count. Aliases match regardless of case.</p>
+  </section>
+  <section class="paper" id="opening">
+   <div class="row"><small>2 / Opening ledger</small><small id="entryCount"></small></div>
+   <h2>Earlier receipts</h2>
+   <p class="caption">One row per posted bill. Include other shows or vendors to test which receipts belong. Receipt IDs must be unique.</p>
+   <div id="rows"></div>
+   <div class="toolbar"><button id="add">+ Add receipt</button><button id="empty" class="plain">Clear rows</button></div>
+   <details id="importRows"><summary>Paste rows from a worksheet</summary>
+    <label>Receipt ID, show code, vendor code, amount<textarea id="bulk" maxlength="3200" placeholder="B1,NIGHT04,VALE,95&#10;B2,NIGHT04,VALE,70" autocomplete="off"></textarea></label>
+    <button id="apply">Replace rows with pasted list</button>
+    <p class="caption">Comma or tab separated, no headings. Maximum 24 rows.</p></details>
+  </section>
+  <section class="paper" id="carry" hidden><small>2 / Reused ledger</small><h2>Earlier receipts</h2>
+   <p>All earlier bills travel with this order. The new request gets a fresh ID and its own reviews.</p><div id="previous" class="ledger"></div>
+  </section>
+ </div>
+ <div class="paper"><label class="tick"><input type="checkbox" id="checked"><span>I checked that this fictional opening ledger is complete, including any earlier bills for this show and vendor.</span></label>
+  <div class="toolbar"><button class="primary" id="seal">Prepare the handoff →</button><span class="caption">No network or purchases. No changes to the Meko archive.</span></div>
+  <p class="hold" id="formWarning" role="status"></p>
+ </div>
+</section>
+<section id="desk" hidden>
+ <div class="order"><div><span class="eyebrow" id="where"></span><h1 id="name" tabindex="-1"></h1><p id="request"></p></div>
+ <div><button id="save">Save handoff ↓</button></div></div>
+ <p class="caption" id="handoff">To switch desks, open showbook.html in a fresh tab and load the saved JSON. Each file is a local simulation, without verified authorship.</p>
+ <section id="loss" hidden>
+  <small>Incoming desk · History missing</small><h2>Did anyone buy from this vendor?</h2>
+  <p>The new bill alone cannot answer that. Restore the opening ledger before recording any decision.</p>
+  <div class="toolbar" style="margin-top:14px"><button class="primary" id="recover">Restore prior receipts →</button></div>
+ </section>
+ <section id="analysis" hidden>
+  <div class="beforeafter">
+   <div class="metric"><small>Without history · What if</small><div class="large" id="fake"></div><strong id="alone"></strong><p class="caption">Assumes zero earlier spend. For comparison only.</p></div>
+   <div class="metric new" id="effect"><small>With history · Before remedies</small><div class="large" id="true"></div><strong id="actual"></strong><p id="impact"></p></div>
+  </div>
+  <div class="grid">
+   <section class="paper"><small>Matched by show and vendor</small><h2>Which bills count?</h2><p id="math"></p><div class="ledger" id="list"></div>
+    <p class="caption" id="scope"></p></section>
+   <section class="paper"><small>Working copy · All actions simulated</small><h2 id="state" tabindex="-1"></h2>
+    <div id="checks"></div>
+    <div id="revise">
+     <details id="edit"><summary>Did the price change?</summary><p>A revision retires the old signature and bids. The new price starts with one quote.</p>
+     <div class="toolbar end"><label>New price ($)<input id="price" inputmode="numeric" maxlength="5" autocomplete="off"></label><button id="change">Revise &amp; recheck</button></div>
+     <p role="alert" class="hold" id="badPrice"></p></details>
+    </div>
+    <div id="bookActions"></div>
+    <div id="finished" hidden><p id="final"></p><div class="toolbar" style="margin-top:12px"><button class="primary" id="next">Start the next order →</button></div></div>
+   </section>
+  </div>
+ </section>
+ <section class="paper"><div class="row"><h2>Decision history</h2><button id="audit">Save text audit ↓</button></div>
+  <div id="trail"></div><p class="caption">Save before closing the tab. Reloading clears this desk. The text audit is for reading. Only the JSON can reopen a case.</p>
+ </section>
+</section>
+<details id="pair"><summary>Try a saved handoff instead</summary>
+ <p>Use a fresh tab for this example. These two files belong to one fictional rehearsal, outside the Meko archive.</p>
+ <p><a href="./showbook-first.json" download>1 · First desk ↓</a> &nbsp; <a href="./showbook-next.json" download>2 · Next shift ↓</a> &nbsp; <a href="./showbook-audit.txt">Compare the audit</a></p>
+ <p>Open the first file with “Open a handoff” and restore its receipts. The first purchase reaches $750. Post it, open the second file and restore once more. One additional dollar brings the same vendor above the limit.</p>
+ </details>
+ <details id="proof">
+ <summary>Which parts actually came from Meko?</summary>
+ <p id="cite"></p>
+ <p>The optional opening ledger copies four fictional bills from the SD-102 client capture. The new order, comparisons, approvals and export are local. No model or Meko API runs here. A complete, consistently rewritten file could look genuine. Always check the latest source.</p>
+ <p><a href="./night.json">Recorded SD-102 data</a> &nbsp; <a href="./memory.html">Inspect the original example</a> &nbsp; <a href="./dock.html">Try a timed handoff</a></p>
+</details>
+<footer><span>Whole US dollars · Local rehearsal · 12 orders per book</span><span>Only share invented examples. No real approvals.</span></footer>
+</main><script id="input" type="application/json">{"simulation":true,"distinctConversations":true,"ticket":{"ticket":"SD-102","item":"Haze fluid","vendor":"Vale","show":"Night04","amount":310,"currency":"USD","minutes":70,"quotes":1,"sign":false},"ledger":{"manifest":{"show":"Night04","vendor":"Vale","closed":true,"ids":["R17","R18"]},"receipts":[{"id":"R17","amount":225,"show":"Night04","vendor":"Vale","currency":"USD","status":"posted"},{"id":"R18","amount":240,"show":"Night04","vendor":"Vale","currency":"USD","status":"posted"},{"id":"R19","amount":180,"show":"Night03","vendor":"Vale","currency":"USD","status":"posted"},{"id":"R20","amount":90,"show":"Night04","vendor":"Hatch","currency":"USD","status":"posted"}]},"policies":["STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total."],"recorded":{"ids":["R17","R18"],"prior":465,"ignored":2,"duplicates":0,"total":775,"result":"Sign off","trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"70 min before curtain","stop":false,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 0 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$310 with 1 quote","stop":false,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$465 + $310 = $775 · unsigned","stop":true,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}]},"close":[{"name":"conversation_create","ms":1434},{"name":"artifact_put","ms":288},{"name":"memory_add","ms":562},{"name":"conversation_add_message","ms":1832},{"name":"conversation_get","ms":519},{"name":"conversation_get","ms":437},{"name":"conversation_get","ms":532},{"name":"conversation_get","ms":574}],"review":[{"name":"conversation_create","ms":759},{"name":"context_search","ms":2206},{"name":"artifact_get","ms":320},{"name":"context_search","ms":1887},{"name":"conversation_add_message","ms":322},{"name":"conversation_get","ms":500},{"name":"conversation_get","ms":731},{"name":"conversation_get","ms":350},{"name":"conversation_get","ms":361}]}</script><script>(() => {
+  // site/house.mjs
+  var rules = [
+    "STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.",
+    "STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.",
+    "STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total."
+  ];
+  function checkedRules(hits) {
+    if (!Array.isArray(hits)) throw Error("No policy search results.");
+    const found = /* @__PURE__ */ new Set();
+    for (const line of hits) {
+      if (typeof line !== "string") throw Error("Unreadable policy evidence.");
+      if (!/^STAGE07-/i.test(line.trim())) continue;
+      if (!rules.includes(line)) throw Error("Policy conflict. Ask the producer to verify the active revision.");
+      found.add(line);
+    }
+    if (found.size !== rules.length) throw Error("Missing policy evidence. Hold for manual review.");
+    return [...found];
+  }
+  Object.freeze(rules);
+
+  // site/engine.mjs
+  var examples = [
+    ["Backdrop rental", "North", 520, 1, 70, 0, false, "Quotes"],
+    ["Haze fluid", "Vale", 310, 1, 70, 465, false, "Sign off"],
+    ["Chorus scarves", "Hatch", 500, 1, 30, 250, false, "Release"],
+    ["Ticket paper", "Type", 110, 1, 26, 0, false, "Delivery"],
+    ["Spare headset", "North", 590, 2, 42, 0, false, "Release"],
+    ["Light gels", "Vale", 380, 1, 30, 465, true, "Release"],
+    ["Rolling riser", "Lift", 745, 2, 16, 210, false, "Delivery"],
+    ["Music stands", "Loop", 501, 1, 30, 0, false, "Quotes"],
+    ["Wardrobe repair", "Hatch", 289, 1, 88, 500, false, "Sign off"],
+    ["Paint touch-up", "North", 40, 1, 39, 700, false, "Release"],
+    ["Flooring", "Lift", 612, 2, 31, 196, true, "Release"],
+    ["Seat numbers", "Type", 82, 1, 28, 110, false, "Delivery"]
+  ].map(([item, vendor, amount, quotes, minutes, prior, sign, expected], i) => ({ ticket: "SD-" + (101 + i), item, vendor, amount, quotes, minutes, prior, sign, expected }));
+  function decide(x, rules2) {
+    rules2 = checkedRules(rules2);
+    const rule = (name) => rules2.find((t) => t.startsWith("STAGE07-" + name + " |"));
+    const cut = (k2, p) => Number(rule(k2)?.match(p)?.[1]);
+    const cap = cut("CAP", /over \$(\d+)/), lead = cut("LEAD", /at least (\d+) minutes/), split = cut("SPLIT", /Above \$(\d+)/);
+    if (![cap, lead, split].every((v) => v > 0 && isFinite(v))) throw Error("Missing policy evidence. Hold for manual review.");
+    if (![x.amount, x.prior, x.minutes, x.quotes].every(Number.isSafeInteger) || !Number.isSafeInteger(x.amount + x.prior) || x.minutes < 0 || x.amount <= 0 || x.quotes <= 0 || x.prior < 0 || typeof x.sign !== "boolean") throw Error("Invalid ticket");
+    let trace = [];
+    function check(desk2, key, seen, stop, reason, next) {
+      trace.push({ desk: desk2, policy: rule(key), seen, stop, reason, next });
+    }
+    check("Stage manager", "LEAD", x.minutes + " min before curtain", x.minutes < lead, "The crew needs " + lead + " minutes to set up.", "Bring delivery forward by " + Math.max(0, lead - x.minutes) + " minutes.");
+    check("Buyer", "CAP", "$" + x.amount + " with " + x.quotes + " quote" + (x.quotes === 1 ? "" : "s"), x.amount > cap && x.quotes < 2, "Orders above $" + cap + " need two quotes.", "Collect one more independent quote.");
+    check("Producer", "SPLIT", "$" + x.prior + " + $" + x.amount + " = $" + (x.amount + x.prior) + (x.sign ? " · signed" : " · unsigned"), x.amount + x.prior > split && !x.sign, "Spending above $" + split + " per vendor for this show needs a producer signature.", "Get producer sign-off on the combined amount.");
+    const k = trace.findIndex((t) => t.stop);
+    return { result: k < 0 ? "Release" : ["Delivery", "Quotes", "Sign off"][k], trace };
+  }
+
+  // site/receipt.mjs
+  function reconstruct(manifest, rows, ticket, rules2) {
+    const seen = /* @__PURE__ */ new Map();
+    const valid = (s) => typeof s === "string" && s.length > 0 && s === s.trim();
+    if (manifest?.closed !== true || !valid(manifest.show) || !valid(manifest.vendor) || !Array.isArray(manifest.ids) || !manifest.ids.length || !manifest.ids.every(valid) || new Set(manifest.ids).size !== manifest.ids.length) throw Error("Unconfirmed shift close.");
+    if (!valid(ticket.ticket) || ticket.show !== manifest.show || ticket.vendor !== manifest.vendor || ticket.currency !== "USD" || "prior" in ticket) throw Error("Wrong shift, vendor, currency or prefilled prior");
+    let ignored = 0, duplicates = 0;
+    for (const row2 of rows) {
+      if (!valid(row2.id) || !valid(row2.show) || !valid(row2.vendor) || row2.id === ticket.ticket)
+        throw Error("Invalid receipt identity.");
+      if (row2.show !== ticket.show || row2.vendor !== ticket.vendor) {
+        if (manifest.ids.includes(row2.id)) throw Error("Receipt identity conflict. Check which show and vendor own " + row2.id + ".");
+        ignored++;
+        continue;
+      }
+      if (!manifest.ids.includes(row2.id) || row2.id === ticket.ticket || row2.currency !== "USD" || row2.status !== "posted" || !Number.isSafeInteger(row2.amount) || row2.amount <= 0)
+        throw Error("Unexpected or invalid receipt.");
+      if (seen.has(row2.id)) {
+        if (seen.get(row2.id) !== row2.amount) throw Error("Conflicting copies.");
+        duplicates++;
+      }
+      seen.set(row2.id, row2.amount);
+    }
+    if (seen.size !== manifest.ids.length) throw Error("Receipt missing. Hold for review.");
+    const prior = Array.from(seen.values()).reduce((x, y) => x + y, 0);
+    if (!Number.isSafeInteger(prior + ticket.amount)) throw Error("Total out of range");
+    const check = decide({ ...ticket, prior }, rules2);
+    return { ids: [...seen.keys()].sort(), prior, ignored, duplicates, total: prior + ticket.amount, ...check };
+  }
+
+  // site/trial.mjs
+  function verifyCapture(d) {
+    const { ticket: t, ledger: l, recorded: r } = d;
+    if (d.simulation !== true || d.distinctConversations !== true || t.ticket !== "SD-102" || t.item !== "Haze fluid" || t.amount !== 310 || t.sign !== false || t.quotes !== 1 || t.minutes !== 70 || t.vendor !== "Vale" || t.show !== "Night04") throw Error("Order mismatch");
+    if (![...d.close, ...d.review].every((c) => Number.isSafeInteger(c.ms) && c.ms >= 0)) throw Error("Unknown call timing");
+    for (const [calls, names] of [[d.close, ["conversation_create", "artifact_put", "memory_add", "conversation_add_message"]], [d.review, ["conversation_create", "context_search", "artifact_get", "context_search", "conversation_add_message"]]]) {
+      const template = [...names, ...Array(4).fill("conversation_get")];
+      if (!Array.isArray(calls) || template.length !== calls.length || template.some((name, i) => calls[i].name !== name)) throw Error("Incomplete call trace");
+    }
+    const expected = reconstruct(l.manifest, l.receipts, t, d.policies);
+    if (JSON.stringify(expected) !== JSON.stringify(r) || r.total !== 775 || r.result !== "Sign off" || r.ids.join(",") !== "R17,R18") throw Error("Recording mismatch");
+    const expectedRows = [["R17", "Vale", "Night04", 225], ["R18", "Vale", "Night04", 240], ["R19", "Vale", "Night03", 180], ["R20", "Hatch", "Night04", 90]];
+    if (!Array.isArray(l.receipts) || l.receipts.length !== 4 || !expectedRows.every(([id, vendor, show, amount]) => l.receipts.some((x) => x.id === id && x.vendor === vendor && x.show === show && x.amount === amount && x.currency === "USD" && x.status === "posted"))) throw Error("Receipt mismatch");
+  }
+
+  // site/book.mjs
+  var LIMIT = 131072;
+  var need = (x, m) => {
+    if (!x) throw Error(m || "The rehearsal file is inconsistent.");
+  };
+  var same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  var int = (x, min, max) => Number.isSafeInteger(x) && x >= min && x <= max;
+  var alias = (x) => typeof x === "string" && /^[A-Z][A-Z0-9-]{0,15}$/.test(x);
+  var sorted = (a) => [...a].sort((a2, b) => a2.id < b.id ? -1 : a2.id > b.id ? 1 : 0);
+  var arr = (a, n) => Array.isArray(a) && a.length === n;
+  var roles = (x) => x.trace.filter((t) => t.stop).map((t) => t.desk);
+  var route = (a) => a.length ? "Hold for " + a.join(" + ") : "Clear in rehearsal";
+  var rec = ([id, show, vendor, amount]) => ({ id, show, vendor, amount, currency: "USD", status: "posted" });
+  var row = (v) => [v.id, v.show, v.vendor, v.amount];
+  var orderId = (x) => x.show + " / " + x.vendor + " / " + x.ticket;
+  var format = "stage-door / local show book / 1";
+  var maxOps = 128;
+  var validateHeader = (r) => {
+    need(arr(r, 4) && r.slice(0, 3).every(alias), "Use three aliases of 1–16 letters, digits or hyphens. Start each with a letter.");
+    need(int(r[3], 1, 99999), "Use whole USD amounts from 1 to 99999.");
+  };
+  function archive(night) {
+    verifyCapture(night);
+    const calls = [...night.close, ...night.review];
+    need(same(calls.map((v) => v.ms), [1434, 288, 562, 1832, 519, 437, 532, 574, 759, 2206, 320, 1887, 322, 500, 731, 350, 361]), "Archived timing did not match.");
+    need(calls.length === 17 && calls[10].name === "artifact_get" && calls[10].ms === 320 && calls[11].name === "context_search" && calls[11].ms === 1887, "Archived readback mismatch.");
+    need(same(night.policies, rules) && night.recorded.total === 775 && night.recorded.prior === 465, "Recorded total mismatch.");
+    return {
+      rows: sorted(night.ledger.receipts).map((x) => [x.id, x.show.toUpperCase(), x.vendor.toUpperCase(), x.amount]),
+      earlier: night.recorded.prior,
+      ids: night.recorded.ids.slice(),
+      total: night.recorded.total
+    };
+  }
+  function parseRows(text) {
+    need(typeof text === "string" && text.length <= 3200, "Use at most 24 prior rows.");
+    const rows = text.split(/\r?\n/).map((t) => t.trim()).filter(Boolean);
+    need(rows.length <= 24, "Use up to 24 prior rows.");
+    return rows.map((line, n) => {
+      const fields = line.split(",").map((x) => x.trim());
+      need(fields.length === 4 && fields.slice(0, 3).every((v) => /^[A-Za-z][a-zA-Z0-9-]{0,15}$/.test(v)) && /^[1-9]\d{0,4}$/.test(fields[3]), "Check prior row " + (n + 1) + ". Use ID, show, vendor, whole USD.");
+      return [...fields.slice(0, 3).map((v) => v.toUpperCase()), Number(fields[3])];
+    });
+  }
+  function order(values) {
+    const [id, show, vendor, amount, minutes, quotes] = values.map((x) => x.trim());
+    need(values.length === 6 && [id, show, vendor].every((v) => /^[A-Za-z][a-zA-Z0-9-]{0,15}$/.test(v)), "Use short aliases starting with a letter. Do not enter names or contact details.");
+    need(/^[1-9]\d{0,4}$/.test(amount) && /^(0|[1-9]\d{0,3})$/.test(minutes) && Number(minutes) <= 1440 && /^[12]$/.test(quotes), "Enter whole dollars, 0 to 1440 minutes, and 1 or 2 quotes.");
+    return ["open", id.toUpperCase(), show.toUpperCase(), vendor.toUpperCase(), Number(amount), Number(minutes), Number(quotes)];
+  }
+  function totals(ticket, entries) {
+    const ids = entries.filter((r) => r.show === ticket.show && r.vendor === ticket.vendor).map((r) => r.id).sort();
+    const { prior, ...obj } = ticket;
+    if (ids.length) {
+      const capture = reconstruct({ ids, show: ticket.show, vendor: ticket.vendor, closed: true }, entries, obj, rules);
+      return { prior: capture.prior, ids: capture.ids };
+    }
+    return { prior: 0, ids: [] };
+  }
+  function memory(x, entries) {
+    const lost = roles(decide({ ...x, prior: 0, sign: false }, rules));
+    const { prior, ids } = totals(x, entries);
+    const full = roles(decide({ ...x, prior, sign: false }, rules));
+    const change = lost.length === full.length ? "same" : lost.length ? "missing" : "false";
+    return { lost, full, change, ids, prior };
+  }
+  function simulate(base, ops) {
+    need(Array.isArray(base) && base.length <= 24 && Array.isArray(ops) && ops.length > 0 && ops.length <= maxOps, "Invalid ledger or more than 128 steps.");
+    base.forEach(validateHeader);
+    const entries = sorted(base.map(rec)), initial = entries.map(row);
+    const ids = new Set(entries.map((r) => r.id));
+    need(ids.size === base.length, "Each prior receipt needs its own ID. Check duplicates.");
+    const log = [];
+    let x = null, restored = false, posted = false, revision = 0, compare2 = null, active = [], count = 0;
+    for (let i = 0; i < ops.length; i++) {
+      const cmd = ops[i];
+      need(Array.isArray(cmd) && typeof cmd[0] === "string", "Malformed step.");
+      const [kind] = cmd;
+      let story = "";
+      if (kind === "open") {
+        need((posted || !x) && arr(cmd, 7), "Finish the current order before starting another.");
+        validateHeader(cmd.slice(1, 5));
+        const [, ticket, show, vendor, amount, minutes, quotes] = cmd;
+        need(int(minutes, 0, 1440) && int(quotes, 1, 2), "Invalid lead time or quote count.");
+        need(!ids.has(ticket), "This receipt ID already belongs to a posted order.");
+        need(++count <= 12, "This rehearsal has room for 12 new orders.");
+        revision = 1;
+        restored = false;
+        posted = false;
+        compare2 = null;
+        active = [];
+        x = { ticket, show, vendor, amount, minutes, quotes, sign: false, currency: "USD" };
+        story = "Intake · " + orderId(x) + " · $" + amount + " · " + minutes + " min · " + quotes + " quote" + (quotes === 1 ? "" : "s") + ". History pending.";
+      } else {
+        need(x && !posted, "No open order.");
+        if (kind === "read") {
+          need(!restored && arr(cmd, 1), "History already restored.");
+          restored = true;
+          compare2 = memory(x, entries);
+          x.prior = compare2.prior;
+          story = "Restore · " + (compare2.ids.join(" + ") || "No matching receipts") + " · $" + x.prior + " earlier + $" + x.amount + " now = $" + (x.prior + x.amount) + ". Without history · " + route(compare2.lost) + ". With history ·";
+        } else {
+          need(restored, "Restore the prior shift before acting.");
+          if (kind === "revise") {
+            need(arr(cmd, 2) && int(cmd[1], 1, 99999) && cmd[1] !== x.amount, "Enter a different whole amount from 1 to 99999.");
+            need(revision < 5, "Five prices are allowed for this order.");
+            story = "Revise · $" + x.amount + " → $" + cmd[1] + " · total $" + (x.prior + cmd[1]) + ". Earlier bid and signature no longer apply.";
+            x.amount = cmd[1];
+            x.sign = false;
+            x.quotes = 1;
+            revision++;
+            compare2 = memory(x, entries);
+          } else {
+            need(arr(cmd, 1), "Invalid action details.");
+            if (kind === "post") {
+              need(!active.length && !ids.has(x.ticket), "Unresolved checks or duplicate receipt.");
+              entries.push(rec([x.ticket, x.show, x.vendor, x.amount]));
+              ids.add(x.ticket);
+              posted = true;
+              story = "Post · add $" + x.amount + " once to " + x.show + " / " + x.vendor + ".";
+            } else if (kind === "setup" && active.includes("Stage manager")) {
+              story = "Stage manager · " + x.minutes + " → 30 minutes before curtain.";
+              x.minutes = 30;
+            } else if (kind === "bid" && active.includes("Buyer")) {
+              story = "Buyer · second independent quote for $" + x.amount + " on version " + revision + ".";
+              x.quotes = 2;
+            } else if (kind === "approve" && active.includes("Producer")) {
+              story = "Producer · simulated signature for $" + (x.prior + x.amount) + " on version " + revision + ".";
+              x.sign = true;
+            } else throw Error("Not a pending check at this revision.");
+          }
+        }
+      }
+      active = restored ? roles(decide(x, rules)) : [];
+      if (restored && !posted) story += " " + route(active) + ".";
+      log.push([x.ticket, revision, story]);
+    }
+    const ledger = sorted(entries).map(row);
+    const state = { format, simulation: true, units: "USD", rules: [...rules], initial, steps: ops.map((a) => [...a]), log, ledger };
+    const comparison = compare2 && { ...compare2, full: [...compare2.full], lost: [...compare2.lost], ids: [...compare2.ids] };
+    const result = {
+      state,
+      x,
+      restored,
+      posted,
+      revision,
+      active,
+      count,
+      compare: comparison,
+      remaining: maxOps - ops.length,
+      trace: restored ? decide(x, rules).trace : [],
+      status: posted ? "Posted in rehearsal" : restored ? route(active) : "History pending"
+    };
+    const reserve = posted ? 0 : restored ? active.length + 1 : 5;
+    need(result.remaining >= reserve, "This file is full. Finish the existing order.");
+    return freeze(result);
+  }
+  function freeze(obj) {
+    for (const x of Object.values(obj)) if (x && typeof x === "object" && !Object.isFrozen(x)) freeze(x);
+    return Object.freeze(obj);
+  }
+  function create(initial, cmd) {
+    return simulate(initial, [cmd]);
+  }
+  function step(book, cmd) {
+    return simulate(book.state.initial, [...book.state.steps, cmd]);
+  }
+  var encode = (b) => JSON.stringify(b.state, null, 2) + "\n";
+  function load(text) {
+    need(typeof text === "string" && text.length <= LIMIT, "Choose a Stage Door show book under 128 KiB.");
+    let d;
+    try {
+      d = JSON.parse(text);
+    } catch {
+      throw Error("Cannot read this file. Use the original rehearsal JSON.");
+    }
+    need(d && d.format === format && d.simulation === true && d.units === "USD", "Unknown rehearsal format.");
+    const b = simulate(d.initial, d.steps);
+    need(text.replace(/\r\n/g, "\n") === encode(b), "This file differs from its replay. Use an intact export.");
+    return b;
+  }
+  function compare(a, b) {
+    if (!a) return "first";
+    const x = a.state, y = b.state;
+    if (!same(x.initial, y.initial) || !same(x.steps[0], y.steps[0])) {
+      const opened = new Set(x.steps.filter((v) => v[0] === "open").map((v) => v[1]));
+      return y.steps.some((v) => v[0] === "open" && opened.has(v[1])) ? "fork" : "other";
+    }
+    const n = Math.min(x.steps.length, y.steps.length);
+    if (!same(x.steps.slice(0, n), y.steps.slice(0, n))) return "fork";
+    return x.steps.length === y.steps.length ? "same" : x.steps.length > y.steps.length ? "older" : "extend";
+  }
+  function explain(book) {
+    const b = book.state;
+    return [
+      "STAGE DOOR   /   LOCAL SHOW BOOK   /   USD",
+      "Fictional inputs. Unverified history. No provider calls, purchases or real signatures.",
+      "A missing receipt cannot be detected if the author never entered it. Only replay the complete latest file.",
+      "",
+      "OPENING RECEIPTS",
+      ...b.initial.map((r) => r.join(" · ")),
+      "",
+      "REHEARSAL",
+      ...b.log.map(([id, revision, text], i) => i + 1 + ". " + id + " v" + revision + " / " + text),
+      "",
+      "CURRENT ORDER · " + orderId(book.x),
+      "State · " + book.status,
+      ...book.restored ? [
+        "Before this order · $" + book.x.prior,
+        "Current price · $" + book.x.amount,
+        "Total · $" + (book.x.amount + book.x.prior),
+        ...book.trace.map((t) => t.desk + " · " + t.seen + " · " + (t.stop ? "Hold" : "Clear") + " · " + t.policy)
+      ] : ["No decision. Recover previous receipts first."],
+      "",
+      "CLOSING RECEIPTS",
+      ...b.ledger.map((r) => r.join(" · ")),
+      "",
+      "REFERENCE RULES",
+      ...rules
+    ].join("\n") + "\n";
+  }
+
+  // viewer/showbook.mjs
+  var $ = (id) => document.getElementById(id);
+  var put = (id, text) => $(id).textContent = text;
+  var hidden = (id, value) => $(id).hidden = !!value;
+  var add = (el, type, text, cls) => {
+    const next = document.createElement(type);
+    if (text) next.textContent = text;
+    if (cls) next.className = cls;
+    el.append(next);
+    return next;
+  };
+  function desk(archive2) {
+    const controls = ["ticket", "show", "vendor", "amount", "minutes", "quotes"];
+    let b = null, fields = [], frozen = false, busy = false, version = 0, paused = false;
+    const warn = (msg) => put("alert", msg);
+    const blocked = () => frozen || busy || paused;
+    const reminder = () => {
+      $("checked").checked = false;
+      put("formWarning", "");
+      put("entryCount", fields.length + " / 24");
+      $("add").disabled = fields.length >= 24;
+    };
+    function row2(values = ["", $("show").value, $("vendor").value, ""]) {
+      if (blocked() || b || fields.length >= 24) return;
+      const wrap = add($("rows"), "div");
+      const inputs = ["Receipt", "Show", "Vendor", "USD"].map((name, i) => {
+        const el = add(add(wrap, "label", name), "input");
+        el.autocomplete = "off";
+        el.maxLength = i === 3 ? 5 : 16;
+        el.spellcheck = false;
+        el.value = String(values[i]);
+        el.oninput = reminder;
+        if (i === 3) el.inputMode = "numeric";
+        return el;
+      });
+      fields.push(inputs);
+      const btn = add(wrap, "button", "×");
+      btn.setAttribute("aria-label", "Remove this receipt");
+      btn.onclick = () => {
+        if (blocked() || b) return;
+        fields = fields.filter((one) => one !== inputs);
+        wrap.remove();
+        reminder();
+      };
+      reminder();
+    }
+    function replace(rows) {
+      fields = [];
+      $("rows").replaceChildren();
+      rows.forEach(row2);
+      reminder();
+    }
+    function request(values) {
+      controls.forEach((id, i) => $(id).value = values[i]);
+      reminder();
+    }
+    function show(view) {
+      hidden("form", view !== "form");
+      hidden("desk", view !== "desk");
+      $("choose").disabled = blocked() || !!b && view === "form";
+    }
+    function focus(id) {
+      $(id).focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+    function message(text) {
+      warn("");
+      put("message", text);
+    }
+    function guard(action, session = b) {
+      return () => {
+        if (blocked() || session !== b || b && $("desk").hidden) return;
+        try {
+          action();
+        } catch (e) {
+          warn(e.message);
+        }
+      };
+    }
+    function advance(cmd, info = "", top = false) {
+      b = b ? step(b, cmd) : create(initial(), cmd);
+      render(info, top);
+    }
+    const initial = () => fields.map((inputs) => order([...inputs.map((el) => el.value), "0", "1"]).slice(1, 5));
+    const names = (text, yes) => text.length ? "Hold for " + text.join(" + ") : yes ? "Clear in rehearsal" : "Would clear";
+    function ledger(id, rows, x) {
+      const host = $(id);
+      host.replaceChildren();
+      for (const [ticket, show2, vendor, amount] of rows) {
+        const hit = x && x.show === show2 && x.vendor === vendor;
+        const line = add(host, "article", "", hit ? "included" : "");
+        add(line, "b", ticket + " · " + show2 + " / " + vendor);
+        add(line, "strong", "$" + amount);
+        if (x) add(line, "small", hit ? "Counted once" : x.show !== show2 ? "Excluded · different show" : "Excluded · another vendor");
+      }
+      if (!rows.length) add(host, "div", "Opening list confirmed empty.", "caption");
+    }
+    function save(text, type, ext) {
+      const a = document.createElement("a");
+      const url = URL.createObjectURL(new Blob([text], { type }));
+      a.href = url;
+      a.download = "Rehearsal-" + b.x.ticket + "-step-" + b.state.steps.length + "." + ext;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2e3);
+    }
+    function render(info = "", top = false) {
+      show("desk");
+      message(info);
+      const { x, state, posted, restored, active, trace, revision, count } = b;
+      const total = x.amount + x.prior;
+      put("where", "Order " + count + " of 12 · Version " + revision + " / " + x.ticket);
+      put("name", x.show + " · " + x.vendor + " · $" + x.amount);
+      put("request", x.minutes + " minutes before curtain · " + x.quotes + " quote" + (x.quotes > 1 ? "s" : "") + " · " + (x.sign ? "Simulated sign-off recorded" : "Unsigned"));
+      hidden("analysis", !restored);
+      hidden("loss", restored);
+      $("save").onclick = guard(() => save(encode(b), "application/json", "json"));
+      $("audit").onclick = guard(() => save(explain(b), "text/plain;charset=utf-8", "txt"));
+      $("recover").onclick = guard(() => {
+        if (!restored) advance(["read"], "Earlier bills restored. Check both columns before taking action.", true);
+      });
+      $("trail").replaceChildren();
+      state.log.forEach(([id, n, text], i) => {
+        const line = add($("trail"), "article");
+        add(line, "span", i + 1 + ". " + id + " v" + n, "tiny");
+        add(line, "span", text);
+      });
+      if (restored) {
+        const { lost, full, ids, change } = b.compare;
+        put("fake", "$" + x.amount);
+        put("alone", names(lost, false));
+        put("true", "$" + total);
+        put("actual", names(full, true));
+        $("effect").setAttribute("data-hold", String(full.length > 0));
+        put("impact", change === "same" ? "The same desks would be involved." : change === "false" ? "Without the earlier bills this would have cleared too soon." : "The order would still wait, but the producer would be left out.");
+        put("math", "$" + x.prior + " earlier + $" + x.amount + " now = $" + total + " for " + x.vendor + " on " + x.show + ".");
+        const prior = state.ledger.filter((r) => r[0] !== x.ticket);
+        ledger("list", prior, x);
+        put("scope", ids.length + " of " + prior.length + " earlier receipts counted. " + (posted ? "This posted order enters the next review once." : "This order has not been posted."));
+        put("state", b.status);
+        $("checks").replaceChildren();
+        const fixes = [["setup", "Move delivery to 30 min"], ["bid", "Record second quote"], ["approve", "Simulate sign-off on $" + total]];
+        trace.forEach((v, i) => {
+          const part = add($("checks"), "article", "", "check");
+          add(part, "b", v.desk + " · " + (v.stop ? "Hold" : "Clear"), v.stop ? "hold" : "pass");
+          add(part, "p", v.seen);
+          add(part, "p", ["Delivery must be at least 30 minutes early.", "Above $500, two independent quotes are required.", "Above $750 across this show and vendor, the producer signs."][i]);
+          if (v.stop) {
+            const [cmd, label] = fixes[i];
+            add(part, "button", label).onclick = guard(() => advance([cmd]));
+          }
+        });
+        hidden("revise", posted || revision >= 5 || b.remaining < 6);
+        $("edit").open = false;
+        $("price").value = "";
+        put("badPrice", "");
+        $("change").onclick = guard(() => {
+          const s = $("price").value;
+          if (!/^[1-9]\d{0,4}$/.test(s) || Number(s) === x.amount) {
+            put("badPrice", "Choose a different amount, 1 to 99999.");
+            return;
+          }
+          advance(["revise", Number(s)], "New price. Check any outstanding reviews again.");
+        });
+        $("bookActions").replaceChildren();
+        if (!posted && !active.length) {
+          add($("bookActions"), "button", "Post this rehearsal receipt →", "primary post").onclick = guard(() => advance(["post"], "Recorded locally. Only the posted price carries forward.", true));
+        }
+        hidden("finished", !posted);
+        if (posted) {
+          const more = count < 12 && b.remaining >= 6;
+          put("final", x.ticket + " is now in this local book. " + (more ? "Start a fresh order to use its history." : "This book is complete. Download your files."));
+          hidden("next", !more);
+          $("next").onclick = guard(() => {
+            if (!more || $("desk").hidden) return;
+            show("form");
+            message("The next draft is not in the saved file until you prepare the handoff.");
+            hidden("seed", true);
+            hidden("again", false);
+            hidden("opening", true);
+            hidden("carry", false);
+            put("tag", "Order " + (count + 1) + " of 12");
+            put("head", "What does the next shift need?");
+            put("intro", "A fresh request, with every earlier receipt. Change the show or vendor to test what travels with the order.");
+            ledger("previous", b.state.ledger);
+            request(["", x.show, x.vendor, "", "35", "1"]);
+            focus("head");
+          });
+        }
+      }
+      if (top) focus("name");
+    }
+    function update() {
+      if (blocked() || $("form").hidden) return;
+      try {
+        if (!$("checked").checked) throw Error("Check the opening ledger first, even if it is empty.");
+        const cmd = order(controls.map((k) => $(k).value));
+        advance(cmd, "Ready for handoff. Save the file or take over in this tab.", true);
+      } catch (e) {
+        put("formWarning", e.message);
+      }
+    }
+    $("seal").onclick = update;
+    $("cancel").onclick = () => {
+      if (!blocked() && b && b.posted) render("Returned to the saved order.", true);
+    };
+    $("sample").onclick = guard(() => {
+      request(["LIGHT-01", "NIGHT04", "VALE", "396", "35", "1"]);
+      replace(archive2.rows);
+      message("Four copied receipts and a new fictional request. Edit any field, check the opening list, then prepare the handoff below.");
+      focus("head");
+    });
+    controls.forEach((k) => $(k).oninput = reminder);
+    $("add").onclick = guard(() => row2());
+    $("empty").onclick = guard(() => replace([]));
+    $("apply").onclick = guard(() => {
+      const rows = parseRows($("bulk").value.replaceAll("	", ","));
+      if (!rows.length) throw Error("Paste at least one receipt.");
+      replace(rows);
+      $("bulk").value = "";
+      $("importRows").open = false;
+      message("Earlier receipts inserted. Verify the opening list.");
+    });
+    $("choose").onclick = () => {
+      if (!busy && !frozen && !$("choose").disabled) $("upload").click();
+    };
+    $("upload").onchange = async () => {
+      const file = $("upload").files?.[0];
+      $("upload").value = "";
+      if (!file || busy || frozen || b && !$("form").hidden) return;
+      const serial = ++version;
+      busy = true;
+      $("choose").disabled = true;
+      hidden("desk", true);
+      hidden("form", true);
+      message("Replaying the saved book…");
+      try {
+        if (!Number.isSafeInteger(file.size) || file.size < 1 || file.size > LIMIT) throw Error("Open an intact JSON file under 128 KiB.");
+        const body = await file.text();
+        if (serial !== version) return;
+        const fresh = load(body), kind = compare(b, fresh);
+        if (kind === "fork") {
+          frozen = true;
+          throw Error("The two histories disagree. This tab is locked. Compare the source files separately and verify which version to use. No approvals were merged.");
+        }
+        if (kind === "other") throw Error("Different opening ledger or order. Use a new tab to keep both histories separate.");
+        if (kind === "older") throw Error("Older handoff ignored. The longer history remains open.");
+        b = fresh;
+        busy = false;
+        paused = false;
+        render(kind === "same" ? "Same file. No steps were repeated." : "Handoff restored from its original steps. Check the version before relying on it.", true);
+      } catch (error) {
+        if (serial !== version) return;
+        busy = false;
+        put("message", "");
+        if (frozen) {
+          hidden("desk", true);
+          hidden("form", true);
+          $("choose").disabled = true;
+        } else if (b && (paused || !error.message.startsWith("Older handoff") && !error.message.startsWith("Different opening ledger"))) {
+          paused = true;
+          hidden("desk", true);
+          hidden("form", true);
+          $("choose").disabled = false;
+          warn("Cannot verify this handoff. Actions paused. Reopen an intact copy of this desk or a direct continuation.");
+          return;
+        } else show(b ? "desk" : "form");
+        warn("File held. " + error.message);
+      }
+    };
+    put("cite", "In the archived SD-102 exercise, a second process recovered " + archive2.ids.join(" and ") + " for VALE on NIGHT04. Meko call 11 read the receipt file in 320 ms. Call 12 retrieved the policies in 1887 ms. Earlier spend was $" + archive2.earlier + ". These are recorded client timings.");
+    $("quotes").value = "1";
+    reminder();
+    show("form");
+    message("");
+  }
+  try {
+    desk(archive(JSON.parse($("input").textContent)));
+  } catch {
+    hiddenBoot();
+  }
+  function hiddenBoot() {
+    $("choose").disabled = true;
+    $("form").hidden = true;
+    $("desk").hidden = true;
+    put("alert", "The archived evidence failed its checks. Do not use this copy.");
+  }
+})();
+</script></body></html>

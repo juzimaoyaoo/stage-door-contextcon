@@ -1,0 +1,104 @@
+{
+  "format": "stage-door / local show book / 1",
+  "simulation": true,
+  "units": "USD",
+  "rules": [
+    "STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.",
+    "STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.",
+    "STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total."
+  ],
+  "initial": [
+    [
+      "A1",
+      "GALA",
+      "CUE",
+      240
+    ],
+    [
+      "B6",
+      "OTHER",
+      "CUE",
+      900
+    ],
+    [
+      "C7",
+      "GALA",
+      "INK",
+      250
+    ]
+  ],
+  "steps": [
+    [
+      "open",
+      "DECK",
+      "GALA",
+      "CUE",
+      510,
+      30,
+      2
+    ],
+    [
+      "read"
+    ],
+    [
+      "post"
+    ],
+    [
+      "open",
+      "SPIKE",
+      "GALA",
+      "CUE",
+      1,
+      30,
+      1
+    ]
+  ],
+  "log": [
+    [
+      "DECK",
+      1,
+      "Intake · GALA / CUE / DECK · $510 · 30 min · 2 quotes. History pending."
+    ],
+    [
+      "DECK",
+      1,
+      "Restore · A1 · $240 earlier + $510 now = $750. Without history · Clear in rehearsal. With history · Clear in rehearsal."
+    ],
+    [
+      "DECK",
+      1,
+      "Post · add $510 once to GALA / CUE."
+    ],
+    [
+      "SPIKE",
+      1,
+      "Intake · GALA / CUE / SPIKE · $1 · 30 min · 1 quote. History pending."
+    ]
+  ],
+  "ledger": [
+    [
+      "A1",
+      "GALA",
+      "CUE",
+      240
+    ],
+    [
+      "B6",
+      "OTHER",
+      "CUE",
+      900
+    ],
+    [
+      "C7",
+      "GALA",
+      "INK",
+      250
+    ],
+    [
+      "DECK",
+      "GALA",
+      "CUE",
+      510
+    ]
+  ]
+}

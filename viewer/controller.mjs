@@ -73,7 +73,7 @@ function mount(data){
  $('readReport').onclick=$('full').onclick=()=>download('StageDoor-recorded-audit.txt',report(book))
  $('print').onclick=()=>window.print()
 
- let current=base,locked=false,accepted=base,barrier=null
+ let current=base,locked=false,accepted=base,barrier=null,reading=false
  function branch(id,title,state,shared){
    const card=$(id)
    card.replaceChildren()
@@ -123,6 +123,7 @@ function mount(data){
    $('todo').textContent=failed?'Use a file that continues your steps, or start over.':state.missing?'Recover the current quote before acting.':state.clear?
      (state.version===2?'Try the $502 price change. Will the $751 signature still apply?':'The bid and signature both match revision 3.'):
      state.checks.filter(t=>t.stop).map(t=>t.next).join(' ')
+   if(state.document.freshReview&&!failed)$('todo').textContent+=' Recheck here. A saved file cannot supply these steps.'
    $('actions').replaceChildren()
    if(!failed)for(const action of state.options){
      const label={quote:'Add independent bid',approve:'Sign $'+state.total,revise:'Raise price to $502',lose:'Lose revision 2',recover:'Recover revision 2'}[action]
@@ -146,11 +147,20 @@ function mount(data){
  function offer(state,message){
    if(barrier)return
    const {kind,common}=relation(accepted,state)
-   if(kind==='older'||kind==='fork'){
+   // A forced recheck can have the same short prefix as the rejected
+   // handoff. Matching that prefix never proves that the work was redone.
+   const fresh=accepted.document.freshReview
+   if(fresh&&kind==='same')state=accepted
+   if(fresh&&kind==='extends'&&state.version===accepted.version){
+     draw(accepted,'Recheck still required. The file was not applied. Complete the remaining steps at this desk.')
+     return
+   }
+   const newPrice=fresh&&state.version>accepted.version
+   if(kind==='older'||kind==='fork'||newPrice){
      const why=kind==='older'?'Older checkpoint.':'Separate histories after '+common+(common===1?' shared step.':' shared steps.')
      const last=accepted.version,other=state.version
      const note=kind==='older'?' The file would undo local steps.':' Check the two histories with the other shift.'
-     barrier=kind!=='fork'?null:other>last?'revise':other===last&&state.missing&&!accepted.missing?'lose':null
+     barrier=kind!=='fork'&&!newPrice?null:other>last?'revise':other===last&&state.missing&&!accepted.missing?'lose':null
      draw(accepted,why+' This desk has revision '+last+'. The file has revision '+other+'.'+note+' No approvals were merged.'+(barrier?' Review the conflict before continuing.':' Resume this desk or start over for a separate exercise.'),true)
      compare(accepted,state,common)
      return
@@ -162,7 +172,8 @@ function mount(data){
    seq++
    const action=barrier
    barrier=null
-   draw(base.next(action),'A new review started. No approvals were carried over from either shift.')
+   const checkpoint={...base.next(action).document,freshReview:true}
+   draw(resume(relay,checkpoint),'A new review started. No approvals were carried over from either shift.')
    $('consequence').scrollIntoView?.({block:'nearest'})
    $('actions').firstElementChild?.focus({preventScroll:true})
  }
@@ -172,13 +183,13 @@ function mount(data){
    draw(base.next('quote').next('approve'))
    offer(base.next('revise'),'')
  }
- $('keep').onclick=()=>{if(barrier)return;seq++;draw(accepted,'Resumed the local steps. The other file was not applied.')}
- $('reset').onclick=()=>{seq++;barrier=null;draw(base)}
+ $('keep').onclick=()=>{if(barrier||reading)return;seq++;draw(accepted,'Resumed the local steps. The other file was not applied.')}
+ $('reset').onclick=()=>{seq++;barrier=null;reading=false;draw(base)}
  $('save').onclick=()=>{
    if(!locked)download('SD-113-rehearsal.json',JSON.stringify(current.document,null,2)+'\n','application/json')
  }
  $('example').onclick=()=>{
-   if(barrier)return
+   if(barrier||reading)return
    seq++
    const saved=base.next('quote').next('approve').document
    offer(resume(relay,JSON.parse(JSON.stringify(saved))),'Loaded two simulated steps. Raise the price to test the earlier approval.')
@@ -186,16 +197,23 @@ function mount(data){
  $('open').onclick=()=>$('upload').click()
  $('upload').onchange=async()=>{
    const file=$('upload').files[0]
-   if(!file||barrier)return
+   if(!file||barrier||reading)return
    $('upload').value=''
    const attempt=++seq
+   reading=true
    draw(base,'Checking the file…',true)
+   $('keep').hidden=$('fork').hidden=true
+   $('open').disabled=$('upload').disabled=$('example').disabled=true
    try{
      if(file.size>16000)throw Error()
      const state=resume(relay,JSON.parse(await file.text()))
-     if(attempt===seq)offer(state,'Replayed '+state.document.events.length+' steps. Continue this simulation.')
+     if(attempt!==seq)return
+     reading=false
+     offer(state,'Replayed '+state.document.events.length+' steps. Continue this simulation.')
    }catch{
-     if(attempt===seq)draw(base,'Invalid file. Choose a Stage Door checkpoint smaller than 16 KB.',true)
+     if(attempt!==seq)return
+     reading=false
+     draw(base,'Invalid file. Choose a Stage Door checkpoint smaller than 16 KB.',true)
    }
  }
  draw(base)

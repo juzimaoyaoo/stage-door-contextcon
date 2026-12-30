@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Stage Door · The loading dock</title>
+<style>
+:root{--ink:#1c3234;--ivory:#faf6ec;--red:#a83319;--teal:#136358;--green:#d2e8d8;--gold:#ffce7c;--rule:#c7c9bb}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f3efe5;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1110px,92%);margin:0 auto;padding:0 0 38px}
+header,.line,.actions,.meta,footer{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:2px solid var(--ink);margin-bottom:24px}
+.brand{font:700 23px Georgia,serif;letter-spacing:-.9px}.brand i{color:var(--red);font-style:normal;margin-right:5px}
+.label,small,.ticker{font:700 12px/1.45 Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:1.3px}
+small{letter-spacing:.6px}
+.meta{gap:12px}.live{color:var(--teal)}.live:before{content:"●  "}
+.ticker{font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:0;background:var(--ink);color:white;padding:4px 12px;border-radius:3px}
+.ticker[data-late=true]{background:var(--red)}
+h1,h2,h3,p{margin:0}h1,h2{font:400 clamp(32px,4.4vw,54px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:8px 0 14px;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin:9px 0 6px}
+p{max-width:66ch}
+a{color:var(--teal);text-underline-offset:4px;font-weight:650}
+button,input{font:inherit;color:inherit}
+button{background:#fffefa;font-weight:650;border:1px solid #899992;cursor:pointer;border-radius:6px;min-height:46px;padding:10px 16px}
+button:disabled{opacity:.54;cursor:default}
+button:hover:enabled{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+button[aria-pressed=true]{background:var(--green);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+button[aria-pressed=true]::before{content:"✓ "}.primary{color:white;background:var(--teal);border-color:var(--teal)}
+.primary:hover:enabled{background:#0a4c42}
+:focus-visible{outline:3px solid #c05c0d;outline-offset:3px}
+h1:focus,h2:focus,h3:focus{outline:0}
+input{width:155px;max-width:100%;padding:10px;background:#fffefa;min-height:46px;border:1px solid #768380;border-radius:4px;font:650 18px/1.25 Menlo,monospace}
+details{margin-top:18px;border-top:1px solid var(--rule);padding:14px 0 0}
+summary{font-weight:680;cursor:pointer;color:var(--teal)}
+details p{margin-top:9px}
+.hero{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;background:var(--ink);color:var(--ivory);border-radius:13px;overflow:hidden}
+.hero>div{padding:clamp(28px,4vw,55px)}
+.hero h1{font-size:clamp(44px,6vw,79px);margin:26px 0 20px}
+.hero .label{color:var(--gold)}.hero p{font-size:18px;line-height:1.52;color:#e2e9df}
+.hero button{background:var(--gold);color:#242f2c;border:0;font-size:17px;padding:15px 22px;margin:24px 0 10px}
+.hero small{display:block;color:#c3d7ca;font-size:11px}
+.hero svg{width:100%;height:auto;display:block}
+.actions{justify-content:flex-start;gap:10px;margin-top:16px}
+.muted,.help,footer{font-size:14px;color:#495e5b}
+.help{margin:7px 0 0}
+.warn{color:var(--red);font-weight:650}
+.banner{background:var(--ink);color:var(--ivory);padding:16px 19px;display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;border-radius:7px;margin:18px 0}
+.banner .label{color:var(--gold)}
+.banner strong{font-size:20px;line-height:1.25}
+.banner p{max-width:none;color:#e5ecdc}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:19px 0}
+.paper{border:1px solid var(--rule);background:var(--ivory);padding:18px;border-radius:7px}
+.card{border-top:4px solid #3e6d63}.card .big{display:block;font:400 30px/1.08 Georgia,serif;margin:10px 0}
+.card .muted{border-top:1px dashed var(--rule);padding-top:11px;margin-top:13px}
+.choice{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.choice button{flex:1 1 auto}
+#outgoing .choice button:last-child{background-color:#f4efe4}
+#outgoing .choice button[aria-pressed=true]{background:var(--green)}
+#transfer{max-width:710px;margin:6vh auto}
+#token{font:700 clamp(27px,5vw,40px) Menlo,monospace;display:block;letter-spacing:2px;color:var(--teal);margin:12px 0}
+.split{display:grid;grid-template-columns:1fr 1.13fr;gap:24px;align-items:start;margin:18px 0}
+#archive .note,.explain,.attempt{display:grid;grid-template-columns:100px 1fr;gap:9px;border-top:1px solid var(--rule);padding:10px 0}
+#archive .note{grid-template-columns:1fr;gap:3px;font-size:15px}
+#archive small,.accent{color:var(--teal)}
+#archive .note:first-child{border-top:0}
+#rules button{display:block;width:100%;text-align:left;margin:5px 0;font-weight:560;font-size:15px}
+#routes{display:grid;grid-template-columns:1fr 1fr}
+#routes button{font-size:15px;padding:8px}
+.question{display:block;font-weight:700;margin:14px 0 7px}
+.question:first-child{margin-top:0}
+#amount{width:130px}
+#results .split{grid-template-columns:1.3fr 1fr}
+.explain{grid-template-columns:98px 1fr;padding:13px 0}
+.explain strong{font-size:15px}
+.attempt{grid-template-columns:88px 1fr;font-size:14px;padding:7px 0;overflow-wrap:anywhere}
+#signed{margin:13px 0 0;padding:16px;background:#d9e9da;border-left:4px solid var(--teal)}
+#signed p{margin-top:6px}
+.trace{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:4px 16px;font:13px/1.4 Menlo,monospace;margin-top:11px}
+.trace div{padding:4px 0;border-bottom:1px solid #deddd2;overflow-wrap:anywhere}
+footer{margin-top:26px;border-top:1px solid var(--rule);padding-top:14px;font-size:13px}
+@media(max-width:790px){
+ .hero,.cards,.split,#results .split{grid-template-columns:1fr}.cards,.split{gap:9px}.hero svg{max-height:250px;max-width:360px;justify-self:center}.hero h1{margin:16px 0}.hero p{font-size:16px}.hero button{margin-top:16px}
+ .paper{padding:14px}.card .big{font-size:24px;margin:6px 0}.card .muted{margin-top:6px;padding-top:7px}
+ header{padding:12px 0;margin-bottom:16px}.brand{font-size:20px}.live{display:none}.banner{gap:7px}
+ .label{font-size:11px}.ticker{font-size:15px}.meta{gap:8px}html{scroll-padding-top:76px}
+ header{position:sticky;top:0;z-index:2;background:#f3efe5}
+}
+@media(max-width:410px){.meta .label{display:none}.choice button{font-size:14px;padding:8px 11px}.explain{grid-template-columns:1fr;gap:3px}}
+@media print{header,footer,.actions,button,details{display:none}.split,#results .split{display:block}.paper{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><div class="brand"><i aria-hidden="true">✳</i> Stage Door</div><div class="meta"><small class="live">Offline rehearsal</small><span class="label" id="phase">SD-107</span><span class="ticker" id="time" role="timer" hidden></span></div></header>
+<div id="guard" role="alert">Checking the recorded handoff. Enable JavaScript to rehearse.</div>
+<section id="intro" hidden>
+ <div class="hero">
+  <div><span class="label">SD-107 &nbsp; / &nbsp; The loading dock</span>
+   <h1>One truck.<br>Two shifts.</h1>
+   <p>A rolling platform is due before curtain. Flag what needs fixing, then take over after a radio update. Can you explain the final call in two minutes?</p>
+   <button id="start">Start the clock &nbsp; →</button><small>Play solo or pass the keyboard</small>
+  </div>
+  <svg viewBox="0 0 490 452" aria-hidden="true">
+    <defs><linearGradient id="stage" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#252d2e"/><stop offset="1" stop-color="#638379"/></linearGradient>
+    <pattern id="fold" width="19" height="25" patternUnits="userSpaceOnUse"><rect width="19" height="25" fill="#ab432d"/><path d="M0 0V25" stroke="#7e3027" stroke-width="8"/><path d="M13 0V25" stroke="#c96342" stroke-width="3"/></pattern></defs>
+    <path d="M26 370V139C26-7 450-7 450 139V370Z" fill="url(#stage)" stroke="#efc281" stroke-width="3"/>
+    <path d="M120 76L53 360H364L156 71Z M330 79L116 355H407L364 85Z" fill="#ffe1a6" opacity=".16"/>
+    <path d="M28 368V139Q25 76 116 49Q151 197 78 241L111 368Z M449 368V139Q449 76 360 49Q319 197 397 241L365 368Z" fill="url(#fold)"/>
+    <path d="M34 236L85 243M394 243L445 236" fill="none" stroke="#f5c17d" stroke-width="9"/>
+    <ellipse cx="243" cy="351" rx="189" ry="30" fill="#fed28b" opacity=".72"/>
+    <g stroke="#1c3234" stroke-width="6" stroke-linejoin="round">
+    <path d="M106 320V197H279V320H106Z" fill="#f5ecd7"/>
+    <path d="M279 229H349L390 279V320H279Z" fill="#eb9453"/>
+    <path d="M303 244H342L361 270H303Z" fill="#253f41"/>
+    <path d="M107 305H279M316 287H331" fill="none"/>
+    <path d="M381 292H397V312H381Z" fill="#ffdb6d"/>
+    <circle cx="162" cy="321" r="28" fill="#243939"/><circle cx="162" cy="321" r="12" fill="#e1e3d2"/>
+    <circle cx="335" cy="321" r="28" fill="#243939"/><circle cx="335" cy="321" r="12" fill="#e1e3d2"/>
+    </g>
+    <text x="192" y="256" font-family="Georgia,serif" font-weight="bold" font-size="37" text-anchor="middle" fill="#933621">LIFT</text>
+    <text x="192" y="279" font-family="monospace" letter-spacing="4" font-size="13" text-anchor="middle" fill="#233d3e">SD-107</text>
+    <path d="M25 383H452M62 394H415M99 405H377" fill="none" stroke="#f7cb80" stroke-width="2"/>
+  </svg>
+ </div>
+ <details id="join"><summary>Taking over from another device?</summary>
+  <p>Enter the outgoing desk’s short code. It carries their unverified note only. You will time the second shift separately.</p>
+  <div class="actions"><label for="code">Handoff code</label><input type="text" id="code" maxlength="25" autocomplete="off" spellcheck="false"><button id="load">Take over →</button></div>
+  <p role="alert" class="warn" id="invalid"></p>
+ </details>
+</section>
+<section id="outgoing" hidden>
+ <span class="label">01 &nbsp; / &nbsp; Original request · Lift</span>
+ <h2 id="aTitle" tabindex="-1">What needs fixing?</h2>
+ <p>The buyer wants a rolling platform. Read the three recorded turns and flag every desk that still has work to do.</p>
+ <div id="slips" class="cards"></div>
+ <div class="paper">
+ <strong>Who should the next shift follow up with?</strong>
+ <div class="choice" id="desks" role="group" aria-label="Flag all unresolved desks or release"></div>
+ <div class="actions"><button class="primary" id="pass" disabled>Lock note &amp; hand over →</button><span class="muted">Your note stays in this exercise.</span></div>
+ </div>
+</section>
+<section id="transfer" hidden>
+ <div class="paper">
+  <span class="label">Line interrupted &nbsp; / &nbsp; After call 7</span>
+  <h2 id="tTitle" tabindex="-1">The next shift is up.</h2>
+  <p>A radio update is waiting. Pass the keyboard or continue on your own. The clock keeps running.</p>
+  <div class="actions"><button class="primary" id="take">Take the next shift →</button></div>
+  <details id="portable"><summary>Pass a note to another device</summary>
+   <p>Open dock.html on the other device. Choose “Taking over” and enter this code.</p>
+   <output id="token"></output>
+   <p class="muted">Anyone can reproduce a note. It carries no authority, scores or time. No information is sent online.</p>
+  </details>
+ </div>
+</section>
+<section id="incoming" hidden>
+ <span class="label">02 &nbsp; / &nbsp; Resumed at call 8</span>
+ <h2 id="bTitle" tabindex="-1">Can the order go through?</h2>
+ <div class="banner"><span class="label">Recovered turn</span><strong id="radio"></strong><p id="origin"></p></div>
+ <div class="split">
+ <div>
+  <div class="paper"><span class="label">Outgoing note &nbsp; / &nbsp; Unverified</span>
+  <h3 id="note"></h3><p class="muted">The first shift wrote this before the radio update. Check their work against the record.</p>
+  <button class="primary" id="recover" style="margin-top:12px">Read the original 3 turns ↓</button>
+  <div id="archive" hidden></div></div>
+ </div>
+ <div class="paper">
+  <span class="question">1 &nbsp; Which desk has work left?</span>
+  <div class="choice" role="group" aria-label="Choose one action" id="routes"></div>
+  <label for="amount" class="question">2 &nbsp; What has Lift billed this show?</label>
+  <span>$&nbsp;</span><input inputmode="numeric" id="amount" maxlength="4" autocomplete="off" spellcheck="false" aria-describedby="usd"><span class="muted" id="usd"> &nbsp; Whole US dollars</span>
+  <span class="question">3 &nbsp; Which rule governs that total?</span>
+  <div id="rules" role="group" aria-label="Choose the applicable rule"></div>
+  <div class="actions"><button class="primary" id="check" disabled>Check the handoff →</button></div>
+  <p role="status" class="help" id="hint"></p>
+ </div></div>
+</section>
+<section id="results" hidden>
+ <span class="label" id="stamp"></span>
+ <h2 id="rTitle" tabindex="-1"></h2><p id="verdict"></p>
+ <div class="split">
+  <div><div class="paper"><h3>The handoff in three lines</h3>
+  <div class="explain"><strong>Delivery</strong><p id="delivery"></p></div>
+  <div class="explain"><strong>Quotes</strong><p id="quotes"></p></div>
+  <div class="explain"><strong>Signature</strong><p id="signature"></p></div>
+  <button class="primary" id="end">Recover the next recorded turn →</button>
+  <div id="signed" hidden aria-live="polite"><strong id="final"></strong><p id="ending"></p></div></div></div>
+  <div class="paper"><span class="label">Your first attempt</span>
+   <h3 id="initial"></h3><div id="first"></div>
+   <div id="more" hidden><h3>Latest practice</h3><div id="recent"></div></div>
+   <div class="actions"><button id="retry">Try both shifts again</button><button id="save">Save review ↓</button></div>
+   <p class="help">First attempt kept in this tab until reload. Download a text copy to keep it.</p>
+  </div>
+ </div>
+ <details id="details"><summary>View the Meko evidence behind this decision</summary>
+ <p id="reason"></p><p id="rule"></p><p>Original decision · six calls</p><div id="original" class="trace"></div>
+ <p>Interrupted rehearsal · seven calls before the break and eight after it</p><div id="chain" class="trace"></div>
+ <p>Instrumented client timings, including retries. No provider signature. This offline replay runs no model or live API calls.</p>
+ <p><a href="./SD-107.json">Recorded rehearsal file</a> &nbsp; <a href="./recorded-audit.txt">Full report</a></p></details>
+ <div class="actions"><a href="./call.html">Try the light order →</a><a href="./change.html">Test a policy change →</a><a href="./review.html">Audit all 13 orders →</a></div>
+</section>
+<footer><span>Fictional theater purchases · Recorded Meko client calls</span><span>Local replay only · No real orders or signatures</span></footer>
+</main><script id="input" type="application/json">@@DATA@@</script><script>@@JS@@</script></body></html>

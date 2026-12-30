@@ -1,0 +1,35 @@
+STAGE DOOR   /   LOCAL SHOW BOOK   /   USD
+Fictional inputs. Unverified history. No provider calls, purchases or real signatures.
+A missing receipt cannot be detected if the author never entered it. Only replay the complete latest file.
+
+OPENING RECEIPTS
+A1 · GALA · CUE · 240
+B6 · OTHER · CUE · 900
+C7 · GALA · INK · 250
+
+REHEARSAL
+1. DECK v1 / Intake · GALA / CUE / DECK · $510 · 30 min · 2 quotes. History pending.
+2. DECK v1 / Restore · A1 · $240 earlier + $510 now = $750. Without history · Clear in rehearsal. With history · Clear in rehearsal.
+3. DECK v1 / Post · add $510 once to GALA / CUE.
+4. SPIKE v1 / Intake · GALA / CUE / SPIKE · $1 · 30 min · 1 quote. History pending.
+5. SPIKE v1 / Restore · A1 + DECK · $750 earlier + $1 now = $751. Without history · Clear in rehearsal. With history · Hold for Producer.
+
+CURRENT ORDER · GALA / CUE / SPIKE
+State · Hold for Producer
+Before this order · $750
+Current price · $1
+Total · $751
+Stage manager · 30 min before curtain · Clear · STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.
+Buyer · $1 with 1 quote · Clear · STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.
+Producer · $750 + $1 = $751 · unsigned · Hold · STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.
+
+CLOSING RECEIPTS
+A1 · GALA · CUE · 240
+B6 · OTHER · CUE · 900
+C7 · GALA · INK · 250
+DECK · GALA · CUE · 510
+
+REFERENCE RULES
+STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.
+STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.
+STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.

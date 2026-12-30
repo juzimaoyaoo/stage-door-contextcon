@@ -1,14 +1,12 @@
 // A simulation. Two commands in separate processes. No billing or purchase API.
 import {connect} from './me.mjs'
-import {reconstruct} from './site/receipt.mjs'
-import {checkedRules} from './site/house.mjs'
+import {prefix,fromConversation} from './site/recovery.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const mode=process.argv[2]
 assert(['close','review'].includes(mode))
 const path='../private/night-'+mode+'.json'
 if(fs.existsSync(path))throw Error('Run already exists. Use a fresh private directory for a new rehearsal.')
-const work='STAGE07RECEIPT1'
 const m=await connect()
 const save=(path,data)=>fs.writeFileSync(path,JSON.stringify(data),{flag:'wx',mode:0o600})
 try{
@@ -36,7 +34,7 @@ try{
   const bytes=Buffer.from(JSON.stringify(data))
   const artifact=await call('artifact_put',{filename:'Night04-closed-ledger.json',content_type:'application/json',content_base64:bytes.toString('base64')})
   assert(artifact.content_hash)
-  const text=work+' | Night04 Vale shift close. Closed simulation ledger artifact '+artifact.content_hash
+  const text=prefix+artifact.content_hash
   save('../private/night-locator.json',{id,text})
   await call('memory_add',{text,metadata:JSON.stringify({type:'simulation_close'})})
   await commit('Close synthetic shift. Save two Vale receipt identifiers.',manifest)
@@ -45,16 +43,7 @@ try{
  }else{
   // No local handoff is read here. The second process knows only the new ticket and the ledger name.
   const ticket={ticket:'SD-102',item:'Haze fluid',vendor:'Vale',show:'Night04',amount:310,currency:'USD',minutes:70,quotes:1,sign:false}
-  const search=async query=>(await call('context_search',{query,force_source:'memory',limit:10})).results.memory.map(t=>t.memory)
-  const hits=await search(work+' Night04 Vale shift close simulation ledger artifact')
-  const refs=hits.filter(t=>t.startsWith(work+' | Night04 Vale shift close. Closed simulation ledger artifact '))
-  if(refs.length!==1)throw Error('Missing or ambiguous close. Check indexing before retrying.')
-  const hash=refs[0].split(' ').at(-1)
-  const got=await call('artifact_get',{content_hash:hash})
-  const data=JSON.parse(Buffer.from(got.content_base64,'base64').toString('utf8'))
-  const policies=await search('STAGE07-CAP STAGE07-SPLIT STAGE07-LEAD show night delivery vendor expenses')
-  const applied=checkedRules(policies)
-  const result=reconstruct(data.manifest,data.receipts,ticket,applied)
+  const {data,applied,result}=await fromConversation(ticket,call,base64=>JSON.parse(Buffer.from(base64,'base64').toString('utf8')))
   await commit('Review simulated SD-102 using the closed shift.',result)
   save(path,{id,data,ticket,applied,result,calls:m.calls})
   console.log('Second shift retrieved',result.ids.length,'receipts, prior',result.prior,'outcome',result.result)

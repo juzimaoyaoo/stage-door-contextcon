@@ -2,7 +2,7 @@ import {readFileSync as read} from 'node:fs'
 import assert from 'node:assert/strict'
 import {decide,examples} from './site/engine.mjs'
 import {rules} from './site/house.mjs'
-const code=read('site/index.html','utf8').split('function rehearse')[1].split('const getR')[0]
+const code=read('site/library.html','utf8').split('function rehearse')[1].split('const getR')[0]
 const test=Function('decide','rules','return function rehearse'+code)(decide,rules)
 let count=0
 for(const x of examples.concat([30,29].flatMap(minutes=>[500,501].flatMap(amount=>[750,751].map(total=>({minutes,amount,quotes:1,prior:total-amount,sign:false})))))){

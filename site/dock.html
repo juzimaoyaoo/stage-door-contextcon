@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Stage Door · The loading dock</title>
+<style>
+:root{--ink:#1c3234;--ivory:#faf6ec;--red:#a83319;--teal:#136358;--green:#d2e8d8;--gold:#ffce7c;--rule:#c7c9bb}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f3efe5;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1110px,92%);margin:0 auto;padding:0 0 38px}
+header,.line,.actions,.meta,footer{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:2px solid var(--ink);margin-bottom:24px}
+.brand{font:700 23px Georgia,serif;letter-spacing:-.9px}.brand i{color:var(--red);font-style:normal;margin-right:5px}
+.label,small,.ticker{font:700 12px/1.45 Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:1.3px}
+small{letter-spacing:.6px}
+.meta{gap:12px}.live{color:var(--teal)}.live:before{content:"●  "}
+.ticker{font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:0;background:var(--ink);color:white;padding:4px 12px;border-radius:3px}
+.ticker[data-late=true]{background:var(--red)}
+h1,h2,h3,p{margin:0}h1,h2{font:400 clamp(32px,4.4vw,54px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:8px 0 14px;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin:9px 0 6px}
+p{max-width:66ch}
+a{color:var(--teal);text-underline-offset:4px;font-weight:650}
+button,input{font:inherit;color:inherit}
+button{background:#fffefa;font-weight:650;border:1px solid #899992;cursor:pointer;border-radius:6px;min-height:46px;padding:10px 16px}
+button:disabled{opacity:.54;cursor:default}
+button:hover:enabled{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+button[aria-pressed=true]{background:var(--green);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+button[aria-pressed=true]::before{content:"✓ "}.primary{color:white;background:var(--teal);border-color:var(--teal)}
+.primary:hover:enabled{background:#0a4c42}
+:focus-visible{outline:3px solid #c05c0d;outline-offset:3px}
+h1:focus,h2:focus,h3:focus{outline:0}
+input{width:155px;max-width:100%;padding:10px;background:#fffefa;min-height:46px;border:1px solid #768380;border-radius:4px;font:650 18px/1.25 Menlo,monospace}
+details{margin-top:18px;border-top:1px solid var(--rule);padding:14px 0 0}
+summary{font-weight:680;cursor:pointer;color:var(--teal)}
+details p{margin-top:9px}
+.hero{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;background:var(--ink);color:var(--ivory);border-radius:13px;overflow:hidden}
+.hero>div{padding:clamp(28px,4vw,55px)}
+.hero h1{font-size:clamp(44px,6vw,79px);margin:26px 0 20px}
+.hero .label{color:var(--gold)}.hero p{font-size:18px;line-height:1.52;color:#e2e9df}
+.hero button{background:var(--gold);color:#242f2c;border:0;font-size:17px;padding:15px 22px;margin:24px 0 10px}
+.hero small{display:block;color:#c3d7ca;font-size:11px}
+.hero svg{width:100%;height:auto;display:block}
+.actions{justify-content:flex-start;gap:10px;margin-top:16px}
+.muted,.help,footer{font-size:14px;color:#495e5b}
+.help{margin:7px 0 0}
+.warn{color:var(--red);font-weight:650}
+.banner{background:var(--ink);color:var(--ivory);padding:16px 19px;display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;border-radius:7px;margin:18px 0}
+.banner .label{color:var(--gold)}
+.banner strong{font-size:20px;line-height:1.25}
+.banner p{max-width:none;color:#e5ecdc}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:19px 0}
+.paper{border:1px solid var(--rule);background:var(--ivory);padding:18px;border-radius:7px}
+.card{border-top:4px solid #3e6d63}.card .big{display:block;font:400 30px/1.08 Georgia,serif;margin:10px 0}
+.card .muted{border-top:1px dashed var(--rule);padding-top:11px;margin-top:13px}
+.choice{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.choice button{flex:1 1 auto}
+#outgoing .choice button:last-child{background-color:#f4efe4}
+#outgoing .choice button[aria-pressed=true]{background:var(--green)}
+#transfer{max-width:710px;margin:6vh auto}
+#token{font:700 clamp(27px,5vw,40px) Menlo,monospace;display:block;letter-spacing:2px;color:var(--teal);margin:12px 0}
+.split{display:grid;grid-template-columns:1fr 1.13fr;gap:24px;align-items:start;margin:18px 0}
+#archive .note,.explain,.attempt{display:grid;grid-template-columns:100px 1fr;gap:9px;border-top:1px solid var(--rule);padding:10px 0}
+#archive .note{grid-template-columns:1fr;gap:3px;font-size:15px}
+#archive small,.accent{color:var(--teal)}
+#archive .note:first-child{border-top:0}
+#rules button{display:block;width:100%;text-align:left;margin:5px 0;font-weight:560;font-size:15px}
+#routes{display:grid;grid-template-columns:1fr 1fr}
+#routes button{font-size:15px;padding:8px}
+.question{display:block;font-weight:700;margin:14px 0 7px}
+.question:first-child{margin-top:0}
+#amount{width:130px}
+#results .split{grid-template-columns:1.3fr 1fr}
+.explain{grid-template-columns:98px 1fr;padding:13px 0}
+.explain strong{font-size:15px}
+.attempt{grid-template-columns:88px 1fr;font-size:14px;padding:7px 0;overflow-wrap:anywhere}
+#signed{margin:13px 0 0;padding:16px;background:#d9e9da;border-left:4px solid var(--teal)}
+#signed p{margin-top:6px}
+.trace{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:4px 16px;font:13px/1.4 Menlo,monospace;margin-top:11px}
+.trace div{padding:4px 0;border-bottom:1px solid #deddd2;overflow-wrap:anywhere}
+footer{margin-top:26px;border-top:1px solid var(--rule);padding-top:14px;font-size:13px}
+@media(max-width:790px){
+ .hero,.cards,.split,#results .split{grid-template-columns:1fr}.cards,.split{gap:9px}.hero svg{max-height:250px;max-width:360px;justify-self:center}.hero h1{margin:16px 0}.hero p{font-size:16px}.hero button{margin-top:16px}
+ .paper{padding:14px}.card .big{font-size:24px;margin:6px 0}.card .muted{margin-top:6px;padding-top:7px}
+ header{padding:12px 0;margin-bottom:16px}.brand{font-size:20px}.live{display:none}.banner{gap:7px}
+ .label{font-size:11px}.ticker{font-size:15px}.meta{gap:8px}html{scroll-padding-top:76px}
+ header{position:sticky;top:0;z-index:2;background:#f3efe5}
+}
+@media(max-width:410px){.meta .label{display:none}.choice button{font-size:14px;padding:8px 11px}.explain{grid-template-columns:1fr;gap:3px}}
+@media print{header,footer,.actions,button,details{display:none}.split,#results .split{display:block}.paper{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><div class="brand"><i aria-hidden="true">✳</i> Stage Door</div><div class="meta"><small class="live">Offline rehearsal</small><span class="label" id="phase">SD-107</span><span class="ticker" id="time" role="timer" hidden></span></div></header>
+<div id="guard" role="alert">Checking the recorded handoff. Enable JavaScript to rehearse.</div>
+<section id="intro" hidden>
+ <div class="hero">
+  <div><span class="label">SD-107 &nbsp; / &nbsp; The loading dock</span>
+   <h1>One truck.<br>Two shifts.</h1>
+   <p>A rolling platform is due before curtain. Flag what needs fixing, then take over after a radio update. Can you explain the final call in two minutes?</p>
+   <button id="start">Start the clock &nbsp; →</button><small>Play solo or pass the keyboard</small>
+  </div>
+  <svg viewBox="0 0 490 452" aria-hidden="true">
+    <defs><linearGradient id="stage" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#252d2e"/><stop offset="1" stop-color="#638379"/></linearGradient>
+    <pattern id="fold" width="19" height="25" patternUnits="userSpaceOnUse"><rect width="19" height="25" fill="#ab432d"/><path d="M0 0V25" stroke="#7e3027" stroke-width="8"/><path d="M13 0V25" stroke="#c96342" stroke-width="3"/></pattern></defs>
+    <path d="M26 370V139C26-7 450-7 450 139V370Z" fill="url(#stage)" stroke="#efc281" stroke-width="3"/>
+    <path d="M120 76L53 360H364L156 71Z M330 79L116 355H407L364 85Z" fill="#ffe1a6" opacity=".16"/>
+    <path d="M28 368V139Q25 76 116 49Q151 197 78 241L111 368Z M449 368V139Q449 76 360 49Q319 197 397 241L365 368Z" fill="url(#fold)"/>
+    <path d="M34 236L85 243M394 243L445 236" fill="none" stroke="#f5c17d" stroke-width="9"/>
+    <ellipse cx="243" cy="351" rx="189" ry="30" fill="#fed28b" opacity=".72"/>
+    <g stroke="#1c3234" stroke-width="6" stroke-linejoin="round">
+    <path d="M106 320V197H279V320H106Z" fill="#f5ecd7"/>
+    <path d="M279 229H349L390 279V320H279Z" fill="#eb9453"/>
+    <path d="M303 244H342L361 270H303Z" fill="#253f41"/>
+    <path d="M107 305H279M316 287H331" fill="none"/>
+    <path d="M381 292H397V312H381Z" fill="#ffdb6d"/>
+    <circle cx="162" cy="321" r="28" fill="#243939"/><circle cx="162" cy="321" r="12" fill="#e1e3d2"/>
+    <circle cx="335" cy="321" r="28" fill="#243939"/><circle cx="335" cy="321" r="12" fill="#e1e3d2"/>
+    </g>
+    <text x="192" y="256" font-family="Georgia,serif" font-weight="bold" font-size="37" text-anchor="middle" fill="#933621">LIFT</text>
+    <text x="192" y="279" font-family="monospace" letter-spacing="4" font-size="13" text-anchor="middle" fill="#233d3e">SD-107</text>
+    <path d="M25 383H452M62 394H415M99 405H377" fill="none" stroke="#f7cb80" stroke-width="2"/>
+  </svg>
+ </div>
+ <details id="join"><summary>Taking over from another device?</summary>
+  <p>Enter the outgoing desk’s short code. It carries their unverified note only. You will time the second shift separately.</p>
+  <div class="actions"><label for="code">Handoff code</label><input type="text" id="code" maxlength="25" autocomplete="off" spellcheck="false"><button id="load">Take over →</button></div>
+  <p role="alert" class="warn" id="invalid"></p>
+ </details>
+</section>
+<section id="outgoing" hidden>
+ <span class="label">01 &nbsp; / &nbsp; Original request · Lift</span>
+ <h2 id="aTitle" tabindex="-1">What needs fixing?</h2>
+ <p>The buyer wants a rolling platform. Read the three recorded turns and flag every desk that still has work to do.</p>
+ <div id="slips" class="cards"></div>
+ <div class="paper">
+ <strong>Who should the next shift follow up with?</strong>
+ <div class="choice" id="desks" role="group" aria-label="Flag all unresolved desks or release"></div>
+ <div class="actions"><button class="primary" id="pass" disabled>Lock note &amp; hand over →</button><span class="muted">Your note stays in this exercise.</span></div>
+ </div>
+</section>
+<section id="transfer" hidden>
+ <div class="paper">
+  <span class="label">Line interrupted &nbsp; / &nbsp; After call 7</span>
+  <h2 id="tTitle" tabindex="-1">The next shift is up.</h2>
+  <p>A radio update is waiting. Pass the keyboard or continue on your own. The clock keeps running.</p>
+  <div class="actions"><button class="primary" id="take">Take the next shift →</button></div>
+  <details id="portable"><summary>Pass a note to another device</summary>
+   <p>Open dock.html on the other device. Choose “Taking over” and enter this code.</p>
+   <output id="token"></output>
+   <p class="muted">Anyone can reproduce a note. It carries no authority, scores or time. No information is sent online.</p>
+  </details>
+ </div>
+</section>
+<section id="incoming" hidden>
+ <span class="label">02 &nbsp; / &nbsp; Resumed at call 8</span>
+ <h2 id="bTitle" tabindex="-1">Can the order go through?</h2>
+ <div class="banner"><span class="label">Recovered turn</span><strong id="radio"></strong><p id="origin"></p></div>
+ <div class="split">
+ <div>
+  <div class="paper"><span class="label">Outgoing note &nbsp; / &nbsp; Unverified</span>
+  <h3 id="note"></h3><p class="muted">The first shift wrote this before the radio update. Check their work against the record.</p>
+  <button class="primary" id="recover" style="margin-top:12px">Read the original 3 turns ↓</button>
+  <div id="archive" hidden></div></div>
+ </div>
+ <div class="paper">
+  <span class="question">1 &nbsp; Which desk has work left?</span>
+  <div class="choice" role="group" aria-label="Choose one action" id="routes"></div>
+  <label for="amount" class="question">2 &nbsp; What has Lift billed this show?</label>
+  <span>$&nbsp;</span><input inputmode="numeric" id="amount" maxlength="4" autocomplete="off" spellcheck="false" aria-describedby="usd"><span class="muted" id="usd"> &nbsp; Whole US dollars</span>
+  <span class="question">3 &nbsp; Which rule governs that total?</span>
+  <div id="rules" role="group" aria-label="Choose the applicable rule"></div>
+  <div class="actions"><button class="primary" id="check" disabled>Check the handoff →</button></div>
+  <p role="status" class="help" id="hint"></p>
+ </div></div>
+</section>
+<section id="results" hidden>
+ <span class="label" id="stamp"></span>
+ <h2 id="rTitle" tabindex="-1"></h2><p id="verdict"></p>
+ <div class="split">
+  <div><div class="paper"><h3>The handoff in three lines</h3>
+  <div class="explain"><strong>Delivery</strong><p id="delivery"></p></div>
+  <div class="explain"><strong>Quotes</strong><p id="quotes"></p></div>
+  <div class="explain"><strong>Signature</strong><p id="signature"></p></div>
+  <button class="primary" id="end">Recover the next recorded turn →</button>
+  <div id="signed" hidden aria-live="polite"><strong id="final"></strong><p id="ending"></p></div></div></div>
+  <div class="paper"><span class="label">Your first attempt</span>
+   <h3 id="initial"></h3><div id="first"></div>
+   <div id="more" hidden><h3>Latest practice</h3><div id="recent"></div></div>
+   <div class="actions"><button id="retry">Try both shifts again</button><button id="save">Save review ↓</button></div>
+   <p class="help">First attempt kept in this tab until reload. Download a text copy to keep it.</p>
+  </div>
+ </div>
+ <details id="details"><summary>View the Meko evidence behind this decision</summary>
+ <p id="reason"></p><p id="rule"></p><p>Original decision · six calls</p><div id="original" class="trace"></div>
+ <p>Interrupted rehearsal · seven calls before the break and eight after it</p><div id="chain" class="trace"></div>
+ <p>Instrumented client timings, including retries. No provider signature. This offline replay runs no model or live API calls.</p>
+ <p><a href="./SD-107.json">Recorded rehearsal file</a> &nbsp; <a href="./recorded-audit.txt">Full report</a></p></details>
+ <div class="actions"><a href="./call.html">Try the light order →</a><a href="./change.html">Test a policy change →</a><a href="./review.html">Audit all 13 orders →</a></div>
+</section>
+<footer><span>Fictional theater purchases · Recorded Meko client calls</span><span>Local replay only · No real orders or signatures</span></footer>
+</main><script id="input" type="application/json">{"row":{"x":{"ticket":"SD-107","item":"Rolling riser","vendor":"Lift","amount":745,"quotes":2,"minutes":16,"prior":210,"sign":false},"trace":[{"desk":"Stage manager","policy":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","seen":"16 min before curtain","stop":true,"reason":"The crew needs 30 minutes to set up.","next":"Bring delivery forward by 14 minutes."},{"desk":"Buyer","policy":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","seen":"$745 with 2 quotes","stop":false,"reason":"Orders above $500 need two quotes.","next":"Collect one more independent quote."},{"desk":"Producer","policy":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","seen":"$210 + $745 = $955 · unsigned","stop":true,"reason":"Spending above $750 per vendor for this show needs a producer signature.","next":"Get producer sign-off on the combined amount."}],"result":"Delivery","ms":970,"quality":"mid","recorded":["2026-12-21 01:29:58.645000+00:00","2026-12-21 01:29:59.020000+00:00","2026-12-21 01:29:59.685000+00:00"],"tools":["conversation_create","context_search","conversation_add_message","conversation_add_message","conversation_add_message","conversation_get"]},"times":[301,970,698,349,689,226],"proof":{"actions":[{"ticket":"SD-107","desk":"Stage manager","old":"16 min before curtain","rule":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","change":{"minutes":30},"new":"30 min before curtain","blockers":["Producer"],"outcome":"Sign off"},{"ticket":"SD-107","desk":"Producer","old":"$210 + $745 = $955 · unsigned","rule":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","change":{"sign":true},"new":"$210 + $745 = $955 · signed","blockers":[],"outcome":"Release"}],"artifactBytes":1066,"split":7,"calls":[{"name":"conversation_create","ms":960},{"name":"context_search","ms":1418},{"name":"conversation_add_message","ms":1813},{"name":"conversation_get","ms":911},{"name":"conversation_get","ms":415},{"name":"conversation_get","ms":867},{"name":"conversation_get","ms":297},{"name":"conversation_get","ms":897},{"name":"conversation_add_message","ms":459},{"name":"conversation_get","ms":404},{"name":"conversation_get","ms":408},{"name":"conversation_get","ms":460},{"name":"conversation_get","ms":428},{"name":"artifact_put","ms":1036},{"name":"artifact_get","ms":300}]},"artifact":{"simulation":true,"ticket":{"ticket":"SD-107","item":"Rolling riser","vendor":"Lift","amount":745,"quotes":2,"minutes":16,"prior":210,"sign":false},"actions":[{"ticket":"SD-107","desk":"Stage manager","old":"16 min before curtain","rule":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","change":{"minutes":30},"new":"30 min before curtain","blockers":["Producer"],"outcome":"Sign off"},{"ticket":"SD-107","desk":"Producer","old":"$210 + $745 = $955 · unsigned","rule":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","change":{"sign":true},"new":"$210 + $745 = $955 · signed","blockers":[],"outcome":"Release"}]}}</script><script>(() => {
+  // site/house.mjs
+  var rules = [
+    "STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.",
+    "STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.",
+    "STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total."
+  ];
+  function checkedRules(hits) {
+    if (!Array.isArray(hits)) throw Error("No policy search results.");
+    const found = /* @__PURE__ */ new Set();
+    for (const line of hits) {
+      if (typeof line !== "string") throw Error("Unreadable policy evidence.");
+      if (!/^STAGE07-/i.test(line.trim())) continue;
+      if (!rules.includes(line)) throw Error("Policy conflict. Ask the producer to verify the active revision.");
+      found.add(line);
+    }
+    if (found.size !== rules.length) throw Error("Missing policy evidence. Hold for manual review.");
+    return [...found];
+  }
+  Object.freeze(rules);
+
+  // site/engine.mjs
+  var examples = [
+    ["Backdrop rental", "North", 520, 1, 70, 0, false, "Quotes"],
+    ["Haze fluid", "Vale", 310, 1, 70, 465, false, "Sign off"],
+    ["Chorus scarves", "Hatch", 500, 1, 30, 250, false, "Release"],
+    ["Ticket paper", "Type", 110, 1, 26, 0, false, "Delivery"],
+    ["Spare headset", "North", 590, 2, 42, 0, false, "Release"],
+    ["Light gels", "Vale", 380, 1, 30, 465, true, "Release"],
+    ["Rolling riser", "Lift", 745, 2, 16, 210, false, "Delivery"],
+    ["Music stands", "Loop", 501, 1, 30, 0, false, "Quotes"],
+    ["Wardrobe repair", "Hatch", 289, 1, 88, 500, false, "Sign off"],
+    ["Paint touch-up", "North", 40, 1, 39, 700, false, "Release"],
+    ["Flooring", "Lift", 612, 2, 31, 196, true, "Release"],
+    ["Seat numbers", "Type", 82, 1, 28, 110, false, "Delivery"]
+  ].map(([item, vendor, amount, quotes, minutes, prior, sign, expected], i) => ({ ticket: "SD-" + (101 + i), item, vendor, amount, quotes, minutes, prior, sign, expected }));
+  function decide(x, rules2) {
+    rules2 = checkedRules(rules2);
+    const rule = (name) => rules2.find((t) => t.startsWith("STAGE07-" + name + " |"));
+    const cut = (k2, p) => Number(rule(k2)?.match(p)?.[1]);
+    const cap = cut("CAP", /over \$(\d+)/), lead = cut("LEAD", /at least (\d+) minutes/), split = cut("SPLIT", /Above \$(\d+)/);
+    if (![cap, lead, split].every((v) => v > 0 && isFinite(v))) throw Error("Missing policy evidence. Hold for manual review.");
+    if (![x.amount, x.prior, x.minutes, x.quotes].every(Number.isSafeInteger) || !Number.isSafeInteger(x.amount + x.prior) || x.minutes < 0 || x.amount <= 0 || x.quotes <= 0 || x.prior < 0 || typeof x.sign !== "boolean") throw Error("Invalid ticket");
+    let trace = [];
+    function check(desk, key, seen, stop, reason, next) {
+      trace.push({ desk, policy: rule(key), seen, stop, reason, next });
+    }
+    check("Stage manager", "LEAD", x.minutes + " min before curtain", x.minutes < lead, "The crew needs " + lead + " minutes to set up.", "Bring delivery forward by " + Math.max(0, lead - x.minutes) + " minutes.");
+    check("Buyer", "CAP", "$" + x.amount + " with " + x.quotes + " quote" + (x.quotes === 1 ? "" : "s"), x.amount > cap && x.quotes < 2, "Orders above $" + cap + " need two quotes.", "Collect one more independent quote.");
+    check("Producer", "SPLIT", "$" + x.prior + " + $" + x.amount + " = $" + (x.amount + x.prior) + (x.sign ? " · signed" : " · unsigned"), x.amount + x.prior > split && !x.sign, "Spending above $" + split + " per vendor for this show needs a producer signature.", "Get producer sign-off on the combined amount.");
+    const k = trace.findIndex((t) => t.stop);
+    return { result: k < 0 ? "Release" : ["Delivery", "Quotes", "Sign off"][k], trace };
+  }
+
+  // site/chain.mjs
+  function checkTicket(row) {
+    const policies = row.trace.map((t) => t.policy);
+    if (new Set(policies).size !== 3) throw Error("Incomplete record");
+    const check = decide(row.x, policies);
+    if (JSON.stringify(check.trace) !== JSON.stringify(row.trace) || check.result !== row.result)
+      throw Error("The recorded decision and the retrieved rules disagree.");
+    return policies;
+  }
+  function checkpoint(row, previous, action) {
+    const policies = checkTicket(row);
+    let x = { ...row.x };
+    const changes = [];
+    for (const event of [...previous, action]) {
+      const before = decide(x, policies);
+      const pending = before.trace.filter((t) => t.stop);
+      const step = pending.find((t) => t.desk === event.desk);
+      if (!step) throw Error("No pending check for this desk.");
+      const fix = { "Stage manager": { minutes: 30 }, Buyer: { quotes: 2 }, Producer: { sign: true } }[step.desk];
+      const after = decide({ ...x, ...fix }, policies);
+      const blockers = after.trace.filter((t) => t.stop).map((t) => t.desk);
+      const record = { ticket: x.ticket, desk: step.desk, old: step.seen, rule: step.policy, change: fix, new: after.trace.find((t) => t.desk === step.desk).seen, blockers, outcome: after.result };
+      if (event !== action && JSON.stringify(record) !== JSON.stringify(event)) throw Error("Invalid checkpoint. Stop and review.");
+      changes.push(record);
+      x = { ...x, ...fix };
+    }
+    return changes.at(-1);
+  }
+
+  // site/brief.mjs
+  function brief(row, times, actions = []) {
+    const rules2 = checkTicket(row);
+    if (!Array.isArray(times) || row.recorded.some((t) => typeof t !== "string" || !t)) throw Error("Missing timing evidence");
+    if (row.recorded.length !== 3 || row.tools.filter((t) => t === "conversation_add_message").length !== 3 || row.tools.length !== times.length || times.some((n) => !Number.isSafeInteger(n) || n < 0) || !row.tools.includes("context_search") || row.tools.at(-1) !== "conversation_get")
+      throw Error("Incomplete source trace");
+    const applied = /* @__PURE__ */ new Set(), previous = [];
+    const values = { ...row.x };
+    for (const a of actions) {
+      if (a.ticket !== row.x.ticket || applied.has(a.desk)) throw Error("Mismatched handoff");
+      if (JSON.stringify(checkpoint(row, previous, { desk: a.desk })) !== JSON.stringify(a)) throw Error("Invalid handoff evidence");
+      previous.push(a);
+      applied.add(a.desk);
+      Object.assign(values, a.change);
+    }
+    const { amount, prior, minutes, sign, quotes } = values;
+    const v = decide(values, rules2);
+    const notes = [
+      [minutes + " min before curtain", minutes < 30 ? "Move delivery " + (30 - minutes) + " min earlier." : "Delivery meets the 30-minute minimum."],
+      ["$" + amount + " · " + quotes + (quotes === 1 ? " quote" : " quotes"), amount <= 500 ? "One quote is enough at $500 or less." : quotes < 2 ? "Get a second quote for this order over $500." : "Two quotes cover an order over $500."],
+      ["$" + prior + " + $" + amount + " = $" + (prior + amount), prior + amount <= 750 ? "The total is within the $750 limit." : sign ? "The producer signed for the full amount." : "Get the producer’s signature. The total exceeds $750 by $" + (prior + amount - 750) + "."]
+    ];
+    const lines = v.trace.map((t, i) => ({
+      desk: t.desk,
+      hold: t.stop,
+      fact: notes[i][0],
+      why: notes[i][1],
+      source: row.recorded[i],
+      evidence: row.trace[i].seen,
+      rule: t.policy,
+      changed: applied.has(t.desk)
+    }));
+    const holds = lines.filter((t) => t.hold);
+    const verdict = holds.length ? "Hold · " + holds.length + (holds.length === 1 ? " action" : " actions") : "All checks clear";
+    return { lines, verdict, holds: holds.map((t) => t.desk), order: values, turns: row.tools.map((name, i) => ({ name, ms: times[i] })) };
+  }
+
+  // site/dock.mjs
+  var must = (x) => {
+    if (!x) throw Error("Unverified shift");
+  };
+  var same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  var roles = ["Stage manager", "Buyer", "Producer"];
+  var words = ["PLUM", "ECHO", "JADE", "GOLD", "KITE", "BLUE", "LAMP", "ROSE"];
+  var routes = ["Release", "Stage manager", "Buyer", "Producer"];
+  var reasons = ["LEAD", "CAP", "SPLIT"];
+  var memo = (mask) => {
+    must(Number.isInteger(mask) && mask >= 0 && mask < 8);
+    return Object.freeze({ mask, code: "107-" + words[mask], label: mask ? "Hold for " + roles.filter((r, i) => mask & 1 << i).join(" + ") : "Release" });
+  };
+  function decode(text) {
+    must(typeof text === "string" && text.length <= 25);
+    const s = text.trim().toUpperCase();
+    return memo(words.findIndex((x) => s === "107-" + x));
+  }
+  function source(bundle) {
+    const { row, times, proof, artifact } = bundle;
+    const { expected, ...ticket } = examples.find((x2) => x2.ticket === "SD-107");
+    const copy = (x2) => Object.fromEntries(Object.entries(x2).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
+    must(same(copy(row.x), copy(ticket)) && row.result === expected && row.quality === "mid");
+    const add = "conversation_add_message", get = "conversation_get", seek = "context_search";
+    must(same(row.tools, ["conversation_create", seek, add, add, add, get]));
+    must(same(times, [301, 970, 698, 349, 689, 226]) && row.ms === times[1]);
+    must(same(row.recorded, ["645", "020", "685"].map((v, i) => "2026-12-21 01:29:" + (i ? "59" : "58") + "." + v + "000+00:00")));
+    must(proof.split === 7 && proof.artifactBytes === 1066 && proof.actions.length === 2);
+    const sequence = ["conversation_create", seek, add, get, get, get, get, get, add, get, get, get, get, "artifact_put", "artifact_get"];
+    must(same(proof.calls.map((c) => c.name), sequence));
+    must(same(proof.calls.map((c) => c.ms), [960, 1418, 1813, 911, 415, 867, 297, 897, 459, 404, 408, 460, 428, 1036, 300]));
+    must(same(artifact, { simulation: true, ticket: row.x, actions: proof.actions }));
+    must(new TextEncoder().encode(JSON.stringify(artifact, null, 2)).length === proof.artifactBytes);
+    const steps = [0, 1, 2].map((n) => brief(row, times, proof.actions.slice(0, n)));
+    must(same(steps.map((s) => s.holds), [["Stage manager", "Producer"], ["Producer"], []]));
+    const x = steps[1].order, trace = decide(x, rules).trace;
+    const active = trace.filter((t) => t.stop);
+    must(active.length === 1 && proof.actions[0].desk === "Stage manager" && proof.actions[1].desk === "Producer");
+    const all = steps[0].lines.reduce((m, l, i) => m | (l.hold ? 1 << i : 0), 0);
+    const prior = x.prior, amount = x.amount;
+    const data = {
+      first: all,
+      route: active[0].desk,
+      basis: active[0].policy.split(" | ")[0].slice(8),
+      prior,
+      amount,
+      total: prior + amount,
+      lead0: ticket.minutes,
+      lead: x.minutes,
+      quotes: x.quotes,
+      facts: steps[0].lines.map((l) => l.fact),
+      original: row.recorded.slice(),
+      ruleText: reasons.map((key) => rules.find((v) => v.startsWith("STAGE07-" + key + " |")).split(" | ")[1]),
+      calls: proof.calls.map((c) => Object.freeze({ name: c.name, ms: c.ms })),
+      actions: proof.actions.map((a) => a.new),
+      times: times.slice(),
+      bytes: proof.artifactBytes
+    };
+    must(data.basis === "SPLIT");
+    for (const v of Object.values(data)) if (Array.isArray(v)) Object.freeze(v);
+    return Object.freeze(data);
+  }
+  function grade(record, { mask, route, total, basis, read, elapsed, imported }) {
+    memo(mask);
+    must(routes.includes(route) && reasons.includes(basis) && Number.isSafeInteger(total) && total >= 1 && total <= 9999);
+    must(typeof read === "boolean" && typeof imported === "boolean" && Number.isSafeInteger(elapsed) && elapsed >= 0);
+    const outgoing = mask === record.first, action = route === record.route, money = total === record.total, rule = basis === record.basis;
+    const correct = action && money && rule;
+    return Object.freeze({
+      mask,
+      route,
+      total,
+      basis,
+      read,
+      elapsed,
+      imported,
+      outgoing,
+      action,
+      money,
+      rule,
+      correct,
+      supported: correct && read,
+      team: outgoing && correct && read,
+      inTime: elapsed <= 12e4 && correct && read && outgoing && !imported
+    });
+  }
+  function summary(result) {
+    const r = result;
+    const mark = (x) => x ? "matched" : "missed";
+    return [
+      memo(r.mask).label + " · " + mark(r.outgoing),
+      r.route + " · " + mark(r.action),
+      "$" + r.total + " · " + mark(r.money),
+      r.basis + " · " + mark(r.rule),
+      r.read ? "Opened" : "Not opened",
+      r.elapsed + " ms · " + (r.imported ? "incoming shift only" : "both shifts")
+    ];
+  }
+  function receipt(src, first, last, count) {
+    const one = (r, title) => [
+      title,
+      ...summary(r).map((v, j) => ["Outgoing", "Route", "Total", "Rule", "Original turns", "Elapsed"][j] + "   " + v),
+      r.inTime ? "Complete within 120 seconds in this tab" : "No complete two-minute result for this attempt"
+    ];
+    return [
+      "STAGE DOOR   /   SD-107   /   LOCAL EXERCISE",
+      "Fictional orders. Client-side timing. Handover codes are unverified notes.",
+      "This document is not an approval. No user identity or purchase is recorded.",
+      "",
+      ...one(first, "FIRST ATTEMPT"),
+      "",
+      ...count > 1 ? [...one(last, "LATEST PRACTICE · ATTEMPT " + count), ""] : [],
+      "RECORDED REHEARSAL",
+      "Buyer turn 2   $" + src.amount + " and " + src.quotes + " quotes.",
+      "Producer turn 3   $" + src.prior + " earlier with Lift. Total $" + src.total + ".",
+      "House rule   STAGE07-SPLIT   " + src.ruleText[2],
+      "Call 8   " + src.calls[7].name + "   " + src.calls[7].ms + " ms. Restored " + src.actions[0] + ".",
+      "At this checkpoint the producer still had to sign. The later signed turn belongs to a different moment.",
+      "Call 9   " + src.calls[8].name + "   " + src.calls[8].ms + " ms. Rehearsed outcome   " + src.actions[1] + ".",
+      "Calls 14 and 15   Stored and recovered " + src.bytes + " bytes.",
+      "Redacted client trace, no provider signature."
+    ].join("\n") + "\n";
+  }
+
+  // viewer/dock.mjs
+  var $ = (id) => document.getElementById(id);
+  var put = (id, text) => $(id).textContent = text;
+  var pressed = (el, on) => el.setAttribute("aria-pressed", String(on));
+  function tag(el, kind, text, css) {
+    const item = document.createElement(kind);
+    if (css) item.className = css;
+    if (text) item.textContent = text;
+    el.append(item);
+    return item;
+  }
+  function play(src) {
+    let page, clock, start, first, last, attempt = 0, mask, route, basis, read, imported;
+    const next = (id, name, target) => {
+      page = id;
+      for (const view of ["intro", "outgoing", "transfer", "incoming", "results"]) $(view).hidden = view !== id;
+      put("phase", name);
+      if (target) {
+        $(target).focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+    };
+    const elapsed = () => Math.max(0, Math.round(performance.now() - start));
+    const seconds = (v) => Math.ceil(v / 1e3) + " s";
+    const tick = () => {
+      const d = 12e4 - elapsed(), s = Math.ceil(Math.abs(d) / 1e3);
+      $("time").setAttribute("data-late", String(d < 0));
+      put("time", (d < 0 ? "+" : "") + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"));
+    };
+    const begin = (fromNote) => {
+      imported = fromNote;
+      start = performance.now();
+      $("time").hidden = false;
+      tick();
+      clock = setInterval(tick, 200);
+    };
+    const deskNames = ["Stage manager", "Buyer", "Producer"];
+    const subtitles = ["The crew needs at least 30 minutes.", "An order above $500 needs two quotes.", "The producer signs above $750 for this vendor and show."];
+    const now = ["Delivery " + src.lead0 + " min before curtain.", "Lift quoted $" + src.amount + ". " + src.quotes + " quotes on file.", "$" + src.prior + " earlier with Lift this show. No signature."];
+    for (let i = 0; i < 3; i++) {
+      const card = tag($("slips"), "article", "", "paper card");
+      tag(card, "small", "Turn " + (i + 1) + " / " + deskNames[i]);
+      tag(card, "strong", [src.lead0 + " minutes", "$" + src.amount, "$" + src.prior + " earlier"][i], "big");
+      tag(card, "p", ["Before curtain.", src.quotes + " quotes on file.", "Lift · same show · unsigned."][i]);
+      tag(card, "p", subtitles[i], "muted");
+      const cut = tag($("archive"), "div", "", "note");
+      tag(cut, "small", "Turn " + (i + 1) + " / " + deskNames[i]);
+      tag(cut, "strong", now[i]);
+      tag(cut, "span", subtitles[i], "muted");
+    }
+    const outgoing = [...deskNames, "All clear"].map((label, i) => {
+      const btn = tag($("desks"), "button", label);
+      btn.onclick = () => {
+        if (page !== "outgoing") return;
+        mask = i === 3 ? 0 : (mask || 0) ^ 1 << i || null;
+        refreshOutgoing();
+      };
+      return btn;
+    });
+    function refreshOutgoing() {
+      outgoing.forEach((btn, i) => pressed(btn, i === 3 ? mask === 0 : Boolean(mask & 1 << i)));
+      $("pass").disabled = mask == null;
+    }
+    function startShift() {
+      begin(false);
+      mask = null;
+      refreshOutgoing();
+      $("portable").open = false;
+      next("outgoing", "Shift 1 of 2", "aTitle");
+    }
+    const buttons = (id, values, labels, act) => values.map((v, i) => {
+      const btn = tag($(id), "button", labels[i]);
+      btn.onclick = () => {
+        if (page === "incoming") {
+          act(v);
+          checkForm();
+        }
+      };
+      return btn;
+    });
+    const moves = buttons("routes", routes, ["Release now", "Stage manager", "Buyer", "Producer"], (v) => route = v);
+    const clauses = buttons("rules", reasons, ["LEAD · Time for setup", "CAP · Quotes for one order", "SPLIT · All bills, same vendor and show"], (v) => basis = v);
+    function checkForm() {
+      moves.forEach((b, i) => pressed(b, route === routes[i]));
+      clauses.forEach((b, i) => pressed(b, basis === reasons[i]));
+      const s = $("amount").value;
+      const msg = !route ? "Choose an action." : !/^[1-9][0-9]{0,3}$/.test(s) ? "Enter a whole amount from 1 to 9999." : !basis ? "Choose a rule." : "";
+      $("check").disabled = Boolean(msg);
+      put("hint", msg || (read ? "Ready to compare with the recorded decision." : "You can answer now. Open the turns to support your reasoning."));
+      return !msg;
+    }
+    function receive() {
+      route = null;
+      basis = null;
+      read = false;
+      put("radio", "Delivery moved from " + src.lead0 + " to " + src.lead + " min before curtain.");
+      put("origin", "Stage manager · Meko call 8 restored the saved turn in " + src.calls[7].ms + " ms.");
+      put("note", memo(mask).label);
+      $("amount").value = "";
+      $("recover").hidden = false;
+      $("archive").hidden = true;
+      next("incoming", imported ? "Incoming only" : "Shift 2 of 2", "bTitle");
+      checkForm();
+    }
+    $("start").onclick = () => {
+      if (page === "intro") startShift();
+    };
+    $("load").onclick = () => {
+      if (page !== "intro") return;
+      let note;
+      try {
+        note = decode($("code").value);
+      } catch {
+        put("invalid", "Unknown note. Ask the first shift to read their code again.");
+        return;
+      }
+      mask = note.mask;
+      begin(true);
+      receive();
+    };
+    $("pass").onclick = () => {
+      if (page !== "outgoing" || mask == null) return;
+      put("token", memo(mask).code);
+      next("transfer", "Handoff", "tTitle");
+    };
+    $("take").onclick = () => {
+      if (page === "transfer") receive();
+    };
+    $("recover").onclick = () => {
+      if (page !== "incoming") return;
+      $("archive").hidden = false;
+      $("recover").hidden = true;
+      read = true;
+      $("archive").setAttribute("tabindex", "-1");
+      $("archive").focus({ preventScroll: true });
+      checkForm();
+    };
+    $("amount").oninput = () => {
+      if (page === "incoming") checkForm();
+    };
+    const trace = (slot, lst) => lst.forEach(({ name, ms }, i) => tag($(slot), "div", i + 1 + "  " + name + " · " + ms + " ms"));
+    const detail = (id, r) => {
+      $(id).replaceChildren();
+      summary(r).forEach((v, i) => {
+        const block = tag($(id), "div", "", "attempt");
+        tag(block, "b", ["Outgoing", "Next desk", "Amount", "Rule", "Evidence", "Clock"][i]);
+        tag(block, "span", v);
+      });
+    };
+    $("check").onclick = () => {
+      if (page !== "incoming" || !checkForm()) return;
+      const ms = elapsed();
+      clearInterval(clock);
+      $("time").hidden = true;
+      last = grade(src, { route, total: Number($("amount").value), read, mask, imported, elapsed: ms, basis });
+      ++attempt;
+      if (!first) first = last;
+      put("stamp", (attempt === 1 ? "First attempt" : "Practice " + (attempt - 1)) + " / " + seconds(ms) + (imported ? " · Incoming only" : " · Both shifts"));
+      put("rTitle", !last.correct ? "Hold for the producer." : !last.read ? "Right call. No record opened." : !last.outgoing ? "You caught the handoff error." : last.inTime ? "Both desks agree with the record." : "Correct. The order still waits.");
+      const comments = [];
+      if (!last.outgoing) comments.push("The outgoing note needed both the stage manager and producer.");
+      if (!last.action) comments.push("Only the producer still has work to do.");
+      if (!last.money) comments.push("Lift billed $" + src.total + " across both purchases.");
+      if (!last.rule) comments.push("The vendor total is governed by SPLIT.");
+      if (!last.read) comments.push("The original turns were not opened on the incoming desk.");
+      if (last.inTime) comments.push("Complete in two minutes or less. You checked the turns and explained the hold.");
+      else if (ms > 12e4) comments.push("Over two minutes. Take your time with the evidence.");
+      else if (imported) comments.push("The note came from a code. Only this desk was timed.");
+      put("verdict", comments.join(" "));
+      put("delivery", src.lead0 + " → " + src.lead + " minutes. The new time meets the exact minimum.");
+      put("quotes", "The $" + src.amount + " order is over $500. Both quotes were already on file.");
+      put("signature", "$" + src.prior + " earlier + $" + src.amount + " now = $" + src.total + " with Lift. That is $" + (src.total - 750) + " above the $750 limit. Ask the producer to sign that total.");
+      $("end").hidden = false;
+      $("signed").hidden = true;
+      $("details").open = false;
+      put("initial", first.imported ? "Incoming shift only" : first.inTime ? "Complete within 120 seconds" : first.team ? "Correct after 120 seconds" : "Incomplete handoff");
+      detail("first", first);
+      $("more").hidden = attempt === 1;
+      if (attempt > 1) detail("recent", last);
+      if (attempt === 1) {
+        put("reason", "Scheduling, quotes and signature came from the original three turns on 21 Dec 2026. The radio line in this exercise paraphrases the first saved remedy. Call 8 read it back from Meko after an interruption.");
+        put("rule", "Producer evidence · " + src.original[2] + " · STAGE07-SPLIT · " + src.ruleText[2]);
+        trace("original", src.times.map((ms2, i) => ({ ms: ms2, name: ["conversation_create", "context_search", "conversation_add_message", "conversation_add_message", "conversation_add_message", "conversation_get"][i] })));
+        trace("chain", src.calls);
+      }
+      next("results", "Debrief", "rTitle");
+    };
+    $("end").onclick = () => {
+      if (page !== "results") return;
+      put("final", "Later in the rehearsal · Release");
+      put("ending", "Call 9 stored the producer’s simulated approval. " + src.actions[1] + ". Calls 14 and 15 saved and retrieved the " + src.bytes + "-byte artifact. That signature was absent at handoff.");
+      $("end").hidden = true;
+      $("signed").hidden = false;
+    };
+    $("retry").onclick = () => {
+      if (page === "results") startShift();
+    };
+    $("save").onclick = () => {
+      if (page !== "results") return;
+      const a = document.createElement("a"), blob = new Blob([receipt(src, first, last, attempt)], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      a.href = url;
+      a.download = "Stage-Door-107-handoff.txt";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2e3);
+    };
+    $("guard").hidden = true;
+    next("intro", "SD-107");
+  }
+  try {
+    play(source(JSON.parse($("input").textContent)));
+  } catch {
+    for (const k of ["intro", "outgoing", "transfer", "incoming", "results"]) $(k).hidden = true;
+    $("guard").hidden = false;
+    put("guard", "Hold the exercise. The recorded handoff could not be verified.");
+  }
+})();
+</script></body></html>

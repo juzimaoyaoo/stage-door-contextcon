@@ -1,0 +1,33 @@
+{
+  "format": "Stage Door / dispatch / 1",
+  "simulation": true,
+  "show": "NIGHT04",
+  "source": "SD-102",
+  "localClose": {
+    "HATCH": [
+      "R20"
+    ],
+    "extraUSD": {
+      "VALE": 101,
+      "HATCH": 306
+    }
+  },
+  "offers": [
+    [
+      "Vale direct",
+      185,
+      70
+    ],
+    [
+      "Hatch express",
+      355,
+      35
+    ],
+    [
+      "Vale shared",
+      160,
+      24
+    ]
+  ],
+  "check": "240/18368/2170220"
+}

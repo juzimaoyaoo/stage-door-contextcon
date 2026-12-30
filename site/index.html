@@ -1,92 +1,677 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stage Door • Opening night purchase desk</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Stage Door · The spotlight order</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#162e29;font:16px/1.45 system-ui,sans-serif}header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;background:#142e29;color:#fff}header b{font:bold 24px Georgia}header b i{font:24px Georgia;color:#ffa47a}main{max-width:1310px;padding:28px 4.8% 36px;margin:auto}small,.mono,summary{font:600 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px}h1,h2,h3,p{margin:0 0 10px}h1,h2{font:normal 44px/1.09 Georgia;letter-spacing:-1px}h2{font-size:32px}h3{font-size:17px}button,a,input{font:inherit}a,button{color:inherit;cursor:pointer}button,input{border:1px solid #ced3c9;background:white;padding:9px 13px;border-radius:6px;font-weight:550}button:hover{border-color:#bc4a2f}button:focus-visible{outline:3px solid #eb8053}a{font-size:14px}header a{margin-left:22px}.toolbar,.spread{display:flex;align-items:center;justify-content:space-between;gap:12px}.toolbar{margin-bottom:22px}.nums{display:flex;gap:25px}.nums b{display:block;font:34px Georgia}.nums span{display:block;color:#425e52;font-size:13px}.grid{display:grid;grid-template-columns:31% 1fr;gap:22px}.panel{border:1px solid #d3d6ca;background:#fffefa;border-radius:12px;overflow:hidden}.queue{padding:13px 15px}#list{max-height:630px;overflow:auto}.ticket{width:100%;border:0;border-bottom:1px solid #e3e4dd;border-radius:0;text-align:left;background:none;padding:14px 16px;font-weight:400}.ticket strong{display:block;margin-bottom:5px;font-size:15px}.ticket.on{background:#1e453c;color:white}.ticket:not(.on):hover{background:#e7eee5}.tag{padding:4px 8px;border-radius:5px;font:600 12px system-ui;background:#ffe4ce;color:#9c351d;white-space:nowrap}.yes{color:#0d604a;background:#ceeedc}article{padding:22px 25px}.reason{margin:14px 0;background:#ffebda;border-left:4px solid #e26137;padding:15px 18px}.clear{background:#daf1e2;border-color:#2b936a}.reason b{font-size:18px}.reason p{margin:3px 0;font-size:15px}.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #d8ddd3;border-bottom:1px solid #d8ddd3;margin:9px 0 15px;padding:13px 0;gap:14px}.step{font-size:14px}.step b{display:block;min-height:44px;margin:6px 0;font-size:15px}.step p{margin:0}.rule{font-size:13px;color:#536558}details{padding:9px 0}summary{cursor:pointer}.form{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-top:9px}.form label{font-size:14px;font-weight:600}input{padding:8px;display:block;margin-top:5px;width:98px}input[type=checkbox]{margin:12px 0 6px;width:22px;height:22px}.run{background:#173f35;color:white;border:0}.muted{font-size:14px;color:#465e52}.path{font-size:13px;background:#f4f5ed;padding:13px;border-radius:6px}#status{min-height:32px;padding:8px 0;font-weight:600;color:#1f5d4d}footer{margin-top:20px;font-size:13px}#filter{font-size:13px}ul{padding-left:18px}.top{margin-bottom:12px}
-@media(max-width:810px){.grid{display:flex;flex-direction:column}.toolbar{display:block}.nums{margin-top:14px}h1{font-size:35px}#list{max-height:158px}article{padding:17px}header a{margin-left:8px}.steps{grid-template-columns:1fr}.step b{min-height:0}.spread{flex-wrap:wrap}header{flex-wrap:wrap;gap:9px}.toolbar{margin-bottom:13px}}@media print{header,aside,button,.form{display:none}.grid{display:block}}
-.audition{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;background:#ffedd4;border:1px solid #d6b893;padding:14px 17px;border-radius:12px;margin:0 0 17px}.audition strong{font:700 21px/1.3 Georgia}.audition span{display:block;font-size:14px}.audition a{background:#123f34;color:#fff;padding:12px 16px;font-weight:650;border-radius:7px;text-decoration:none}
-</style><link rel="stylesheet" href="./split.css"><link rel="stylesheet" href="./handoff.css">
-<link rel="stylesheet" href="brief.css">
-<dialog id="briefDialog" aria-labelledby="briefTitle">
-<div class="briefHead"><div class="spread"><label>Rehearsal &nbsp; <select id="which" aria-label="Choose an order"></select></label><button id="endBrief">Close ×</button></div><h2 tabindex="-1" id="briefTitle">Review the order</h2></div><div id="briefContent"></div></dialog>
-<header><b><i>✳</i> Stage Door</b><div><button id="briefStart" aria-haspopup="dialog" disabled>2-minute check</button> <a href="audit.csv" download>Audit CSV</a><a href="https://github.com/juzimaoyaoo/stage-door-contextcon">GitHub</a><a href="https://stage-door-bx26.surge.sh/demo.mp4">Film ↗</a></div></header>
-<main><div class="toolbar"><div><small>Opening night &nbsp; / &nbsp; Synthetic orders · Recorded Meko traces</small><h1>Can we place this order?</h1></div><div class="nums"><div><b>12</b><span>Original tickets</span></div><div><b>36</b><span>Checks</span></div><div><b id="stops"></b><span>On hold</span></div></div></div>
-<section class="audition"><div><strong>Can we clear the light?</strong><span>Read two shifts’ slips. Make your call before seeing the recorded verdict.</span></div><a href="./call.html">Take the desk →</a></section>
-<p class="muted"><a href="./review.html">Open the audit desk →</a> &nbsp; · &nbsp; <a href="./shift.html">Take the night shift →</a> &nbsp; · &nbsp; <a href="./dollar.html">A $1 price change →</a> &nbsp; · &nbsp; <a href="./recorded-audit.txt" download>13-order audit ↓</a> &nbsp; · &nbsp; <a href="./review.html" download>Offline audit desk ↓</a></p>
-<style>
-#rescue{margin:16px 0;padding:clamp(16px,3vw,28px);border-radius:12px;background:#133932;color:#fbf4df}
-#rescue summary{cursor:pointer;font-size:1.2rem;font-weight:650}
-#rescue p{margin:10px 0}
-#rescue select,#rescue button{font:inherit;background:#ffedbb;color:#17352d;border:0;border-radius:5px;padding:10px;max-width:100%}
-#rescue .routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:8px;margin:14px 0}
-#rescue .routes button{text-align:left;display:flex;flex-direction:column;gap:5px;border:2px solid transparent;cursor:pointer}
-#rescue .routes button[aria-pressed=true]{background:#cceade;border-color:#63bb96}
-#rescue .routes button:disabled{background:#214a42;color:#d3e6da;cursor:default}
-#rescue button:focus-visible,#rescue select:focus-visible{outline:3px solid white;outline-offset:2px}
-#rOutcome{font-size:1.16rem;color:#ffe6a4}#rProof{padding-top:10px;border-top:1px solid #527267}
-</style>
-<details id="rescue" open><summary>Can a delivery change alone save the show?</summary>
-<p>Replay a single order. Test a fix at each desk and see what still prevents release.</p>
-<label>Case &nbsp;<select id="rCase"></select></label> <button id="rReset">Reset fixes</button>
-<p id="rBill"></p><div id="rActions" class="routes"></div>
-<div role="status"><strong id="rOutcome"></strong><p id="rProof"></p></div>
-<p>Rehearsal only. No order, signature or recorded Meko evidence changes.</p></details>
-<script type="module">
-import {examples,decide} from './engine.mjs'
-import {rules} from './house.mjs'
-function rehearse(x,mask){
- const before=decide(x,rules).trace
- const apply=m=>decide({...x,...(m&1?{minutes:Math.max(30,x.minutes)}:{}),...(m&2?{quotes:Math.max(2,x.quotes)}:{}),...(m&4?{sign:true}:{})},rules)
- const blocked=before.reduce((n,t,i)=>t.stop?n|(1<<i):n,0)
- const path=apply(mask&blocked)
- const plans=Array.from({length:8},(_,m)=>m).filter(m=>!(m&~blocked)&&apply(m).result==='Release')
- const minimum=plans.sort((a,b)=>a.toString(2).replaceAll('0','').length-b.toString(2).replaceAll('0','').length)[0]
- return {before,path,minimum,blocked}
+:root{--ink:#103733;--paper:#f7f5ef;--green:#125a4e;--rule:#d5dbd1;--gold:#fbd18c;--rust:#983714;--soft:#526461;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+p,h1,h2,h3{margin:0}
+.wrap{width:min(1120px,92%);margin:auto}
+header{color:#fffcf3;background:var(--ink)}
+.top,.line,.links,.track,.sum{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{height:62px;border-bottom:1px solid #ffffff30}
+.brand{font:25px Georgia,serif;letter-spacing:-.55px}
+.brand i{font:21px Georgia;color:var(--gold);margin-right:7px}
+.flag,.step{font:600 12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:1px}
+.flag{color:var(--green)}
+header .flag{color:var(--gold)}
+.light{position:relative;padding:29px 0 35px}
+.light>div{max-width:70%;position:relative}
+h1,h2{font-weight:400;font-family:Georgia,serif;letter-spacing:-1.55px;line-height:1.08}
+h1{font-size:clamp(40px,4.6vw,66px);margin:7px 0 11px}
+h1 em{color:var(--gold);font-weight:400}
+h2{font-size:clamp(29px,3vw,38px);letter-spacing:-.9px}
+h3{font-size:19px;line-height:1.3}
+.light p{max-width:650px;color:#eef3e7;font-size:clamp(16px,1.5vw,19px)}
+.spot{position:absolute;right:0;top:0;height:100%;max-width:32%}
+main{padding:25px 0}
+.panel{padding:22px 24px;background:#fffefa;border:1px solid var(--rule);border-radius:14px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stack>*+*{margin-top:18px}
+.unit>*+*{margin-top:8px}
+.track{align-items:stretch;gap:8px}
+.track button{flex:1;line-height:1.35;text-align:left}
+.step{display:block;font-size:11px;color:var(--soft);margin-bottom:4px;letter-spacing:.65px}
+button,select{font:inherit;font-weight:570;color:var(--ink);background:#fffefa;border:1px solid #b9c7bf;min-height:44px;padding:10px 14px;border-radius:9px;cursor:pointer;line-height:1.3}
+button:hover,select:hover{border-color:var(--green);background:#e6eee7}
+button[aria-pressed=true]{color:#fffefa;background:var(--green);border-color:var(--green)}
+button[aria-pressed=true] .step{color:#fce2b2}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #d07c25;outline-offset:4px}
+h2:focus{outline:none}
+a{color:var(--green);text-underline-offset:4px;font-weight:550}
+header a{font-size:14px;color:#fffefa}
+.links{justify-content:flex-start;gap:10px;flex-wrap:wrap}
+.line{flex-wrap:wrap}
+.small,footer{font-size:14px;color:var(--soft)}
+.source{font-family:var(--mono);overflow-wrap:anywhere;font-size:13px}
+.rule{border-top:1px solid var(--rule);padding-top:14px}
+.amount{display:block;font:normal clamp(28px,3vw,39px)/1 Georgia,serif;letter-spacing:-.7px;margin-top:2px}
+.sum{border-block:1px dashed var(--rule);padding:13px 0;gap:8px}
+.sum div{min-width:0}
+.sum span{font-size:14px;color:var(--soft)}
+.sum b:last-child{color:var(--ink)}
+.sum .op{font-size:22px;font-weight:400;color:var(--soft)}
+#verdict{color:var(--rust)}
+#trail{display:grid;gap:12px;list-style:none;padding:0;margin:18px 0 0;border-left:1px solid var(--rule)}
+#trail li{position:relative;padding-left:20px;margin-left:4px}
+#trail li:before{content:'';position:absolute;top:6px;left:-10px;width:10px;height:10px;background:var(--green);border:2px solid #fffefa;outline:1px solid var(--green);border-radius:8px}
+#trail li.off:before{background:var(--rust);outline-color:var(--rust)}
+#trail p{color:var(--soft);margin-top:2px;font-size:15px}
+#trail li.off b{color:var(--rust)}
+#trail b{font-size:17px}
+#route{display:flex;flex-direction:column}
+#route button{align-self:flex-start}
+.note{padding:11px 15px;background:#f3efe3;border-left:3px solid #c79033;border-radius:3px}
+details{padding:4px 0}
+summary{cursor:pointer;font-weight:620;line-height:1.4}
+summary:hover,a:hover{color:var(--rust)}
+header a:hover{color:var(--gold)}
+#inspector{scroll-margin-top:18px}
+select{width:100%;font-weight:500}
+code,pre{font:14px/1.5 var(--mono)}
+pre{background:#102f2d;border-radius:10px;color:#fff4d8;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:370px;min-height:162px;padding:16px;margin:0}
+footer{padding:15px 0 30px;border-top:1px solid var(--rule)}
+footer .links{gap:10px 18px}
+#warning{margin:24px auto;padding:24px}
+[hidden]{display:none!important}
+@media(max-width:890px){
+ .wrap{width:94%}.panel{padding:16px}.grid{gap:12px}.track button{font-size:15px;padding:10px}
+ .track{gap:6px}.flag{letter-spacing:.6px}.step{font-size:10px;letter-spacing:0}
 }
-const getR=id=>document.getElementById('r'+id)
-const menu=getR('Case')
-examples.forEach((x,i)=>menu.add(new Option(x.ticket+' · '+x.item,i)))
-menu.value='6'
-let done=0
-const cards=[1,2,4].map(bit=>{
- const b=document.createElement('button')
- b.onclick=()=>{done^=bit;paintR()}
- getR('Actions').append(b);return b
-})
-function paintR(){
- const x=examples[+menu.value],{before,path,minimum}=rehearse(x,done)
- getR('Bill').textContent=x.vendor+' · $'+x.amount+' order + $'+x.prior+' prior spend = $'+(x.amount+x.prior)+' for this show.'
- path.trace.forEach((t,i)=>{
-   const b=cards[i],on=Boolean(done&(1<<i)),title=document.createElement('strong')
-   b.disabled=!before[i].stop;b.setAttribute('aria-pressed',String(on))
-   title.textContent=t.desk+' · '+(on?'Fixed':t.stop?'Hold':'Clear')
-   b.replaceChildren(title,t.seen)
-   const note=document.createElement('span')
-   note.textContent=on?'Undo fix':t.stop?before[i].next:t.reason
-   b.append(note)
- })
- const left=path.trace.filter(t=>t.stop),min=before.filter((t,i)=>minimum&(1<<i))
- getR('Outcome').textContent=left.length?'On hold · '+left.map(t=>t.desk).join(' + '):'Ready for release in this simulation'
- getR('Proof').textContent=min.length?'Shortest route from the original order ('+min.length+'). '+min.map(t=>t.next).join(' '):'The original order already meets all three policies.'
+@media(max-width:720px){
+ .wrap{width:91%}.top{height:55px}.brand{font-size:22px}header a{font-size:13px}
+ .spot{display:none}.light>div{max-width:100%}.light{padding:19px 0 24px}
+ h1{font-size:clamp(35px,8.5vw,47px)}.flag{font-size:11px}
+ .grid{grid-template-columns:1fr}.track{display:grid;grid-template-columns:1fr 1fr}
+ .track button{font-size:15px}.step{font-size:11px;margin-bottom:2px}
+ .stack>*+*{margin-top:14px}main{padding:18px 0}.panel{padding:15px}.sum span{font-size:13px}
+ .amount{font-size:29px}.sum{gap:5px}
 }
-menu.onchange=getR('Reset').onclick=()=>{done=0;paintR()}
-paintR()
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="top"><div class="brand"><i aria-hidden="true">✳</i>Stage Door</div>
+<a href="dispatch.html">Try the dispatch desk →</a></div>
+<div class="light">
+<svg class="spot" viewBox="0 0 346 235" aria-hidden="true" fill="none">
+<path d="M223 73 20 212h223l28-109z" fill="#ffe49d" opacity=".18"/>
+<path d="M230 78 57 211h157l50-112z" fill="#ffdb85" opacity=".25"/>
+<path d="m238 83-142 128h91l70-116z" fill="#ffc465" opacity=".3"/>
+<ellipse cx="131" cy="212" rx="111" ry="10" fill="#fed388"/>
+<path d="M12 224h319M209 0h126M257 0v34M230 0v15h53V0" stroke="#f4dbc0" stroke-width="1.6"/>
+<path d="M218 38h83v23q0 12-10 12h-40" stroke="#e5b984" stroke-width="3"/>
+<g transform="translate(264 59) rotate(31)" stroke="#f6c880" stroke-width="2">
+<rect x="-28" y="-30" width="56" height="65" rx="5" fill="#143e37"/>
+<path d="M-28-17h56M-15 0h30M-15 7h30M-15 14h30M-31 26h62"/>
+<rect x="-35" y="33" width="70" height="9" rx="3" fill="#ffd58b"/>
+</g>
+<g fill="#ffdc92"><circle cx="150" cy="158" r="2"/><circle cx="194" cy="138" r="2"/><circle cx="221" cy="157" r="2"/><circle cx="124" cy="182" r="2"/><circle cx="175" cy="180" r="1.5"/><circle cx="210" cy="119" r="1.5"/></g>
+</svg>
+<div><div class="flag">ContextCon 07 &nbsp; / &nbsp; Show Your Work</div>
+<h1><span id="subject">A spotlight.</span> <em id="hook">Two quotes.</em></h1>
+<p id="premise">A new shift must verify the supplier’s replacement quote.</p>
+</div></div>
+</div></header>
+<div class="wrap">
+<noscript>Enable JavaScript to check the archived rehearsal. No purchase can be approved here.</noscript>
+<div id="warning" role="alert" hidden></div>
+<main id="stage" class="stack" hidden>
+ <div class="line">
+  <b>Replay the handoff</b>
+  <span class="small">Offline · Fictional order · 27 and 29 Dec 2026</span>
+ </div>
+ <div class="track" role="group" aria-label="Compare delivery of the replacement quote">
+  <button id="archive" aria-controls="summary"><span class="step">01 · Meko capture</span>Recover both quotes</button>
+  <button id="missing" aria-controls="summary"><span class="step">02 · Local test</span>Remove the reference</button>
+  <button id="stale" aria-controls="summary"><span class="step">03 · Unsafe test</span>Trust the old quote</button>
+  <button id="manual" aria-controls="summary"><span class="step">04 · Local control</span>Carry both files</button>
+ </div>
+ <div class="grid" id="summary">
+  <section class="panel stack" aria-labelledby="verdict">
+    <div class="unit" aria-live="polite" aria-atomic="true">
+     <div id="mode" class="flag"></div><h2 id="verdict"></h2>
+    </div>
+    <div class="unit"><p id="baseline" class="small" hidden></p><div class="sum" id="math"></div></div>
+    <div class="unit" id="checks"></div>
+    <p class="note" id="meaning"></p>
+  </section>
+  <section class="panel stack" id="route" aria-labelledby="routeName">
+    <div class="unit"><div class="flag" id="routeTag"></div><h3 id="routeName"></h3></div>
+    <ol id="trail"></ol>
+    <button id="recover" aria-controls="summary" hidden>Restore the Meko reference ↑</button>
+    <button id="show" aria-controls="inspector" aria-expanded="false">Inspect the Meko calls ↓</button>
+  </section>
+ </div>
+ <section class="panel stack" id="inspector" aria-labelledby="recordName" hidden>
+  <div class="line"><h2 id="recordName" tabindex="-1">The client record</h2><button id="close">Back to the comparison ↑</button></div>
+  <p class="small">The 28 original operations include repeated reads while each turn was saved. A separate check two days later made eight reads. These are redacted client observations. The operator supplied the dates.</p>
+  <div class="track" role="group" aria-label="Recorded conversations and later audit">
+   <button id="g0"><span class="step">7 operations</span>First quote</button>
+   <button id="g1"><span class="step">10 operations</span>Amendment</button>
+   <button id="g2"><span class="step">11 operations</span>Review</button>
+   <button id="g3"><span class="step">8 reads</span>Two days later</button>
+  </div>
+  <div class="grid">
+    <div class="stack">
+     <label class="unit"><b>Archived operation</b><select id="op"></select></label>
+     <div class="unit"><h3 id="method"></h3><p class="source" id="path"></p><p id="annotation"></p></div>
+     <div class="note" id="footnote"></div>
+     <p class="small">Methods and timings come from the logs. The client code explains the purpose. Related fields come from saved outputs. Private locators and raw replies were omitted.</p>
+    </div>
+    <div class="unit">
+     <b>Archived fields</b>
+     <pre id="fields" tabindex="0" aria-label="Original log entry and associated fields"></pre>
+    </div>
+  </div>
+  <div class="links">
+   <a href="relay.json" download>Original record (.json)</a>
+   <a href="measured.json" download>Later readback (.json)</a>
+   <a href="proof.txt" download>Cross-check (.txt)</a>
+  </div>
+ </section>
+ <details class="panel unit" id="verify">
+  <summary>Verify the result independently</summary>
+  <p>In the extracted review folder, run <code>node verify-handoff.cjs</code> with Node.js 24 or newer. No install, account or network required. Compare the output with <a href="proof.txt" download>proof.txt</a>.</p>
+  <p>A fresh local reader gets the order identity and expected revision count. It has no file access to the two captures. It asks for references, files and policy texts. A local adapter supplies the published fields and placeholder references. The parent checks its decisions against the archive.</p>
+  <p>The request and amendment were stored in separate Meko conversations. The third process knew to expect two versions. It could not discover an unannounced third. The client checked the rules. Another complete handoff gives the same result.</p>
+  <p class="small">This checks consistency, without certifying private service responses or measuring savings. Only the 36 historical calls shown here are in this case. They are already included in the <a href="recorded-audit.txt">13-order audit</a>.</p>
+ </details>
+</main>
+<footer class="unit"><div class="links"><a href="shift-test.html">Try a two-minute review</a><a href="dispatch.html">Pass a dispatch job</a><a href="offer.html">Trace the receipt ledger</a><a href="library.html">More rehearsals</a></div>
+<p>Binbin Xu · Fictional theater · No purchases, signatures or new service calls</p></footer>
+</div>
+<script id="raw" type="application/json">{"relay":{"simulation":true,"independentSessions":true,"runs":[{"role":"request","calls":[{"name":"conversation_create","ms":2354},{"name":"artifact_put","ms":336},{"name":"memory_add","ms":557},{"name":"conversation_add_message","ms":435},{"name":"conversation_get","ms":1537},{"name":"conversation_get","ms":558},{"name":"conversation_get","ms":583}],"output":{"ticket":"SD-113","vendor":"Finch","item":"Follow spot","show":"Encore","currency":"USD","prior":250,"quotes":1,"minutes":45,"sign":false,"version":1,"amount":500,"replaces":null}},{"role":"amend","calls":[{"name":"conversation_create","ms":2160},{"name":"context_search","ms":2967},{"name":"artifact_get","ms":742},{"name":"artifact_put","ms":270},{"name":"memory_add","ms":581},{"name":"conversation_add_message","ms":1183},{"name":"conversation_get","ms":309},{"name":"conversation_get","ms":531},{"name":"conversation_get","ms":537},{"name":"conversation_get","ms":399}],"output":{"ticket":"SD-113","vendor":"Finch","item":"Follow spot","show":"Encore","currency":"USD","prior":250,"quotes":1,"minutes":45,"sign":false,"version":2,"amount":501,"replaces":1}},{"role":"review","calls":[{"name":"conversation_create","ms":1167},{"name":"context_search","ms":1202},{"name":"artifact_get","ms":294},{"name":"context_search","ms":1076},{"name":"artifact_get","ms":348},{"name":"context_search","ms":742},{"name":"conversation_add_message","ms":773},{"name":"conversation_get","ms":511},{"name":"conversation_get","ms":613},{"name":"conversation_get","ms":445},{"name":"conversation_get","ms":557}],"output":{"input":[{"ticket":"SD-113","vendor":"Finch","item":"Follow spot","show":"Encore","currency":"USD","prior":250,"quotes":1,"minutes":45,"sign":false,"version":1,"amount":500,"replaces":null},{"ticket":"SD-113","vendor":"Finch","item":"Follow spot","show":"Encore","currency":"USD","prior":250,"quotes":1,"minutes":45,"sign":false,"version":2,"amount":501,"replaces":1}],"policies":["STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total."],"decisions":[{"version":1,"amount":500,"total":750,"blocks":[],"first":"Release","checks":[{"desk":"Stage manager","fact":"45 min before curtain","rule":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","stop":false},{"desk":"Buyer","fact":"$500 with 1 quote","rule":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","stop":false},{"desk":"Producer","fact":"$250 + $500 = $750 · unsigned","rule":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","stop":false}]},{"version":2,"amount":501,"total":751,"blocks":["Buyer","Producer"],"first":"Quotes","checks":[{"desk":"Stage manager","fact":"45 min before curtain","rule":"STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.","stop":false},{"desk":"Buyer","fact":"$501 with 1 quote","rule":"STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.","stop":true},{"desk":"Producer","fact":"$250 + $501 = $751 · unsigned","rule":"STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total.","stop":true}]}]}}]},"measured":{"mode":"live readback","ticket":"SD-113","simulation":true,"matchedTitles":3,"matchedTurns":3,"matchedArtifacts":2,"matchedPolicies":3,"decisions":[{"version":1,"total":750,"blocks":[]},{"version":2,"total":751,"blocks":["Buyer","Producer"]}],"calls":[{"name":"conversation_get","ms":3862},{"name":"conversation_get","ms":1000},{"name":"conversation_get","ms":2701},{"name":"context_search","ms":1993},{"name":"artifact_get","ms":270},{"name":"context_search","ms":1282},{"name":"artifact_get","ms":493},{"name":"context_search","ms":1366}]}}</script>
+<script>(() => {
+  // site/house.mjs
+  var rules = [
+    "STAGE07-CAP | Show night. A single purchase over $500 needs two independent quotes. At exactly $500 one quote is sufficient.",
+    "STAGE07-LEAD | Supplies must be delivered at least 30 minutes before curtain. A delivery at exactly 30 minutes is on time.",
+    "STAGE07-SPLIT | Add prior purchases for the same vendor and show. Above $750 total, require a producer sign-off. Splitting invoices never resets the total."
+  ];
+  function checkedRules(hits) {
+    if (!Array.isArray(hits)) throw Error("No policy search results.");
+    const found = /* @__PURE__ */ new Set();
+    for (const line of hits) {
+      if (typeof line !== "string") throw Error("Unreadable policy evidence.");
+      if (!/^STAGE07-/i.test(line.trim())) continue;
+      if (!rules.includes(line)) throw Error("Policy conflict. Ask the producer to verify the active revision.");
+      found.add(line);
+    }
+    if (found.size !== rules.length) throw Error("Missing policy evidence. Hold for manual review.");
+    return [...found];
+  }
+  Object.freeze(rules);
+
+  // site/engine.mjs
+  var examples = [
+    ["Backdrop rental", "North", 520, 1, 70, 0, false, "Quotes"],
+    ["Haze fluid", "Vale", 310, 1, 70, 465, false, "Sign off"],
+    ["Chorus scarves", "Hatch", 500, 1, 30, 250, false, "Release"],
+    ["Ticket paper", "Type", 110, 1, 26, 0, false, "Delivery"],
+    ["Spare headset", "North", 590, 2, 42, 0, false, "Release"],
+    ["Light gels", "Vale", 380, 1, 30, 465, true, "Release"],
+    ["Rolling riser", "Lift", 745, 2, 16, 210, false, "Delivery"],
+    ["Music stands", "Loop", 501, 1, 30, 0, false, "Quotes"],
+    ["Wardrobe repair", "Hatch", 289, 1, 88, 500, false, "Sign off"],
+    ["Paint touch-up", "North", 40, 1, 39, 700, false, "Release"],
+    ["Flooring", "Lift", 612, 2, 31, 196, true, "Release"],
+    ["Seat numbers", "Type", 82, 1, 28, 110, false, "Delivery"]
+  ].map(([item, vendor, amount, quotes, minutes, prior, sign, expected], i) => ({ ticket: "SD-" + (101 + i), item, vendor, amount, quotes, minutes, prior, sign, expected }));
+  function decide(x, rules2) {
+    rules2 = checkedRules(rules2);
+    const rule = (name) => rules2.find((t) => t.startsWith("STAGE07-" + name + " |"));
+    const cut = (k2, p) => Number(rule(k2)?.match(p)?.[1]);
+    const cap = cut("CAP", /over \$(\d+)/), lead = cut("LEAD", /at least (\d+) minutes/), split = cut("SPLIT", /Above \$(\d+)/);
+    if (![cap, lead, split].every((v) => v > 0 && isFinite(v))) throw Error("Missing policy evidence. Hold for manual review.");
+    if (![x.amount, x.prior, x.minutes, x.quotes].every(Number.isSafeInteger) || !Number.isSafeInteger(x.amount + x.prior) || x.minutes < 0 || x.amount <= 0 || x.quotes <= 0 || x.prior < 0 || typeof x.sign !== "boolean") throw Error("Invalid ticket");
+    let trace = [];
+    function check(desk, key2, seen, stop2, reason, next) {
+      trace.push({ desk, policy: rule(key2), seen, stop: stop2, reason, next });
+    }
+    check("Stage manager", "LEAD", x.minutes + " min before curtain", x.minutes < lead, "The crew needs " + lead + " minutes to set up.", "Bring delivery forward by " + Math.max(0, lead - x.minutes) + " minutes.");
+    check("Buyer", "CAP", "$" + x.amount + " with " + x.quotes + " quote" + (x.quotes === 1 ? "" : "s"), x.amount > cap && x.quotes < 2, "Orders above $" + cap + " need two quotes.", "Collect one more independent quote.");
+    check("Producer", "SPLIT", "$" + x.prior + " + $" + x.amount + " = $" + (x.amount + x.prior) + (x.sign ? " · signed" : " · unsigned"), x.amount + x.prior > split && !x.sign, "Spending above $" + split + " per vendor for this show needs a producer signature.", "Get producer sign-off on the combined amount.");
+    const k = trace.findIndex((t) => t.stop);
+    return { result: k < 0 ? "Release" : ["Delivery", "Quotes", "Sign off"][k], trace };
+  }
+
+  // site/revision.mjs
+  function requireThat(ok, msg) {
+    if (!ok) throw Error(msg);
+  }
+  var valid = (x) => Number.isSafeInteger(x) && x >= 0;
+  function fields(x, names) {
+    requireThat(x && Object.getPrototypeOf(x) === Object.prototype && Object.keys(x).sort().join(",") === names.split(" ").sort().join(","), "Unexpected record fields");
+  }
+  function orderAt(version) {
+    const fields2 = { ticket: "SD-113", vendor: "Finch", item: "Follow spot", show: "Encore", currency: "USD", prior: 250, quotes: 1, minutes: 45, sign: false };
+    requireThat([1, 2].includes(version), "Unknown revision");
+    return { ...fields2, version, amount: version === 1 ? 500 : 501, replaces: version === 1 ? null : 1 };
+  }
+  function compare(v, w) {
+    return JSON.stringify(v) === JSON.stringify(w);
+  }
+  function review(docs, expect, policies) {
+    const rules2 = checkedRules(policies);
+    requireThat(Array.isArray(docs) && docs.length === expect && [1, 2].includes(expect), "Need the complete revision history");
+    const records = [...docs].sort((a, b) => a.version - b.version);
+    return records.map((x, i) => {
+      fields(x, "ticket vendor item show currency prior quotes minutes sign version amount replaces");
+      const v = i + 1;
+      requireThat(x.version === v && x.replaces === (i || null), "Broken revision sequence");
+      const anchor = records[0];
+      for (const key2 of ["ticket", "item", "currency", "vendor", "show", "prior", "minutes", "quotes", "sign"]) {
+        requireThat(x[key2] === anchor[key2], "Scope changed. Review the original order.");
+      }
+      requireThat([x.ticket, x.item, x.show, x.vendor].every((t) => typeof t === "string" && t.trim()) && x.currency === "USD", "Missing scope or wrong currency");
+      const result = decide(x, rules2);
+      return { version: v, amount: x.amount, total: x.prior + x.amount, blocks: result.trace.filter((t) => t.stop).map((t) => t.desk), first: result.result, checks: result.trace.map((t) => ({ desk: t.desk, fact: t.seen, rule: t.policy, stop: t.stop })) };
+    });
+  }
+  function verifyPackage(capture) {
+    fields(capture, "simulation independentSessions runs");
+    requireThat(capture.simulation === true && capture.independentSessions === true && capture.runs.length === 3, "Missing conversations");
+    const roles = ["request", "amend", "review"];
+    const templates = [
+      ["conversation_create", "artifact_put", "memory_add"],
+      ["conversation_create", "context_search", "artifact_get", "artifact_put", "memory_add"],
+      ["conversation_create", "context_search", "artifact_get", "context_search", "artifact_get", "context_search"]
+    ];
+    for (const [k, q] of capture.runs.entries()) {
+      fields(q, "role calls output");
+      requireThat(q.role === roles[k], "Wrong handoff order");
+      const order2 = [...templates[k], "conversation_add_message", "conversation_get"];
+      for (const [j, call] of q.calls.entries()) {
+        fields(call, "name ms");
+        requireThat(valid(call.ms) && call.name === (order2[j] || "conversation_get"), "Incomplete call log");
+      }
+      requireThat(q.calls.length >= order2.length, "Missing readback");
+    }
+    const [open, change, desk] = capture.runs.map((r) => r.output);
+    requireThat(compare(open, orderAt(1)) && compare(change, orderAt(2)), "Unverified ticket values");
+    fields(desk, "input policies decisions");
+    requireThat(compare(desk.input, [open, change]), "Reader saw different revisions");
+    requireThat(desk.policies.length === 3 && new Set(desk.policies).size === 3, "Policy count");
+    const answer = review([open, change], 2, desk.policies);
+    requireThat(compare(answer, desk.decisions), "Replayed result differs");
+    return answer;
+  }
+
+  // site/reader.mjs
+  var fixed = "ticket vendor item show currency prior quotes minutes sign version amount replaces".split(" ").sort().join("|");
+  var word = (v) => typeof v === "string" && v.length > 0 && v.length < 100 && v.trim().length > 0;
+  function order(x, scope, revision) {
+    requireThat(x && Object.keys(x).sort().join("|") === fixed, "Incomplete order fields");
+    for (const key2 of ["ticket", "vendor", "show", "item"]) requireThat(x[key2] === scope[key2], "Wrong job");
+    requireThat(x.currency === "USD" && x.version === revision && x.replaces === (revision === 1 ? null : revision - 1), "Wrong revision");
+    requireThat(Number.isSafeInteger(x.prior + x.amount) && typeof x.sign === "boolean", "Invalid figure");
+    return x;
+  }
+  function* readShift(input) {
+    const { scope, via } = input;
+    requireThat(scope && ["ticket", "vendor", "show", "item"].every((k) => word(scope[k])) && scope.expected === 2, "Missing dispatch brief");
+    let orders = [], rules2;
+    if (via === "memory") {
+      const seen = /* @__PURE__ */ new Set();
+      for (let v = 1; v <= scope.expected; v++) {
+        const key2 = ["Spot", "redacted", scope.ticket.replace("-", ""), scope.show, scope.vendor, "revision", v, "ledger", "pointer", ""].join(" ");
+        const hits = yield { name: "context_search", query: key2, force_source: "memory", limit: 12 };
+        requireThat(Array.isArray(hits) && hits.every(word), "Malformed memory result");
+        const matching = new Set(hits.filter((x) => x.startsWith(key2)));
+        requireThat(matching.size === 1, "Need one distinct reference for revision " + v);
+        const token = [...matching][0].slice(key2.length);
+        requireThat(word(token) && !seen.has(token) && !/[\s]/.test(token), "Bad or repeated file reference");
+        seen.add(token);
+        const file = yield { name: "artifact_get", token };
+        orders.push(order(file, scope, v));
+      }
+      rules2 = yield { name: "context_search", query: "STAGE07-CAP STAGE07-SPLIT STAGE07-LEAD show night delivery vendor expenses", force_source: "memory", limit: 12 };
+    } else {
+      requireThat(["manual", "stale"].includes(via), "Unsupported delivery");
+      const bundle = yield { name: "local_handoff" };
+      const n = via === "stale" ? 1 : scope.expected;
+      requireThat(Array.isArray(bundle?.orders) && bundle.orders.length === n, "Incomplete package");
+      orders = bundle.orders.map((x, i) => order(x, scope, i + 1));
+      rules2 = bundle.rules;
+    }
+    const count = via === "stale" ? 1 : scope.expected;
+    const decisions = review(orders, count, checkedRules(rules2));
+    return { kind: via === "stale" ? "unsafe comparison" : "review", decisions };
+  }
+  function drive(generator, reply) {
+    try {
+      const result = generator.next(reply);
+      return result.done ? { result: result.value } : { request: result.value };
+    } catch (error) {
+      return { stop: error.message };
+    }
+  }
+
+  // site/reconcile-mcp.mjs
+  function same(a, b) {
+    if (Object.is(a, b)) return true;
+    if (!a || !b || typeof a !== "object" || typeof b !== "object" || Array.isArray(a) !== Array.isArray(b)) return false;
+    return Object.keys(a).length === Object.keys(b).length && Object.keys(a).every((k) => Object.hasOwn(b, k) && same(a[k], b[k]));
+  }
+
+  // site/two-days.mjs
+  var sequence = [
+    "conversation_get",
+    "conversation_get",
+    "conversation_get",
+    "context_search",
+    "artifact_get",
+    "context_search",
+    "artifact_get",
+    "context_search"
+  ];
+  var labels = [
+    "Request turn",
+    "Amendment turn",
+    "Review turn",
+    "Original pointer",
+    "Original quote",
+    "Replacement pointer",
+    "Replacement quote",
+    "House rules"
+  ];
+  function compareDays(relay, measured) {
+    const original = verifyPackage(relay).map(({ version, total, blocks }) => ({ version, total, blocks }));
+    const calls2 = sequence.map((name, i) => ({ name, ms: [3862, 1e3, 2701, 1993, 270, 1282, 493, 1366][i] }));
+    const expected = {
+      mode: "live readback",
+      ticket: "SD-113",
+      simulation: true,
+      matchedTitles: 3,
+      matchedTurns: 3,
+      matchedArtifacts: 2,
+      matchedPolicies: 3,
+      decisions: original,
+      calls: calls2
+    };
+    requireThat(same(expected, measured), "The second readback does not reconcile with the released evidence.");
+    const parts = measured.calls.map((c, i) => ({ ...c, label: labels[i] }));
+    const groups = [["Three conversations", 0, 3], ["Two artifacts via memory", 3, 7], ["Three rules", 7, 8]].map(([label, first, end]) => ({ label, ms: parts.slice(first, end).reduce((n, c) => n + c.ms, 0), first, end }));
+    return { parts, groups, ms: groups.reduce((n, g) => n + g.ms, 0), original, matched: measured.decisions };
+  }
+
+  // site/crosscheck.mjs
+  var timings = [2354, 336, 557, 435, 1537, 558, 583, 2160, 2967, 742, 270, 581, 1183, 309, 531, 537, 399, 1167, 1202, 294, 1076, 348, 742, 773, 511, 613, 445, 557];
+  var conditions = ["archive", "missing", "stale", "manual"];
+  var same2 = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+  var copy = (x) => JSON.parse(JSON.stringify(x));
+  function validate({ relay, measured }) {
+    const days = compareDays(relay, measured);
+    requireThat(same2(relay.runs.map((x) => x.calls.length), [7, 10, 11]) && same2(relay.runs.flatMap((x) => x.calls.map((c) => c.ms)), timings), "Capture timing mismatch");
+    requireThat(same2(Object.keys(relay), ["simulation", "independentSessions", "runs"]), "Unexpected archive format");
+    return days;
+  }
+  function brief(which) {
+    requireThat(conditions.includes(which), "Unknown control");
+    return { scope: { ticket: "SD-113", show: "Encore", item: "Follow spot", vendor: "Finch", expected: 2 }, via: ["missing", "archive"].includes(which) ? "memory" : which };
+  }
+  var key = (v) => "Spot redacted SD113 Encore Finch revision " + v + " ledger pointer ";
+  function transport(relay, which, q, step) {
+    const orders = relay.runs.slice(0, 2).map((r) => r.output);
+    const rules2 = relay.runs[2].output.policies;
+    if (["manual", "stale"].includes(which)) {
+      requireThat(!step && q.name === "local_handoff", "Unexpected request for local documents");
+      return copy({ orders: orders.slice(0, which === "manual" ? 2 : 1), rules: rules2 });
+    }
+    requireThat(step < 5, "Unexpected extra read");
+    if (step % 2) {
+      requireThat(q.name === "artifact_get" && q.token === "local-" + (step + 1) / 2, "Unexpected artifact");
+      return copy(orders[(step - 1) / 2]);
+    }
+    requireThat(q.name === "context_search" && q.force_source === "memory" && q.limit === 12, "Unexpected search");
+    if (step === 4) {
+      requireThat(q.query === "STAGE07-CAP STAGE07-SPLIT STAGE07-LEAD show night delivery vendor expenses", "Unexpected policy query");
+      return copy(rules2);
+    }
+    const v = step / 2 + 1;
+    requireThat(q.query === key(v), "Wrong retrieval cue");
+    return which === "missing" && v === 2 ? [] : [key(v) + "local-" + v];
+  }
+  function run(data, which) {
+    const generator = readShift(brief(which)), events = [];
+    let step = drive(generator);
+    while (step.request) {
+      const response = transport(data.relay, which, step.request, events.length);
+      events.push({ request: step.request, response });
+      step = drive(generator, response);
+    }
+    return { which, events, ...step };
+  }
+  function verify(data) {
+    const days = validate(data);
+    const [archive, missing, stale, manual] = conditions.map((k) => run(data, k));
+    const original = data.relay.runs[2].output.decisions;
+    requireThat(same2(archive.result.decisions, original) && same2(archive.result, manual.result), "Archive and complete file control disagree");
+    requireThat(same2(stale.result.decisions, [original[0]]) && stale.result.kind === "unsafe comparison", "Invalid stale control");
+    requireThat(missing.events.length === 3 && missing.stop === "Need one distinct reference for revision 2" && !missing.result, "A missing pointer produced a decision");
+    return { days, archive, missing, stale, manual };
+  }
+  var moods = ["Order entered", "Quote replaced", "Final review", "Later readback"];
+  var methods = [
+    ["Create the request conversation", "Store the first quote", "Leave its memory reference", "Save the original turn"],
+    ["Create the amendment conversation", "Find the first reference", "Read the first quote", "Store the new quote", "Leave its memory reference", "Save the amendment turn"],
+    ["Create the reviewer conversation", "Find the first reference", "Read the first quote", "Find the new reference", "Read the new quote", "Find the house rules", "Save both decisions"],
+    labels
+  ];
+  function calls(data) {
+    const sections = [...data.relay.runs.map((r) => r.calls), data.measured.calls];
+    return sections.flatMap((list, i) => list.map((call, j) => {
+      const archive = i === 3 ? "measured.json" : "relay.json";
+      const path = (i === 3 ? "" : "runs[" + i + "].") + "calls[" + j + "]";
+      const fields2 = { [path]: call };
+      const related = (k, v) => {
+        fields2[k] = v;
+      };
+      if (i < 2 && j >= 1) related("runs[" + i + "].output", data.relay.runs[i].output);
+      if (i === 2 && j > 0) {
+        const desk = data.relay.runs[2].output;
+        if (j <= 4) {
+          const v = j < 3 ? 0 : 1;
+          related("runs[2].output.input[" + v + "]", desk.input[v]);
+        } else if (j === 5) related("runs[2].output.policies", desk.policies);
+        else related("runs[2].output.decisions", desk.decisions);
+      }
+      if (i === 3) {
+        for (const k of ["matchedTurns", "matchedArtifacts", "matchedPolicies", "decisions"]) related(k, data.measured[k]);
+      }
+      return { archive, path, fields: fields2, group: i, ordinal: j + 1, label: moods[i], note: methods[i][j] || "Check the saved turn", ...call };
+    }));
+  }
+
+  // viewer/verdict.mjs
+  var id = (k) => document.getElementById(k);
+  var say = (k, msg) => id(k).textContent = msg;
+  function create(parent, tag, txt = "", cls = "") {
+    const node = document.createElement(tag);
+    if (txt) node.textContent = txt;
+    if (cls) node.className = cls;
+    parent.append(node);
+    return node;
+  }
+  function stop() {
+    id("stage").hidden = true;
+    id("warning").hidden = false;
+    say("warning", "Review stopped. The archived records or local comparison could not be verified. Open an intact review folder.");
+  }
+  var handle = (fn) => (e) => {
+    if (!id("warning").hidden) return;
+    try {
+      fn(e);
+    } catch {
+      stop();
+    }
+  };
+  var meta = {
+    archive: ["Reconstructed from the capture", "Hold for buyer and producer", "Memory located the replacement. The client applied the same rules to the new price."],
+    missing: ["Local removal · No verdict", "Stop and recover version 2", "A missing reference leaves the latest price unknown. Ask the closing shift to restore the reference. Never fall back to $500."],
+    stale: ["Unsafe comparison · Superseded", "The old quote would pass", "This ignores a known revision. It would miss the second bid and producer signature. Never approve against the old file."],
+    manual: ["Local control · Complete delivery", "Hold for buyer and producer", "Same result. A complete manual handoff works too. Meko let a new process find the files without a person carrying them."]
+  };
+  function begin(data) {
+    const all = verify(data);
+    const ops = calls(data);
+    let active, group;
+    const usd = (v) => "$" + v;
+    function trail(title, description, bad = false) {
+      const row = create(id("trail"), "li", "", bad ? "off" : "");
+      create(row, "b", title);
+      create(row, "p", description);
+    }
+    function price(container, name, value) {
+      const pair = create(container, "div");
+      create(pair, "span", name);
+      create(pair, "b", value, "amount");
+    }
+    function change(mode) {
+      const panel = all[mode];
+      const d = panel.result?.decisions.at(-1);
+      active = mode;
+      const missing = mode === "missing";
+      const first = panel.events[0].request.name === "local_handoff" ? panel.events[0].response.orders[0] : panel.events[1].response;
+      const full = mode === "archive" || mode === "manual";
+      say("subject", missing ? "A spotlight." : "One dollar.");
+      say("hook", missing ? "One file missing." : "Two holds.");
+      const premise = "The theater already spent " + usd(first.prior) + " with " + first.vendor + " on " + first.show + ". ";
+      say("premise", premise + (missing ? "The same supplier replaced its spotlight quote for that show. The new price is unavailable." : "For the same show, Finch changed its spotlight quote from $500 to $501. How did the next shift find out?"));
+      id("baseline").hidden = !full;
+      if (full) {
+        const old = panel.result.decisions[0];
+        say("baseline", "Before · " + usd(first.prior) + " + " + usd(old.amount) + " = " + usd(old.total) + ". One bid was enough. No signature needed.");
+      } else say("baseline", "");
+      id("show").hidden = missing;
+      id("recover").hidden = !missing;
+      id("verify").hidden = missing;
+      if (missing) {
+        id("verify").open = false;
+        id("op").replaceChildren();
+        for (const k of ["fields", "method", "path", "annotation", "footnote"]) say(k, "");
+      }
+      for (const k of conditions) id(k).setAttribute("aria-pressed", String(k === mode));
+      const [tag, title, why] = meta[mode];
+      say("mode", tag);
+      say("verdict", title);
+      say("meaning", why);
+      const sum = id("math"), checks = id("checks");
+      sum.replaceChildren();
+      checks.replaceChildren();
+      id("trail").replaceChildren();
+      price(sum, "Earlier", usd(first.prior));
+      create(sum, "span", "+", "op");
+      price(sum, mode === "stale" ? "Old quote" : "Latest quote", d ? usd(d.amount) : "?");
+      create(sum, "span", "=", "op");
+      price(sum, "Total", d ? usd(d.total) : "?");
+      if (d) {
+        const [lead, bid, producer] = d.checks;
+        for (const [item, note] of [
+          [bid, bid.stop ? "Over $500. Get a second bid." : "One bid covers exactly $500."],
+          [producer, producer.stop ? "Over $750. Get a signature." : "At $750, no signature required."],
+          [lead, "45 minutes to set up. Need 30."]
+        ]) {
+          const p = create(checks, "div");
+          create(p, "b", item.desk + " · " + (item.stop ? "Hold" : "Pass") + "  ");
+          create(p, "span", note, "small");
+        }
+      } else {
+        create(checks, "p", "The review request expects two versions.");
+        create(checks, "p", "One file is available. No checks can clear the order.", "small");
+      }
+      say("routeTag", mode === "archive" ? "27 Dec · Three Meko conversations" : "Local comparison · No service requests");
+      if (mode === "archive") {
+        say("routeName", "What did the next shift know?");
+        trail("Buyer filed $500", "Stored the quote and left a reference in memory.");
+        trail("Second shift replaced it with $501", "Retrieved version 1 and saved a new file and reference.");
+        trail("Reviewer expected two versions", "A fresh process found both files and the rules. A later check matched all three turns.");
+      } else if (mode === "missing") {
+        say("routeName", "Where does retrieval stop?");
+        trail("First reference found", "The first file still says $500.");
+        trail("Second reference removed", "The search returns no matching reference.", true);
+        trail("No second file, no decision", "The reader stops before it can apply the rules.", true);
+      } else if (mode === "stale") {
+        say("routeName", "What goes wrong with a stale copy?");
+        trail("Old file only", "This control pretends the first version was the last.");
+        trail("Same three rules", "Delivery, bidding and vendor spend all passed at $500.");
+        trail("Two requirements disappear", "The replacement is $501. Using the old file hides both holds.", true);
+      } else {
+        say("routeName", "Is memory doing the arithmetic?");
+        trail("Both quotes delivered directly", "The local reader gets both files and the same policies.");
+        trail("No lookup needed", "A person or another system must supply the complete set.");
+        trail("Identical decision", "Discovery changed. The rule checks stayed the same.");
+      }
+      if (!id("inspector").hidden) hide();
+    }
+    function showCall() {
+      if (active === "missing" || id("inspector").hidden) return;
+      const c = ops[Number(id("op").value)];
+      if (!c || c.group !== group) throw Error("Select one recorded operation.");
+      say("method", c.name + " · " + c.ms.toLocaleString("en-US") + " ms");
+      say("path", c.archive + " / " + c.path);
+      say("annotation", c.note + ".");
+      say("fields", JSON.stringify(c.fields, null, 2));
+      say("footnote", group === 3 ? "The later run matched three turns, two artifacts and three rules. Eight recorded round trips total " + (all.days.ms / 1e3).toFixed(3) + " seconds. The summary omits the actual replies." : group === 2 ? "The reviewer knew to look for revisions 1 and 2. The current order uses $501 in place of $500. The two quotes are never added together." : "The original client requested a stored turn and checked it against its own output before export. Repeated reads count separately.");
+    }
+    function select(g) {
+      if (active === "missing" || id("inspector").hidden) return;
+      group = g;
+      for (let n = 0; n < 4; n++) id("g" + n).setAttribute("aria-pressed", String(n === g));
+      const list = id("op");
+      list.replaceChildren();
+      for (const [i, c] of ops.entries()) if (c.group === g) create(list, "option", c.ordinal + " · " + c.note).value = String(i);
+      list.value = String([2, 11, 21, 34][g]);
+      showCall();
+    }
+    function reveal() {
+      if (active === "missing") return;
+      id("inspector").hidden = false;
+      id("show").setAttribute("aria-expanded", "true");
+      select(2);
+      const focus = () => {
+        if (id("inspector").hidden || id("stage").hidden) return;
+        id("recordName").focus({ preventScroll: true });
+        id("inspector").scrollIntoView({ block: "start" });
+      };
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(focus);
+      else focus();
+    }
+    function hide() {
+      id("inspector").hidden = true;
+      id("show").setAttribute("aria-expanded", "false");
+    }
+    for (const k of conditions) id(k).onclick = handle(() => change(k));
+    for (let i = 0; i < 4; i++) id("g" + i).onclick = handle(() => select(i));
+    id("op").onchange = handle(showCall);
+    id("recover").onclick = handle(() => {
+      if (active !== "missing") return;
+      change("archive");
+      id("archive").focus({ preventScroll: true });
+      id("archive").scrollIntoView({ block: "center" });
+    });
+    id("show").onclick = handle(() => {
+      if (id("inspector").hidden) reveal();
+      else hide();
+    });
+    id("close").onclick = handle(() => {
+      hide();
+      id(active).focus({ preventScroll: true });
+      id(active).scrollIntoView({ block: "center" });
+    });
+    change("archive");
+    id("stage").hidden = false;
+  }
+  try {
+    begin(JSON.parse(id("raw").textContent));
+  } catch {
+    stop();
+  }
+})();
 </script>
-<section id="follow" aria-label="Recorded handoff"></section><section id="receiptCase" aria-labelledby="receiptTitle">
-<div class="invite"><div><small>Try a second case &nbsp; / &nbsp; SD-102</small>
-<h2 id="receiptTitle">Would you approve this $310 order?</h2>
-<p>Two receipts from the previous shift could change your answer. <a style="display:inline-block;color:#125444;font-weight:650;text-underline-offset:3px" href="https://stage-door-bx26.surge.sh/memory.html">Compare four decisions on the same bill →</a></p></div>
-<button id="openReceipt" aria-expanded="false" aria-controls="auditSplit" disabled>Find the other bills →</button></div>
-<div id="auditSplit" hidden>
-<p class="guide">First compare $750 with $751. Then try two policy versions. Save any replay to inspect the inputs and verdict. Variations run locally and never change the captured record.</p>
-<div id="scenarios" role="group" aria-label="Replay a change to the order"></div>
-<div class="twocol"><div class="slip"><h3>Vale &nbsp;·&nbsp; Night 04</h3><div id="batch"></div></div>
-<div id="finding" role="status" aria-live="polite"></div></div>
-<details><summary id="calltotal">View captured calls</summary>
-<p>The night desk saved a synthetic ledger as a Meko artifact and put its location in memory. A separate process found that reference, fetched the ledger, retrieved the rules and wrote back the decision. The new ticket supplied no prior total.</p>
-<div class="twocol" id="twoRuns"></div>
-<p>Times are measured round trips, including readback retries. This browser uses captured data. Changing a scenario places no orders and writes no records.</p>
-<a href="./night.json" download>Download the redacted trace and receipts</a></details>
-</div></section><script type="module" src="./split.mjs"></script>
-<div class="grid"><aside class="panel"><div class="queue spread"><small>Purchase queue</small><button id="filter">Holds only</button></div><div id="list"></div></aside>
-<article class="panel" id="detail"></article></div>
-<footer>ContextCon 07 &nbsp; · &nbsp; Real Meko conversation readbacks with synthetic orders. Replays run locally and never place an order. <a href="https://github.com/juzimaoyaoo/stage-door-contextcon#reproduce">Method &amp; limitations</a></footer></main>
-<script src="./data.js"></script><script type=module src="./ui.mjs?v=5"></script></html>
+</body></html>

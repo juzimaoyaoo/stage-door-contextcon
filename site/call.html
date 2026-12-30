@@ -46,6 +46,19 @@ time{font-size:16px;font-variant-numeric:tabular-nums}.section{color:var(--red)}
 @media(max-width:615px){nav{padding:12px 0}.cover{padding:28px 21px}.cover h1{margin:23px 0}.cover p{font-size:16px;max-width:100%}.cover .sub{max-width:82%}.scene{top:-52px;right:-25px;width:45%;height:275px;opacity:.55}.cover button{margin-top:20px}
 .slip{padding:9px 10px;display:grid;gap:3px 12px;align-items:center;grid-template-columns:1fr auto}.slip .tag{grid-column:1;grid-row:1;justify-content:start}.slip .tick{width:18px;height:18px;font-size:14px}
 .slip .price{grid-column:2;grid-row:1/3;align-self:center;margin:0;border:none;padding:0;font-size:31px}.snip{font-size:14px}.grid,.report,.choices{grid-template-columns:1fr;gap:7px}.hint{margin-bottom:16px;padding:8px 12px}.bar{padding:10px 0;gap:5px}.bar h2{font-size:23px}.bar p{font-size:14px;margin-top:3px}.choice{padding:9px 12px;gap:10px}.choices small{margin-top:0;font-size:13px}.submit .primary{width:100%}.section,.label,time,small{font-size:11px}.report{gap:0;margin-bottom:4px}.case{padding:14px 0}.case h2{margin:4px 0 8px}.foot{gap:8px}}
+#lens{margin:0 0 16px;padding:16px 24px;background:#fffdf5;border:1px solid #c9cebc;border-left:4px solid var(--ever)}
+#lens .section{color:var(--ever)}#lens h2{margin:.2em 0 .25em}#lens p{max-width:76ch;color:var(--dull);font-size:15px}
+#restore{font-size:14px;padding:4px 0;border:none;text-decoration:underline;text-underline-offset:4px}
+.bench{display:grid;grid-template-columns:5fr 7fr;gap:22px;align-items:center;margin:14px 0}.knob{display:grid;grid-template-columns:1.25fr 1fr 1fr;align-items:center;gap:5px;margin:7px 0}
+.knob b{font-size:15px}.knob button{font:600 18px/1.2 ui-monospace,monospace;padding:11px 4px}
+.knob button[aria-pressed=true]{color:#fff;background:var(--ever)}
+.reading{padding:14px 18px;background:#103c33;color:white;min-height:136px;border-radius:4px}
+.reading small{color:var(--brass)}.reading b{display:block;font-weight:500;font-size:15px}
+#math{font:normal 23px/1.25 Georgia,serif;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+#receipts{border-top:1px dashed var(--rule);padding-top:12px}#receipts summary{cursor:pointer;font-weight:650}
+#receipts p{margin:8px 0}.tape{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.tape div{padding:12px;background:#f3efe2}.tape span,.tape small{display:block}.tape span{font-size:15px;margin:5px 0}.tape small{color:var(--red)}.tape code{font-size:12px}
+@media(max-width:760px){#lens{padding:12px 15px}.bench,.tape{grid-template-columns:1fr;gap:4px}.knob b,.reading b{font-size:14px}#math{font-size:20px}.reading{padding:12px;min-height:130px}#lens .row{gap:3px}}
 </style>
 </head>
 <body>
@@ -64,6 +77,7 @@ time{font-size:16px;font-variant-numeric:tabular-nums}.section{color:var(--red)}
 <p>The buyer has gone home. A follow spot is waiting on the dock. Read the two shifts’ records and decide what the theater still needs.</p>
 <button id="start" class="primary">Take the desk &nbsp; →</button>
 <p class="sub">Time starts when you open the slips. No cutoff.</p>
+<p class="sub"><a href="./change.html">Skip the test · compare two versions of the rules →</a></p>
 </section>
 <section id="board" hidden>
 <div class="bar"><div><h2 id="case" tabindex="-1">Finch · One order</h2><p id="context"></p></div><div class="clock"><small>Elapsed</small><time id="clock">0:00</time></div></div>
@@ -80,7 +94,26 @@ time{font-size:16px;font-variant-numeric:tabular-nums}.section{color:var(--red)}
 <div class="case"><small class="section">01 &nbsp; / &nbsp; The two shifts</small><h2 id="before"></h2><p id="bill"></p><p class="note" id="diagnosis"></p></div>
 <div class="case"><small class="section">02 &nbsp; / &nbsp; The reviewers</small><h2 id="after"></h2><p id="action"></p><p class="note" id="miss"></p></div>
 </div>
-<div id="trace"><span class="section">Evidence &nbsp; / &nbsp; Meko</span><p id="proof"></p><div class="lane"><a class="primary" href="./review.html#lab">Compare two shifts →</a><a href="./review.html#proof">Inspect all eight reads</a><button id="save">Save my result ↓</button><button id="again">Retry</button></div></div>
+<section id="lens" aria-labelledby="question">
+<div class="row"><small class="section">03 &nbsp; / &nbsp; Try one dollar</small><button id="restore" type="button">Reset to the record ↺</button></div>
+<h2 id="question">Same total. Same approvals?</h2>
+<p>Change the light’s price and keep the total fixed. Earlier spending adjusts to match.</p>
+<div class="bench">
+<div>
+<div class="knob" role="group" aria-label="Light price"><b>The light</b><button id="amount0"></button><button id="amount1"></button></div>
+<div class="knob" role="group" aria-label="Vendor total"><b>Show total</b><button id="sum0"></button><button id="sum1"></button></div>
+</div>
+<div class="reading" role="status" aria-atomic="true">
+<small id="origin"></small><div id="math"></div><b id="ruleA"></b><b id="ruleB"></b>
+</div>
+</div>
+<details id="receipts"><summary>Where did these figures come from?</summary>
+<p>December 29 · Eight Meko reads checked the December 27 record. The three entries below show the two files and the rule lookup.</p>
+<div class="tape" id="tape"></div><p id="receiptRule"></p>
+<p class="note">This comparison runs on your device. Changing the amounts leaves the saved order and your first answer intact.</p>
+</details>
+</section>
+<p class="guide"><a class="primary" href="./change.html">Find the missing check across 13 orders →</a></p><div id="trace"><span class="section">Evidence &nbsp; / &nbsp; Meko</span><p id="proof"></p><div class="lane"><a class="primary" href="./review.html#lab">Compare two shifts →</a><a href="./review.html#proof">Inspect all eight reads</a><button id="save">Save my result ↓</button><button id="again">Retry</button></div></div>
 </section>
 <p class="guide note"><a href="./review.html">Open the full walkthrough</a> &nbsp; · &nbsp; <a href="./recorded-audit.txt">Read the 13-order audit</a></p>
 </main>
@@ -265,6 +298,46 @@ time{font-size:16px;font-variant-numeric:tabular-nums}.section{color:var(--red)}
     const original = [[2354, 336, 557, 435, 1537, 558, 583], [2160, 2967, 742, 270, 581, 1183, 309, 531, 537, 399], [1167, 1202, 294, 1076, 348, 742, 773, 511, 613, 445, 557]];
     if (JSON.stringify(relay.runs.map((r) => r.calls.map((c) => c.ms))) !== JSON.stringify(original)) throw Error("The released timings changed");
     const [a, b] = relay.runs.map((r) => r.output);
+    const saved = relay.runs[2].output;
+    const quotes = [a.amount, b.amount], totals = [prev.total, now.total];
+    const statuses = ["Original · superseded", "Replacement · on file"];
+    const basis = [a, b].map((x) => ({ ...x }));
+    const cells = quotes.map((amount, i) => totals.map((total, j) => {
+      const prior = total - amount;
+      const trace = decide({ ...basis[i], amount, prior }, saved.policies).trace;
+      const flags = trace.map((check) => check.stop);
+      if (i === j && flags.some((flag, k) => flag !== saved.decisions[i].checks[k].stop)) throw Error("Recorded check differs");
+      return { amount, total, prior, flags, source: i === j ? statuses[i] : "What if · local example" };
+    }));
+    let qIndex = 1, tIndex = 1;
+    function showPair(i, j) {
+      qIndex = i;
+      tIndex = j;
+      for (const k of [0, 1]) {
+        $("amount" + k).setAttribute("aria-pressed", String(i === k));
+        $("sum" + k).setAttribute("aria-pressed", String(j === k));
+      }
+      const { amount, total, prior, flags, source } = cells[i][j];
+      put("origin", source);
+      put("math", usd(prior) + " earlier + " + usd(amount) + " = " + usd(total));
+      put("ruleA", flags[1] ? "Buyer · Get another bid." : "Buyer · One quote is enough.");
+      put("ruleB", flags[2] ? "Producer · Sign the total." : "Producer · No signature needed.");
+    }
+    for (const k of [0, 1]) {
+      put("amount" + k, usd(quotes[k]));
+      put("sum" + k, usd(totals[k]));
+      $("amount" + k).onclick = () => showPair(k, tIndex);
+      $("sum" + k).onclick = () => showPair(qIndex, k);
+    }
+    $("restore").onclick = () => showPair(1, 1);
+    for (const [index, caption] of [[4, usd(a.amount) + " · initial quote"], [6, usd(b.amount) + " · replaces the first"], [7, "Three rules retrieved"]]) {
+      const part = proof.parts[index];
+      const paper = node($("tape"), "div");
+      node(paper, "small", "Read " + (index + 1) + "  /  " + part.label);
+      node(paper, "span", caption);
+      node(paper, "code", part.name + " · " + part.ms + " ms");
+    }
+    put("receiptRule", now.checks.slice(1).map((c) => c.rule.split(" | ")[1]).join(" "));
     const roles = ["Stage manager", "Buyer", "Producer", "Release"];
     const amounts = [b.prior, a.amount, b.amount];
     const bills = [
@@ -375,6 +448,8 @@ time{font-size:16px;font-variant-numeric:tabular-nums}.section{color:var(--red)}
         "Synthetic order. Browser timer begins when slips open, stops on submission. No provider signature or independent user test.",
         ""
       ].join("\n");
+      $("receipts").open = false;
+      showPair(1, 1);
       display("end");
       $("verdict").focus();
       $("head").scrollIntoView({ block: "start" });

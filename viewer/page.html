@@ -129,7 +129,7 @@ footer{padding:16px 0 28px;border-top:1px solid var(--line)}
 </div>
 <div class="tools compact" id="demoBar"><button id="compare">Compare two shifts</button><span class="sub">One signed. The other changed the price.</span></div>
 <details id="handoff"><summary>Save or resume this shift</summary>
-<p class="sub">Share a local JSON checkpoint. This desk replays every step. A file must continue your current steps. A newer price on a separate branch requires a fresh review. A missing quotation must be recovered first. Try the saved approval, raise the price, then try it again. Start over or reload to forget local history. Files cannot prove who acted.</p>
+<p class="sub">Share a local JSON checkpoint. This desk replays every step. A file must continue your current steps. A newer price on a separate branch requires a fresh review. A missing quotation must be recovered first. After a conflict, complete the new checks here. Saving an unfinished recheck keeps that requirement. Try the saved approval, raise the price, then try it again. Start over or reload to forget local history. Files cannot prove who acted.</p>
 <div class="tools compact" style="margin-top:12px"><button id="save">Save checkpoint ↓</button><button id="open">Load checkpoint</button>
 <input type="file" accept=".json,application/json" hidden id="upload"><button id="example">Try a saved $751 approval</button></div>
 <p role="status" id="message"></p></details>

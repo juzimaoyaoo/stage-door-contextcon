@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Stage Door · Name your price</title>
+<style>
+:root{--paper:#fffaf0;--green:#074838;--ink:#132c27;--muted:#455d56;--line:#c5cfc3;--accent:#ffcf74;--red:#9a3517;--bg:#f0efe4}
+*{box-sizing:border-box}body{margin:0 auto;color:var(--ink);background:var(--bg);font:16px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}button,input,select{font:inherit;color:inherit;background:transparent;border:0;border-radius:4px}button,a,summary,select{cursor:pointer;touch-action:manipulation}
+button{font-weight:670;min-height:45px;padding:11px 17px;border:1px solid var(--green);line-height:1.25}button:disabled{opacity:.56;cursor:default}button:hover:enabled{background:#e8f2e5}
+button.primary{color:white;background:var(--green)}button.primary:hover:enabled{background:#12674c}
+:focus-visible{outline:3px solid #ce5509;outline-offset:4px}
+h1,h2,h3,p,ul,ol,figure,fieldset{margin:0}fieldset{border:0;padding:0;min-width:0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.032em;line-height:1.07;font-weight:500}
+h1{font-size:clamp(34px,4.2vw,58px)}h2{font-size:clamp(26px,3vw,38px)}h3{font-size:25px}p{max-width:65ch}b,strong{font-weight:700}
+.small,.flag,small{font-size:14px;line-height:1.38;color:var(--muted)}.flag{font:.77rem/1.25 ui-monospace,Menlo,monospace;letter-spacing:.07em;font-weight:650;text-transform:uppercase}a{color:var(--green);text-underline-offset:4px}
+.frame,header,footer{width:min(1140px,91%);margin:auto}
+header,footer,.line,.actions,.steps{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+header,footer,.line{justify-content:space-between}
+header{padding:16px 0 11px;border-bottom:2px solid var(--green)}
+#brand{display:flex;gap:11px;align-items:center;font:bold 26px Georgia,serif;letter-spacing:-.05em}
+#brand i{display:inline-block;font-style:normal;background:var(--green);color:var(--accent);width:34px;height:34px;text-align:center;font:25px/34px Georgia,serif;border-radius:50%}
+#status{display:flex;align-items:center;gap:.6em}.orb{height:8px;width:8px;background:#23745e;border-radius:50%}
+footer{color:var(--muted);border-top:1px solid #9eada2;margin:27px auto;padding:14px 0 22px;font-size:14px}
+.frame{padding-top:clamp(17px,3vw,39px)}.duo{display:grid;grid-template-columns:minmax(290px,.88fr) minmax(0,1.28fr);gap:clamp(26px,5%,65px);align-items:start}
+main{min-width:0}.playbill{position:relative;overflow:hidden;color:var(--paper);background:linear-gradient(155deg,#072922 5%,#184c40 100%);border-radius:5px;padding:27px 7% 21px}
+.playbill svg{position:absolute;right:0;top:0;pointer-events:none;width:55%;height:auto;z-index:0}
+.playbill .flag{color:#f3dcaf}.playbill div,.playbill p,.playbill h2{position:relative}.playbill h2{margin:40px 0 6px;font-size:32px}
+#amount{font:500 clamp(62px,7vw,92px)/1 Georgia,serif;letter-spacing:-.04em;color:var(--accent)}
+#itemLine{margin:7px 0 19px;color:#e0eee4}.facts{padding-top:14px;border-top:1px dashed #a1b9a3;font-size:15px}
+.facts .line+.line{margin-top:6px}.policy{margin-top:24px}.policy ul{margin:10px 0 0;padding:0;list-style:none}.policy li{border-top:1px solid var(--line);padding:10px 0;font-size:15px}.policy b{color:var(--green)}
+.steps{margin:0 0 15px;color:#687b70;font-weight:650;font-size:14px;gap:9px 12px}.steps span{padding-bottom:5px;border-bottom:3px solid transparent}.steps span[aria-current=step]{color:var(--green);border-color:var(--green)}
+.intro{margin:12px 0 18px;font-size:17px;color:#324e45}.box{background:var(--paper);padding:clamp(17px,2vw,27px);border:1px solid #d3d8cb;border-radius:6px}.box+.box{margin-top:16px}
+.stack>*+*{margin-top:13px}.priceRow{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}.money{display:flex;gap:7px;align-items:center;flex:1 0 110px;background:white;border:1px solid #839a8a;border-radius:4px;font-size:24px;padding:5px 12px}
+.money input{width:100%;min-width:0;font-weight:650;padding:3px}.money:focus-within{outline:3px solid #be5314;outline-offset:2px}.money input:focus{outline:none}
+.priceRow button{flex:1 1 auto}#error,#blocked{background:#ffebcf;color:#752510;border-left:5px solid #bd4d1a;padding:12px 16px;margin:15px 0}
+#slips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0 0 19px}.slip{padding:14px;text-align:left;font-weight:500;background:var(--paper);border-color:#8a9f94;min-width:0}
+.slip .line{gap:3px}.slip b{font-size:21px}.slip .flag{font-size:12px}.slip .who{display:block;color:inherit;font-size:15px;margin-top:8px}
+.slip[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset;background:#d5eddd}.slip[aria-pressed=true]:hover:enabled{background:#c9e6d6}.slip i{font-style:normal;text-align:center;border:1px solid #849688;border-radius:4px;width:21px;height:21px}.slip[aria-pressed=true] i{background:var(--green);color:white}
+#count{margin-top:7px}.after{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,49px);align-items:start}
+#summary{font-size:clamp(36px,4.1vw,56px);margin-bottom:12px}.banner{background:var(--green);padding:clamp(17px,2.4vw,30px);border-radius:4px;color:var(--paper)}
+.banner .flag{color:#b9d9c4}.banner strong{color:var(--accent);font:500 clamp(42px,4vw,56px)/1.09 Georgia,serif;letter-spacing:-.04em;display:block;padding:5px 0 15px}
+#needle{height:12px;border-radius:4px;display:flex;background:#4e7867;overflow:hidden}#earlier{background:#a0d7bb}#now{background:var(--accent)}#scaleKey{font-size:14px;color:#f2ebd7}
+#proof p,#marks p{border-top:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;align-items:baseline;gap:5px 10px;flex-wrap:wrap;font-size:15px}
+#marks b,#proof b{font-weight:650}#proof span,#marks span{color:var(--muted)}#marks p.miss span{color:var(--red);font-weight:650}
+#marks p.hit span{color:#0b6745}#proof span.in{font-weight:650;color:var(--green)}#test{border-top:1px solid var(--line);padding-top:15px}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.controls label{font-size:14px;font-weight:650}.controls input,.controls select{background:white;border:1px solid #839a8a;min-height:42px;display:block;margin-top:5px;width:100%;padding:8px}
+#answer{font-size:18px;font-weight:650}.trace{margin-top:24px;border-top:1px solid #a7b4a9;border-bottom:1px solid #a7b4a9;padding:14px 0}.trace summary{font-weight:650}.trace ol{padding-left:26px;font-family:ui-monospace,monospace;font-size:14px;overflow-wrap:anywhere}.trace p{max-width:80ch}
+.actions button{font-size:15px}.closing{padding-top:20px}#saved{font-size:14px;line-height:1.48}
+@media(max-width:800px){.duo,.after{display:flex;flex-direction:column;gap:20px}header,.frame,footer{width:min(92%,625px)}.duo>* ,.after>*{width:100%}.playbill{padding:17px 18px}.playbill h2{margin:11px 0 2px;font-size:24px}.playbill svg{width:32%}#amount{font-size:46px}#itemLine{margin:3px 0 10px}.facts{padding-top:9px}.facts .line+.line{margin-top:2px}.policy{margin-top:10px}.policy ul{margin-top:5px}.policy li{padding:6px 0;font-size:14px}.steps{margin-bottom:9px}.intro{font-size:16px;margin:9px 0 12px}.slip{padding:11px}.slip b{font-size:18px}#slips{margin-bottom:12px}.box{padding:14px}#status{font-size:12px}.controls{grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}.priceRow button{padding:10px}.steps{gap:5px 8px;font-size:13px}}
+@media(max-width:390px){.priceRow button{width:100%}#brand{font-size:23px}header{gap:6px}.slip .who{font-size:14px}.slip .flag{font-size:11px}}
+@media print{button,.actions,.trace{display:none}.banner,.banner strong,.banner .flag,#scaleKey{background:white;color:black}}
+#review>*{min-width:0}
+#runlink{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#caseTitle{font-size:clamp(32px,3.8vw,48px)}
+.wide{max-width:85ch}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0 20px;gap:8px}
+.route button{padding:11px 13px;display:flex;align-items:center;gap:8px 12px;text-align:left;background:#f9f8ee}
+.route button b{font:20px ui-monospace,monospace;color:var(--green)}
+.route button span{display:block;font-size:16px}
+.route button small{display:block;font-size:13px;font-weight:500;margin-top:3px}
+.route button[aria-pressed=true],#calls button[aria-pressed=true]{background:var(--green);color:white}
+.route button[aria-pressed=true] b,.route button[aria-pressed=true] small{color:var(--accent)}
+.tracegrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+#allCalls summary{font-weight:650;color:var(--green)}#calls{margin:10px 0;display:flex;gap:5px;flex-wrap:wrap}
+#calls button,.tracegrid .line button{min-height:38px;min-width:38px;padding:6px;font-size:15px}
+#calls button:nth-child(9){margin-left:6px}
+#callTitle{font-size:clamp(25px,3vw,34px)}
+#operation{display:block;overflow-wrap:anywhere;font:14px ui-monospace,monospace;color:#733113}
+#fieldPanel{border-block:1px solid var(--line);padding:13px 0}
+#fieldPanel summary{font-weight:630;color:var(--green)}
+#fields{white-space:pre-wrap;overflow-wrap:anywhere;background:#e6ece2;max-height:29vh;overflow:auto;padding:12px;margin:12px 0 0;font:14px/1.45 ui-monospace,monospace}
+#desks article{padding:9px 0;border-top:1px solid var(--line)}
+#desks .line{font-size:14px;gap:6px}#desks strong{font-size:13px;color:var(--green)}
+#desks .blocked strong{color:var(--red)}
+#desks summary{font-size:14px;margin-top:3px}
+#desks p{margin-top:8px}
+#testSource{margin-bottom:16px}#testSource .actions{flex:1;max-width:420px;min-width:0}
+#fault{color:var(--ink);background:#fff;border:1px solid #739485;padding:9px;min-height:45px;max-width:100%;flex:1}
+#verdict{padding:18px;background:#e0ebd8;border-left:4px solid var(--green)}
+#verdict.lost{background:#ffead1;border-color:var(--red)}
+#verdict p{font-size:15px}
+#verdict>*+*{margin-top:7px}
+#returnEvidence{font-size:14px}
+@media(max-width:860px){
+ .tracegrid{grid-template-columns:minmax(0,1fr)}
+ .route{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .route button{padding:11px 9px;gap:6px}
+ .route button b{font-size:15px}
+ .route button span{font-size:15px}
+ .route button small{font-size:12px}
+}
+@media(max-width:410px){
+ .route button{flex-wrap:wrap}
+ .route button b{font-size:12px}
+ .route button span{font-size:14px}
+ #calls button{min-height:40px;min-width:40px}
+}
+</style>
+</head>
+<body>
+<header><div id="brand"><i aria-hidden="true">✳</i>Stage Door</div><span id="status" class="flag"><span class="orb"></span>Offline rehearsal</span></header>
+
+<p id="blocked" role="alert" hidden></p>
+<noscript>Enable JavaScript locally to replay this fictional order. No decision is available here.</noscript>
+<main class="frame" id="stage"></main>
+<template id="panels">
+<section id="task" class="duo">
+<aside aria-label="Request and house rules">
+<div class="playbill">
+<svg aria-hidden="true" viewBox="0 0 210 210" fill="none">
+<path fill="#ffdc8a" opacity=".14" d="M125 66 21 197 205 192 166 80Z"/>
+<g stroke="#e7c98e" stroke-width="2" stroke-linejoin="round"><path d="M152 0v23m-31 21V22h61v28m-53 0a23 23 0 0 1 46 0v15h-46z"/><path d="m129 65-9 9h64l-9-9M145 39h14m-17 8h20m-22 8h24M130 81h42M123 74l-7 13h69l-6-13"/><ellipse cx="151" cy="88" rx="27" ry="3" fill="#ffdc8a"/></g></svg>
+<div class="flag" id="ticket"></div><h2>Haze fluid</h2><div id="amount">$310</div>
+<p id="itemLine">Vale &nbsp; / &nbsp; Night 04</p>
+<div class="facts"><div class="line"><span>Delivery before curtain</span><b id="lead"></b></div>
+<div class="line"><span>Independent quotes</span><b id="bids"></b></div>
+<div class="line"><span>Producer signature</span><b>None</b></div></div>
+</div>
+<div class="policy"><div class="flag">House rules &nbsp; / &nbsp; STAGE07</div><ul>
+<li><b>Delivery</b> &nbsp; The crew needs at least 30 minutes.</li>
+<li><b>Quotes</b> &nbsp; Above $500, get two independent bids.</li>
+<li><b>Signature</b> &nbsp; Add this vendor’s bills for this show. The producer must sign above $750 combined.</li></ul></div>
+</aside>
+<div>
+<div class="steps"><span id="turnOne">01 &nbsp; Empty desk</span><span id="turnTwo">02 &nbsp; Recover</span><span>03 &nbsp; Compare</span></div>
+<div id="early" class="stack">
+<h1 id="headline" tabindex="-1">How high can you go?</h1>
+<p class="intro">Vale wants $310. You take over with just this ticket. Find your spending limit before calling back.</p>
+<div class="box stack">
+<div class="flag">First estimate · USD</div>
+<p>Assume the earlier shift spent $0. Keep the delivery time and quote count shown.</p>
+<label for="old"><b>How much could you accept without another bid or sign-off, even if Vale raises the price?</b></label>
+<div class="priceRow"><label class="money"><span aria-hidden="true">$</span><input id="old" inputmode="numeric" autocomplete="off" maxlength="5" aria-label="Ceiling assuming no earlier spending"></label>
+<button id="read" class="primary">Lock &amp; recover slips →</button></div>
+<p class="small">Whole dollars only. Enter 0 if no price works. An empty desk cannot clear a real order.</p>
+</div>
+<p class="small" id="sourceType"></p>
+</div>
+<div id="late" hidden>
+<h1 id="lateTitle" tabindex="-1">Which slips count?</h1>
+<p class="intro" id="question"></p>
+<div id="slips" role="group" aria-label="Select all matching receipts"></div>
+<div class="box stack"><label for="new"><b>Now what’s the highest offer you could accept without more checks?</b></label>
+<div class="priceRow"><label class="money"><span aria-hidden="true">$</span><input id="new" inputmode="numeric" autocomplete="off" maxlength="5" aria-label="Ceiling with earlier spending restored"></label>
+<button class="primary" id="check">Compare prices →</button></div>
+<p class="small" id="count" aria-live="polite"></p></div>
+</div>
+<p id="error" role="alert" hidden></p>
+</div>
+</section>
+<section id="review" class="after">
+<div class="stack">
+<div class="flag" id="round"></div><h1 id="summary" tabindex="-1"></h1>
+<p id="math" class="intro"></p>
+<div class="banner stack">
+<div class="line"><div><span class="flag">Empty desk</span><strong id="was"></strong></div><span aria-hidden="true">→</span><div><span class="flag">With receipts</span><strong id="is"></strong></div></div>
+<div id="needle" aria-hidden="true"><div id="earlier"></div><div id="now"></div></div><p id="scaleKey"></p><p id="next"></p>
+</div>
+<h2>Your call</h2><div id="marks"></div><p id="elapsed" class="small"></p>
+<div class="actions"><button id="again">Try a different ledger →</button><button id="result">Save first &amp; latest</button></div>
+<p id="saved"></p>
+</div>
+<div class="stack">
+<div class="box stack"><h3>Follow the money</h3><div id="proof"></div>
+<div class="stack" id="runlink">
+ <button class="primary" id="seeTrace" aria-controls="stage">Trace the Meko handoff →</button>
+ <p class="small" id="origin"></p>
+</div></div>
+<div class="box stack"><h3>Negotiate a new price</h3>
+<p class="small">Every edit starts an unsigned local order. Try the exact ceiling, then add one dollar.</p>
+<div class="controls"><label>Offer ($)<input id="price" inputmode="numeric" autocomplete="off" maxlength="5"></label>
+<label>Lead (min)<input id="mins" inputmode="numeric" autocomplete="off" maxlength="4"></label>
+<label>Quotes<select id="quotes"><option value="1">1</option><option value="2">2</option></select></label></div>
+<div class="actions"><button id="edge">At the limit</button><button id="step">Add $1</button><button id="lose"></button></div>
+<div id="test" class="stack" aria-live="polite"><p id="answer"></p><p class="small" id="why"></p></div>
+<div class="actions"><button id="restore" hidden>Restore all</button><button id="returnEvidence" aria-controls="stage" hidden>Return to the evidence</button><button id="carry">Save unsigned handoff</button></div>
+<p class="small">For a longer simulation, open this JSON in the rehearsal ledger and restore history. It contains the four slips and the new request only.</p>
+<button id="ledger">Save full rehearsal ledger (.html)</button>
+</div>
+</div>
+</section>
+<section id="trace">
+ <div class="line">
+  <h1 id="caseTitle" tabindex="-1">How did the next shift know?</h1>
+  <button id="backDesk" aria-controls="stage">← Back to the offer</button>
+ </div>
+ <p class="intro wide">One conversation left a reference in Meko. A second one started with the ticket and a ledger name. It found the file and the house rules without reading the first desk’s local files.</p>
+ <div class="route" role="group" id="path" aria-label="Four key calls"></div>
+ <div class="line" id="testSource">    <label for="fault"><b>What if part of the chain breaks?</b></label>
+    <div class="actions"><select id="fault"></select><button id="repair">Restore all</button></div>
+</div>
+ <div class="tracegrid">
+  <div class="box stack">
+   <div class="line">
+    <div class="flag" id="which" aria-live="polite"></div>
+    <div class="actions"><button id="prevCall" aria-label="Previous call">←</button><button id="nextCall" aria-label="Next call">→</button></div>
+   </div>
+   <div class="stack">
+    <h2 id="callTitle"></h2>
+    <code id="operation"></code>
+    <p id="callNote"></p>
+    <p class="small" id="clientNote"></p>
+   </div>
+   <details id="fieldPanel">
+    <summary>Inspect original fields in SD-102.json</summary>
+    <pre id="fields" tabindex="0" aria-label="Archived evidence fields"></pre>
+   </details>
+   <details id="allCalls"><summary>All 17 calls · 1–8 close / 9–17 review</summary>
+   <div id="calls" ></div>
+   <p class="small">The client saved call names, durations and selected evidence. The field names above point into the saved JSON. Private references and individual replies are omitted. The last four calls in each shift check for a stored message.</p></details>
+  </div>
+  <div class="stack">
+   <div id="trial" class="box stack">
+    
+    <div id="verdict" class="stack">
+     <h3 id="outcome" aria-live="polite"></h3>
+     <p id="cause"></p><p id="fix"></p>
+    </div>
+    <p class="small">Only the test changes. The archived call stays intact. A local stand-in replaces the private reference. No service is contacted.</p>
+   </div>
+   <div class="box stack">
+    <div class="flag">Original $310 request · Client decision</div>
+    <div id="desks"></div>
+    <div class="actions"><button id="capture">Save SD-102.json</button><button id="explain">Save full trace (.txt)</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+</template>
+<footer><span>Fictional orders · No spending or real approvals</span><span>Tab only · First attempt timed from display · Reload resets</span></footer>
+<script id="night" type="application/json">@@NIGHT@@</script>
+<script id="bundle" type="application/json">@@BOOK@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

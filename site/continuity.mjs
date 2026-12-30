@@ -12,6 +12,12 @@ export function resume(capture,doc=envelope([])){
  return replay(capture,doc)
 }
 function replay(capture,doc,advance){
+ // A conflict marker can add review work. It can never grant an approval.
+ const fresh=doc?.freshReview===true
+ if(fresh){
+   doc={...doc}
+   delete doc.freshReview
+ }
  const decisions=verifyPackage(capture)
  need(doc && Array.isArray(doc.events) && doc.events.length<=7 && identical(doc,envelope(doc.events)),'Invalid rehearsal file.')
  const {input,policies}=capture.runs[2].output
@@ -56,8 +62,13 @@ function replay(capture,doc,advance){
    return event
  }
  for(const event of doc.events)need(identical(apply(event.action),event),'The recorded step does not match replay.')
+ if(fresh){
+   const first=history[0]?.action
+   need(!state().clear&&(first==='revise'||first==='lose'),'Invalid fresh review.')
+ }
  if(advance!==undefined)apply(advance)
  const document=envelope(history)
+ if(fresh&&!state().clear)document.freshReview=true
  return {...state(),decisions,document,next:action=>{
    need(allowed.includes(action),'Unknown action.')
    return replay(capture,document,action)

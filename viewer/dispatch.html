@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Stage Door · Last van before curtain</title>
+<style>
+:root{--ink:#123630;--pine:#144b42;--warm:#ffd57e;--hot:#923617;--paper:#f5f3eb;--border:#ccd3ca;--light:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+header{color:var(--light);background:var(--ink)}
+.wrap{max-width:1140px;padding:0 32px;margin:auto}
+.bar,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar{height:64px}
+.brand{font:26px Georgia,serif;letter-spacing:-.7px}.brand i{font:23px Georgia;color:var(--warm);margin-right:6px}
+.tag,.flag,.key{font:600 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.1px}
+.tag{color:var(--warm)}.key{letter-spacing:.5px;color:var(--pine)}
+main{margin:clamp(24px,4vw,45px) 0 26px}
+p,h1,h2,h3{margin:0}
+h1,h2,.cost{font:normal clamp(36px,4.7vw,58px)/1.06 Georgia,serif;letter-spacing:-1.7px}
+h2{font-size:30px;letter-spacing:-.6px}
+h3{font-size:19px;letter-spacing:-.35px}
+h1:focus{outline:none}
+.lead{font-size:clamp(16px,2vw,19px);max-width:780px;line-height:1.4;margin-top:10px}
+small,.minor,footer{font-size:14px;color:#455e56}
+.mast{margin:8px 0 18px}
+.hero{max-width:calc(100% - 160px)}
+#van{width:142px;float:right;color:var(--pine);margin-top:8px}
+button,input,select{font:inherit;line-height:1.25;border:1px solid #93a9a0;background:var(--light);padding:11px 15px;border-radius:8px;color:var(--ink);min-height:45px;font-weight:570}
+button,select,summary,a{cursor:pointer}
+button:hover:enabled{background:#e5eee5;border-color:var(--ink)}
+button.primary{color:white;border-color:var(--pine);background:var(--pine)}
+button.primary:hover:enabled{background:#072c25}
+:focus-visible{outline:3px solid #c35825;outline-offset:4px}
+a{color:var(--pine);text-underline-offset:3px}
+button:disabled{cursor:default;opacity:.54}
+summary{font-weight:600;padding:9px 0}
+details>*+*{margin-top:10px}
+.actions{justify-content:flex-start;gap:9px}
+.grid,.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,.panel{border:1px solid var(--border);background:var(--light);padding:20px;border-radius:13px}
+.card{display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 0 #14373109}
+.card h3{display:flex;gap:11px;align-items:center}
+.card h3 span{font:600 16px ui-monospace,monospace;background:#efece2;padding:7px 10px;border-radius:6px}
+.cost{font-size:46px;margin-right:5px}
+.card .row{align-items:baseline;gap:4px}
+.arrival{color:#425e54;font-size:15px}
+.card button{margin-top:auto}
+.ticket{padding:15px 0 0;border-top:1px dashed #c5cabb}
+.best{background:#e2f2e7;border-color:#40806c}
+.best h3 span{color:white;background:var(--pine)}
+.best .result{color:var(--pine)}
+.result{font-size:17px;font-weight:650;color:var(--hot)}
+.strip{background:var(--ink);color:white;border-radius:10px;padding:16px 20px}
+.strip strong{color:var(--warm)}
+.stack>*+*{margin-top:17px}
+.group>*+*{margin-top:6px}
+.light{border-top:1px solid var(--border);padding-top:10px}
+footer{border-top:1px solid var(--border);padding:18px 0 30px}
+.notes{display:flex;flex-wrap:wrap;gap:8px 24px}
+.slab{border-left:4px solid var(--warm);padding-left:15px}
+.danger{color:var(--hot)}
+input{color:var(--ink);max-width:100%;font-size:17px}
+input[type=range]{accent-color:var(--pine);width:310px;padding:0;min-height:36px;vertical-align:middle}
+input[type=file]{font-size:14px}
+label{display:block}
+.formrow{display:grid;grid-template-columns:1.25fr 1fr 1fr;align-items:center;gap:8px}
+.formrow input,.duo input{width:100%}
+.formrow label,.duo label{font-size:14px}
+#proof{padding-top:10px}
+pre{background:#e8eade;border-radius:8px;font:14px/1.45 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap;padding:12px;max-height:260px;overflow:auto}
+.meter{display:flex;overflow:hidden;background:#e2e3d6;height:9px;position:relative;border-radius:4px}
+.meter span{background:#347767}.meter i{background:#dc953a}
+.meter.over i{background:#c14e22}
+.meter:after{content:"";position:absolute;background:#092f2a;left:75%;height:100%;width:2px}
+.line{font-size:15px}
+#halt{padding:15px;background:#f8e1d3;margin:18px auto}
+[hidden]{display:none!important}
+@media(max-width:830px){
+.wrap{padding:0 19px}.grid{gap:10px}.card{padding:14px;gap:9px}
+.cost{font-size:37px}.card h3{font-size:17px}.card h3 span{padding:5px 7px}#van{width:110px}.hero{max-width:calc(100% - 120px)}
+}
+@media(max-width:670px){
+.grid,.duo{grid-template-columns:1fr}.wrap{padding:0 16px}.bar{height:55px}.brand{font-size:23px}.tag{font-size:10px;letter-spacing:.35px}
+.hero{max-width:100%}#van{display:none}.mast{margin-bottom:12px}.lead{margin-top:8px}
+.cost{font-size:34px}.card{gap:9px}.card .row{justify-content:flex-start;gap:9px}
+.card button{font-size:16px}.panel,.strip{padding:14px}.stack>*+*{margin-top:13px}
+label{max-width:100%}input[type=range],select{width:100%}h2{font-size:25px}
+.formrow{grid-template-columns:1.05fr 1fr 1fr;font-size:14px}.formrow input{padding:10px 5px}
+}
+</style></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><i aria-hidden="true">✳</i>Stage Door</div><span class="tag">Night 04 / Dispatch</span></div></header>
+<div class="wrap">
+<noscript>This rehearsal needs local JavaScript. No order can be released.</noscript>
+<div id="halt" role="alert" hidden></div>
+<main id="stage"></main>
+<footer class="group">
+<p>Fictional rehearsal · Offline replay of a redacted Meko capture · No purchases or approvals</p>
+<details><summary>More tools in the review folder</summary>
+<div class="notes"><a href="offer.html">Original counteroffer &amp; evidence</a><a href="showbook.html">Open an unsigned order</a><a href="library.html">Earlier rehearsals</a></div>
+</details>
+</footer>
+</div>
+<template id="sketch"><svg id="van" aria-hidden="true" viewBox="0 0 160 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+<ellipse cx="85" cy="83" rx="72" ry="4" fill="#dce1d6" stroke="none"/>
+<path d="M20 26h80v44H20z" fill="#ffd57e"/><path d="M100 38h24l14 18 7 2v12h-45z" fill="#fffefa"/><path d="M108 43h13l9 12h-22z" fill="#c7e2dd"/>
+<path d="M4 37h27M13 46h18M2 55h29M39 67h95"/>
+<path d="M47 52l14-15 14 15-14 10z" fill="currentColor" stroke="none"/>
+<g fill="#123630"><circle cx="44" cy="71" r="10"/><circle cx="122" cy="71" r="10"/></g>
+<g fill="#fffefa"><circle cx="44" cy="71" r="5"/><circle cx="122" cy="71" r="5"/></g>
+</svg></template>
+<script type="application/json" id="night">@@NIGHT@@</script>
+<script>@@JS@@</script>
+</body></html>
